@@ -13,12 +13,13 @@ from __future__ import annotations
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -96,6 +97,20 @@ def ffprobe(url: str, ua: str = "", referer: str = "") -> str:
     return f"rc={p.returncode} streams={len(streams)} {kinds} stderr: {tail[:600]}"
 
 
+def dns(url: str) -> str:
+    """Which address families the host resolves to: an IPv6-only host is
+    unreachable from a runner without IPv6 ("Network is unreachable")."""
+    host = urlsplit(url).hostname or ""
+    out = []
+    for fam, label in ((socket.AF_INET, "A"), (socket.AF_INET6, "AAAA")):
+        try:
+            addrs = sorted({i[4][0] for i in socket.getaddrinfo(host, None, fam)})
+            out.append(f"{label}={','.join(addrs[:4])}")
+        except OSError as e:
+            out.append(f"{label}=none ({e.strerror or e})")
+    return f"{host}: " + " ".join(out)
+
+
 def main() -> int:
     pattern = re.compile(os.environ.get("MATCH", "jagobd"), re.IGNORECASE)
     cat = os.environ.get("CATEGORY", "bangladesh")
@@ -111,6 +126,7 @@ def main() -> int:
         print("=" * 100)
         print(f"{c['name']}  [{c['status']}] reason={c.get('status_reason')!r}")
         print(f"  url      {url}")
+        print(f"  dns      {dns(url)}")
         m = fetch(url, ua, ref)
         print(f"  master   status={m.get('status')} type={m.get('type')} final={m.get('final', '')[:120]} err={m.get('error', '')}")
         text = (m.get("body") or b"").decode("utf-8", "replace")
