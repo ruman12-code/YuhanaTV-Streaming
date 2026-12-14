@@ -392,7 +392,7 @@ class TestBlackScreenDetection(unittest.TestCase):
         self.assertNotEqual(live_edge_token(a), live_edge_token(b))
 
     def test_only_the_owners_own_channels_pay_for_the_liveness_re_read(self):
-        """It costs seconds per channel, so it is spent where he watches rather
+        """It costs seconds per channel, so it is spent where the owner watches rather
         than across twelve thousand channels."""
         from src import config
         v = StreamValidator(config.load(use_cache=False))

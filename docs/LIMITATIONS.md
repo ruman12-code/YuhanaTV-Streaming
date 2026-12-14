@@ -308,7 +308,7 @@ place; until it runs, picture size and reliability decide.
 
 The full pass is forty minutes over twelve thousand channels and GitHub runs it
 every four to eleven hours. `quick-check.yml` probes only what the owner watches
-- Bangladesh, his own playlist and his favourites, about seventy channels -
+- Bangladesh, the owner's own playlist and favourites, about seventy channels -
 hourly, and rebuilds. A Bangladeshi channel that dies is pulled, and one that
 recovers is restored, within an hour or two instead of a day.
 

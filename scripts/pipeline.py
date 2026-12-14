@@ -386,7 +386,7 @@ def _publish_url(ch, r, previous_final: str) -> str:
 
 
 def _watched_ids(cfg, channels: list) -> set[str]:
-    """Bangladesh, the owner's own playlist, and his favourites."""
+    """Bangladesh, the owner's own playlist, and the owner's favourites."""
     cats = {str(c).lower() for c in (cfg.get_path("validation.deep_check_categories") or ())}
     srcs = {str(c) for c in (cfg.get_path("validation.deep_check_sources") or ())}
     try:
@@ -403,7 +403,7 @@ def _decode_set(cfg, channels: list) -> set[str]:
     """Which channels this run may decode.
 
     Two groups. The ones the owner actually watches are decoded every run, so a
-    black screen on his own list is caught within hours. Then a rotating slice
+    black screen on the owner's own list is caught within hours. Then a rotating slice
     of everything whose video has never been confirmed, oldest first, so that
     backlog - three and a half thousand channels published on nothing stronger
     than "the segment was real bytes" - clears over a few days instead of never.
