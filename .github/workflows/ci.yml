@@ -16,6 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # Without it every decoder test skips, which is how the ffmpeg segment-
+      # name refusal that withheld twenty Bangladeshi channels went untested.
+      - name: Ensure ffmpeg is present
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffprobe -hide_banner -h demuxer=hls | grep -E "segment_extensions|extension_picky" || true
       - name: Unit tests
         # Code only. Checks on build output run after the build: run before it
         # they test the previous run's files and can block the fix.
