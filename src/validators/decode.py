@@ -163,7 +163,10 @@ def describe(url: str, *, timeout: float = 25.0, referrer: str = "",
     r.opened = True
     for st in streams:
         kind = st.get("codec_type")
-        if kind == "video" and not r.has_video:
+        # The tallest video stream, not the first: an adaptive stream lists one
+        # per quality level, often lowest first, and the TV picks adaptively.
+        # Taking the first labelled Ekushey TV "180p".
+        if kind == "video" and int(st.get("height") or 0) >= r.height:
             r.has_video = True
             r.codec = str(st.get("codec_name") or "")
             r.width = int(st.get("width") or 0)

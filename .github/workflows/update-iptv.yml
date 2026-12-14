@@ -38,6 +38,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: content-write
@@ -120,6 +121,24 @@ jobs:
       - name: Audit refresh freshness and dead-tile exposure
         if: always()
         run: python3 scripts/audit_freshness.py
+
+      # Everything was green while the Bangladesh screen fell from 51 tiles to
+      # 12. This speaks up when it collapses or a host fails en masse, as a
+      # GitHub issue (which GitHub emails to the owner); never fails the run.
+      - name: Bangladesh health alarm
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          rm -f bd-alarm.md
+          python3 scripts/audit_bd_health.py --alarm-file bd-alarm.md
+          if [ -f bd-alarm.md ]; then
+            gh api "repos/$REPO/issues" -f title="Bangladesh screen: automatic alarm" \
+              -F body=@bd-alarm.md --jq .html_url
+            rm -f bd-alarm.md
+          fi
 
       - name: Audit feed coverage per channel
         if: always()

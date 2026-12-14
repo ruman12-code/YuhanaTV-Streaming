@@ -198,6 +198,7 @@ def cmd_ingest(args) -> int:
             ch.publish_url = prev.publish_url
             ch.tls_unverified = prev.tls_unverified
             ch.video_confirmed = prev.video_confirmed
+            ch.headerless_ok = prev.headerless_ok
             ch.black_fraction = prev.black_fraction
             ch.last_decoded = prev.last_decoded
 
@@ -568,6 +569,8 @@ def cmd_check(args) -> int:
         ch.final_url = r.final_url or ""
         ch.publish_url = _publish_url(ch, r, previous_final)
         ch.tls_unverified = bool(getattr(r, "tls_unverified", False))
+        if getattr(r, "headerless", False):
+            ch.headerless_ok = grade == "playable"
         if getattr(r, "decode_measured", False):
             ch.video_confirmed = bool(r.video_confirmed)
             ch.black_fraction = float(r.black_fraction or 0.0)

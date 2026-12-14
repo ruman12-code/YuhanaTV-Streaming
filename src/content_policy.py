@@ -95,3 +95,51 @@ def adult_reason(*fields: str) -> str:
 
 def is_adult(*fields: str) -> bool:
     return bool(adult_reason(*fields))
+
+
+# --- legally unclear streams --------------------------------------------------
+# Owner's rule (spec section 28): "For legally unclear content: EXCLUDE FROM
+# PLAYBACK." Two signals, both specific, neither a guess about a broadcaster:
+#   * the "channel" is named after an IPTV playlist / reseller brand rather
+#     than a broadcaster - it says nothing about what it carries or who owns it;
+#   * the host advertises that it relays paid content.
+# "M3U World 4K" at m3uworld4k.paid4k.workers.dev arrived filed under
+# Bangladesh at 360p and was published there. Kept deliberately narrow: a
+# broadcaster's own name on an unfamiliar host is not, by itself, a finding.
+_RESELLER_NAME_RE = re.compile(
+    r"(?<![\w])(?:m3u\s*world|iptv\s*(?:world|smarters|premium|pro)|premium\s*iptv|"
+    r"paid\s*iptv)(?![\w])", re.IGNORECASE)
+_PAID_HOST_RE = re.compile(r"(?:^|[.-])paid(?:\d*k|iptv)?[.-]", re.IGNORECASE)
+
+
+# Subscription networks ("do not redistribute stolen premium channels"). These
+# are sold through pay-TV operators; the same brands DO appear legitimately on
+# their own hosts and on free ad-supported services (Pluto TV, Samsung TV Plus),
+# so the brand alone decides nothing. What decides is a brand like this coming
+# through a third-party relay: a Bangladeshi OTT's open server carrying HBO or
+# Sky Nature is not the rights holder distributing it.
+_PREMIUM_BRAND_RE = re.compile(
+    r"(?<![\w])(?:hbo|espn\d*|fox\s?sports?|fox\s?news|fox\s?business|bein\s?sports?|"
+    r"sky\s?(?:sports?|cinema|nature|atlantic|news|witness|crime|documentaries|history|max|one|kids)|"
+    r"star\s?sports?|willow|nfl\s?network|disney(?:\s?(?:junior|channel|xd))?|cartoon\s?network|"
+    r"nickelodeon|nick\s?jr|teennick|comedy\s?central|fx|lifetime|hgtv|discovery|"
+    r"axs\s?tv|golf\s?channel|marquee\s?sports|cnn|ms\s?now|msnbc|cp24|sony\s?(?:ten|sports?|six)|"
+    r"ptv\s?sports|ten\s?sports|sports?\s?18|eurosport|dazn|supersport)(?![\w])", re.IGNORECASE)
+# Third-party relays seen carrying such brands: Bangladeshi OTT edge servers and
+# personal Cloudflare-worker restreams. Not broadcasters, not FAST platforms.
+_RELAY_HOST_RE = re.compile(
+    r"(?:^|\.)(?:aynaott\.com|aynascope\.net|jagobd\.com\.bd|ncare\.live|"
+    r"chowdhury-shaheb\.com)$|\.workers\.dev$", re.IGNORECASE)
+
+
+def legally_unclear_reason(name: str, url: str = "") -> str:
+    """Why a live stream is excluded as legally unclear, or '' when it is not."""
+    if _RESELLER_NAME_RE.search(name or ""):
+        return "named after an IPTV playlist brand, not a broadcaster"
+    from urllib.parse import urlparse
+    host = (urlparse(url or "").hostname or "")
+    if _PAID_HOST_RE.search(host):
+        return f"served from a host that advertises paid content ({host})"
+    if _PREMIUM_BRAND_RE.search(name or "") and _RELAY_HOST_RE.search(host):
+        return f"subscription network relayed by a third party ({host})"
+    return ""

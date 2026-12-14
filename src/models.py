@@ -114,6 +114,10 @@ class Channel:
     # video_confirmed means ffmpeg opened it and got real frames out; the manifest
     # declaring a resolution proves nothing about whether a TV can play it.
     video_confirmed: bool = False
+    # Probed WITHOUT the source's Referer/User-Agent - as SS IPTV plays it,
+    # since it cannot send per-channel headers - and it played. Only meaningful
+    # for channels whose source lists such headers.
+    headerless_ok: bool = False
     black_fraction: float = 0.0
     last_decoded: str = ""
     # Reliability history, accumulated across validation runs. A channel that

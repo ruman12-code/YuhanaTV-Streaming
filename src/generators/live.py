@@ -25,6 +25,7 @@ from .m3u import M3UBuilder
 from .catalog import live_meta, subgroup_meta, region_meta, LIVE_CATEGORY_META
 from .countries import continent_of, continent_meta, COUNTRY_NAMES
 from ..classify import movie_language_bucket, display_key, clean_display_name
+from ..content_policy import legally_unclear_reason
 
 # The validator's wording for the one DEGRADED cause that still plays on a TV.
 # Anchored, so "manifest served but the first segment was not fetchable" can
@@ -213,9 +214,15 @@ class LiveGenerator:
             if ch.rights_status == "EXCLUDED":
                 hold("rights_excluded", ch)
                 continue
+            # Also here, not only at ingest: a record that leaves its source is
+            # retained for weeks, and the rule must apply to it from today.
+            if legally_unclear_reason(ch.name, ch.publish_url or ch.stream_url):
+                hold("legally_unclear", ch)
+                continue
             # SS IPTV cannot send a per-stream Referer or User-Agent; a stream that
             # needs them is a guaranteed failure on the TV, so it is never published.
-            if ch.requires_custom_headers:
+            # Unless it was probed without them - as the TV plays it - and played.
+            if ch.requires_custom_headers and not ch.headerless_ok:
                 hold("requires_custom_http_headers", ch)
                 continue
             if not ch.stream_url:

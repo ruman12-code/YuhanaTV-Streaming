@@ -232,6 +232,9 @@ class ValidationResult:
     segment_http_status: int = 0
     # Set when the probe threw a programming error: nothing was measured.
     internal_error: str = ""
+    # True when the probe deliberately left out the channel's own Referer and
+    # User-Agent, to measure it the way the TV will play it.
+    headerless: bool = False
     # Decoder findings. decode_measured False means ffmpeg was never run, which
     # is never held against a channel.
     decode_measured: bool = False
@@ -270,6 +273,11 @@ class StreamValidator:
         self.segment_bytes = int(v.get("segment_probe_bytes", 65536))
         self.degraded_ms = float(v.get("degraded_latency_ms", 4000))
         self.user_agent = v.get("user_agent", "Mozilla/5.0")
+        # SS IPTV cannot send per-channel headers, so a channel is measured
+        # without them: a pass then means the TV can play it, and 1,544 channels
+        # held as "requires custom headers" without anyone checking get a real
+        # answer instead of a label.
+        self.probe_as_tv = bool(v.get("probe_as_tv", True))
         self.max_manifest_bytes = int(s.get("max_manifest_bytes", 2 * 1024 * 1024))
         self.allowed_schemes = tuple(s.get("allowed_url_schemes", ("http", "https")))
         self.denied_schemes = tuple(s.get("denied_url_schemes", ()))
@@ -498,8 +506,14 @@ class StreamValidator:
         pipeline leaves the channel's record alone. The error is still loud:
         every run counts and prints them, and the report carries the count.
         """
+        headerless = bool(self.probe_as_tv and (channel.http_referrer or channel.http_user_agent))
+        if headerless:
+            from dataclasses import replace as _replace
+            channel = _replace(channel, http_referrer="", http_user_agent="")
         try:
-            return self._validate(channel)
+            r = self._validate(channel)
+            r.headerless = headerless
+            return r
         except _PROGRAMMING_ERRORS as exc:
             r = ValidationResult(channel_id=channel.id, url=channel.stream_url)
             r.status = "UNVERIFIED"

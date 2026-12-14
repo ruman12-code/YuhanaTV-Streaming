@@ -3,13 +3,22 @@ name: Quick check (watched channels)
 # The full pass probes twelve thousand channels in forty minutes, and GitHub
 # runs it every four to eleven hours in practice. A Bangladeshi channel that
 # dies in between sits on the TV the whole time. This pass covers only what the
-# owner actually watches - Bangladesh, his own playlist, his favourites, about
+# owner actually watches - Bangladesh, the owner's own playlist and favourites, about
 # seventy channels - takes a few minutes, and runs hourly, so a dead tile is
 # pulled and a recovered one restored within an hour or two instead of a day.
 #
 # No ingest: sources do not change hourly and fetching the full aggregator
 # index takes longer than this whole job. Shares the content-write concurrency
 # group with the other pipelines so two runs never race on the same files.
+
+#
+# Pacing. GitHub's scheduler is not a clock: in the week to 14 December this
+# hourly cron fired 13 times out of 168, and the 3-hourly full refresh 13 out of
+# 56, each hours late. Bangladeshi channels were re-checked about every six and
+# a half hours, not every hour. A dispatched run, by contrast, starts at once.
+# So the `pace` job below waits, then dispatches the next quick check itself
+# (and the full refresh when that is overdue). The crons stay as a backstop that
+# restarts the chain if it ever breaks.
 
 on:
   schedule:
@@ -18,15 +27,17 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: content-write
-  cancel-in-progress: false
+  issues: write
 
 jobs:
   quick:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Job-level, not workflow-level, so the pacer's wait never holds the lock
+    # every pipeline that rewrites the registry shares.
+    concurrency:
+      group: content-write
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -62,6 +73,24 @@ jobs:
       - name: Validate playlists
         run: python3 scripts/pipeline.py verify
 
+      # Everything was green while the Bangladesh screen fell from 51 tiles to
+      # 12. This speaks up when it collapses or a host fails en masse, as a
+      # GitHub issue (which GitHub emails to the owner); never fails the run.
+      - name: Bangladesh health alarm
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          rm -f bd-alarm.md
+          python3 scripts/audit_bd_health.py --alarm-file bd-alarm.md
+          if [ -f bd-alarm.md ]; then
+            gh api "repos/$REPO/issues" -f title="Bangladesh screen: automatic alarm" \
+              -F body=@bd-alarm.md --jq .html_url
+            rm -f bd-alarm.md
+          fi
+
       - name: Commit refreshed playlists
         run: |
           git config user.name  "github-actions[bot]"
@@ -94,6 +123,9 @@ jobs:
     if: github.ref_name == github.event.repository.default_branch
     continue-on-error: true
     runs-on: ubuntu-latest
+    concurrency:
+      group: content-write
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -127,3 +159,37 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # One chain only: a newer pacer cancels an older one that is still waiting,
+  # so a cron-started run and a dispatched one never double the probe rate.
+  pace:
+    needs: [quick, deploy]
+    if: always() && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    concurrency:
+      group: quick-check-pacer
+      cancel-in-progress: true
+    permissions:
+      actions: write
+    steps:
+      - name: Wait for the next slot
+        run: sleep 2700
+      - name: Dispatch the next checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          gh api -X POST "repos/$REPO/actions/workflows/quick-check.yml/dispatches" -f ref="$REF"
+          # The full refresh too, when its last start is more than 3 hours old.
+          last=$(gh api "repos/$REPO/actions/workflows/update-iptv.yml/runs?per_page=1" \
+                   --jq '.workflow_runs[0].run_started_at // ""')
+          age=999999
+          [ -n "$last" ] && age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          echo "last full refresh started ${age}s ago"
+          if [ "$age" -gt 10800 ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/update-iptv.yml/dispatches" -f ref="$REF"
+            echo "full refresh dispatched"
+          fi
+
