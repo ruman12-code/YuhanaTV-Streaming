@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from ..models import Channel
@@ -60,6 +61,17 @@ _TRANSIENT = (
     "403", "408", "429", "500", "502", "503", "504", "523", "530",
     "certificate",
 )
+
+
+def _parse_utc(text: str):
+    """An ISO-8601 timestamp as an aware UTC datetime, or None."""
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
 def _definitive_failure(reason: str) -> bool:
@@ -181,21 +193,60 @@ class LiveGenerator:
     def load_home_probe(self, path) -> int:
         """Adopt measurements taken on the owner's own network.
 
-        These outrank every verdict this pipeline can reach on its own. CI
-        probes from a US datacentre and the television is in Bangladesh; where
-        the two disagree, the one standing in the right country wins. Returns
-        how many verdicts were loaded.
+        These outrank this pipeline's own verdicts on reachability: CI probes
+        from a US datacentre and the television is in Bangladesh. Two limits
+        keep that authority honest. A measurement expires (the file was never
+        re-read for age, so one run at home would have outranked every CI
+        reading for ever, 404s included), and a pass at home loses to a
+        definitive failure CI recorded AFTER it - a stream that answered the
+        house last week and returns 404 today is dead from the house too.
+        Returns how many verdicts were loaded.
         """
         self.home_probe = {}
         try:
             payload = json.loads(Path(path).read_text())
         except (OSError, ValueError):
             return 0
+        max_age = float(self.cfg.get_path("validation.home_probe_max_age_days", 14))
+        now = datetime.now(timezone.utc)
+        file_at = str(payload.get("generated_at") or "")
         for cid, row in (payload.get("results") or {}).items():
             status = str(row.get("status", "")).upper()
-            if status:
-                self.home_probe[cid] = status
+            if not status:
+                continue
+            at = str(row.get("at") or file_at)
+            when = _parse_utc(at)
+            if when is not None and max_age > 0 and (now - when).days >= max_age:
+                continue
+            self.home_probe[cid] = {"status": status, "at": at,
+                                    "reason": str(row.get("reason") or "")}
         return len(self.home_probe)
+
+    def _home_says(self, ch):
+        """'publish', 'hold' or '' (no usable measurement from home)."""
+        row = (getattr(self, "home_probe", {}) or {}).get(ch.id)
+        if not row:
+            return ""
+        # Tests and older files carried a bare status string.
+        if isinstance(row, str):
+            row = {"status": row, "at": "", "reason": ""}
+        status, reason = row["status"], row.get("reason", "")
+        home_at = _parse_utc(row.get("at", ""))
+        ci_at = _parse_utc(ch.last_verified)
+        ci_is_newer = home_at is not None and ci_at is not None and ci_at > home_at
+        # A black screen measured at home is still a black screen.
+        playable = status == "ACTIVE" or (
+            status == "DEGRADED" and not _definitive_failure(reason))
+        if playable:
+            if (ci_is_newer and ch.consecutive_failures >= 1
+                    and _definitive_failure(ch.status_reason)):
+                return ""          # the newer, definitive reading decides
+            return "publish"
+        # Unreachable from the house. A timeout at home is as inconclusive as
+        # one from the runner; if CI has since watched it play, CI decides.
+        if ci_is_newer and ch.status == "ACTIVE" and not _definitive_failure(reason):
+            return ""
+        return "hold"
 
     def _partition(self, channels: list[Channel], allow_unverified: bool):
         allowed = set(self.publish_statuses)
@@ -207,8 +258,6 @@ class LiveGenerator:
 
         def hold(reason: str, ch: Channel) -> None:
             withheld.setdefault(reason, []).append(ch)
-
-        home = getattr(self, "home_probe", {}) or {}
 
         for ch in channels:
             if ch.rights_status == "EXCLUDED":
@@ -265,12 +314,12 @@ class LiveGenerator:
             # subscription credentials, and adult material are all still out,
             # because none of those is a question about whether the packets
             # arrive.
-            verdict_at_home = home.get(ch.id)
-            if verdict_at_home:
-                if verdict_at_home in ("ACTIVE", "DEGRADED"):
-                    published.append(ch)
-                else:
-                    hold("offline_from_your_network", ch)
+            verdict_at_home = self._home_says(ch)
+            if verdict_at_home == "publish":
+                published.append(ch)
+                continue
+            if verdict_at_home == "hold":
+                hold("offline_from_your_network", ch)
                 continue
 
             # A channel whose most recent probe failed DEFINITIVELY is not

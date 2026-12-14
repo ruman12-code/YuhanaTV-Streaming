@@ -745,6 +745,41 @@ class TestHomeProbeOverridesCI(unittest.TestCase):
     def test_a_missing_file_is_not_an_error(self):
         self.assertEqual(self.gen.load_home_probe(self.dir / "nope.json"), 0)
 
+    def test_an_old_measurement_expires(self):
+        """One run at home must not outrank every CI reading for ever."""
+        self._probe({"a": {"status": "ACTIVE", "at": "2020-01-01T00:00:00+00:00"},
+                     "b": {"status": "ACTIVE", "at": self._now()}})
+        pub, _ = self.gen._partition([self._ch("a", "OFFLINE"), self._ch("b", "OFFLINE")],
+                                     allow_unverified=False)
+        self.assertEqual([c.id for c in pub], ["b"])
+
+    def test_a_newer_definitive_ci_failure_beats_an_older_pass_at_home(self):
+        self._probe({"a": {"status": "ACTIVE", "at": "2026-12-01T00:00:00+00:00"}})
+        self.gen.home_probe["a"]["at"] = self._now(days=-3)
+        ch = self._ch("a", "OFFLINE", status_reason="HTTP 404 Not Found",
+                      consecutive_failures=3, last_verified=self._now())
+        pub, _ = self.gen._partition([ch], allow_unverified=False)
+        self.assertEqual(pub, [])
+        # A newer TIMEOUT from the runner does not: that is the distance.
+        ch = self._ch("a", "OFFLINE", status_reason="connection error: timed out",
+                      consecutive_failures=3, last_verified=self._now())
+        pub, _ = self.gen._partition([ch], allow_unverified=False)
+        self.assertEqual([c.id for c in pub], ["a"])
+
+    def test_a_black_screen_at_home_is_not_a_pass(self):
+        self._probe({"a": {"status": "DEGRADED", "at": self._now(),
+                           "reason": "no video stream in the container (plays as a black screen)"},
+                     "b": {"status": "DEGRADED", "at": self._now(),
+                           "reason": "slow origin (9000 ms)"}})
+        pub, _ = self.gen._partition([self._ch("a", "OFFLINE"), self._ch("b", "OFFLINE")],
+                                     allow_unverified=False)
+        self.assertEqual([c.id for c in pub], ["b"])
+
+    @staticmethod
+    def _now(days=0):
+        from datetime import datetime, timedelta, timezone
+        return (datetime.now(timezone.utc) + timedelta(days=days)).isoformat(timespec="seconds")
+
 
 class TestFavourites(unittest.TestCase):
     """A hand-picked list that outlives a bad week for an origin."""

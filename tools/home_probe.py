@@ -29,7 +29,9 @@ Usage
     python3 tools/home_probe.py --published-only
 
 Stop it at any time with Ctrl-C: finished results are already on disk and the
-next run continues where it left off. When it is done, commit the file it wrote:
+next run continues where it left off. When it is done, commit the file it wrote. Each result
+expires after validation.home_probe_max_age_days (14 by default), so run it
+again every week or two; it re-measures only what has expired.
 
     git add data/status/home-probe.json && git commit -m "home probe" && git push
 
@@ -126,6 +128,18 @@ def main() -> int:
         channels = [c for c in channels if c.status == "ACTIVE"]
 
     done = {} if args.recheck else _load_previous()
+    # A result the build would ignore as too old is re-measured, not skipped.
+    max_age = float(cfg.get_path("validation.home_probe_max_age_days", 14))
+    now = datetime.now(timezone.utc)
+
+    def _fresh(row: dict) -> bool:
+        try:
+            at = datetime.fromisoformat(str(row.get("at", "")))
+        except ValueError:
+            return False
+        return max_age <= 0 or (now - at).days < max_age
+
+    done = {k: v for k, v in done.items() if _fresh(v)}
     todo = [c for c in channels if c.id not in done]
     if args.limit:
         todo = todo[: args.limit]
@@ -161,11 +175,15 @@ def main() -> int:
                     "http": r.http_status,
                     "reason": r.error or "",
                     "ms": round(r.latency_ms),
+                    # Each verdict expires on its own clock: the build ignores
+                    # measurements older than validation.home_probe_max_age_days.
+                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 }
             except Exception as exc:                    # noqa: BLE001
                 done[ch.id] = {"name": ch.name, "status": "OFFLINE",
                                "http": 0, "reason": f"{type(exc).__name__}: {exc}",
-                               "ms": 0}
+                               "ms": 0,
+                               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             completed += 1
             if completed % 25 == 0:
                 ok = sum(1 for v in done.values() if v["status"] in ("ACTIVE", "DEGRADED"))
