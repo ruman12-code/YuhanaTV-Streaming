@@ -125,6 +125,13 @@ def parse_m3u(text: str) -> tuple[list[ParsedEntry], dict[str, str], list[str]]:
                     elif ch == "," and not in_quotes:
                         idx = i
                         break
+                if idx < 0:
+                    # Unbalanced quotes - 'tvg-logo="x.png"",DW English' in the
+                    # owner's own list put every comma "inside" a quote and the
+                    # whole attribute text became the tile's name. Take the
+                    # first comma after the last well-formed attribute instead.
+                    last_end = max((a.end() for a in _ATTR_RE.finditer(remainder)), default=0)
+                    idx = remainder.find(",", last_end)
                 title = remainder[idx + 1:] if idx >= 0 else remainder
             pending = ParsedEntry(duration, attrs, title.strip(), "", {}, line_no)
             continue

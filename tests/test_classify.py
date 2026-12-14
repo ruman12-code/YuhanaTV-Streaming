@@ -323,6 +323,17 @@ class TestLegallyUnclearIsExcluded(unittest.TestCase):
             self.assertEqual(f(name, url), "", name)
 
 
+class TestUnbalancedQuotesInExtinf(unittest.TestCase):
+    def test_stray_quote_does_not_turn_attributes_into_the_name(self):
+        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
+        tmp.write_text('#EXTM3U\n#EXTINF:-1 group-title="International News" '
+                       'tvg-logo="https://i.imgur.com/8MRNFb9.png"",DW English (1080p)\n'
+                       'https://example.com/dw/index.m3u8\n', encoding="utf-8")
+        chans, _ = import_file(tmp, "t")
+        self.assertEqual(len(chans), 1)
+        self.assertTrue(chans[0].name.startswith("DW English"), chans[0].name)
+
+
 class TestPersonalAppHostsAreRelays(unittest.TestCase):
     """A broadcaster does not serve its channel from a free serverless account;
     every published stream on one (21 on 14 December) was a relay."""
