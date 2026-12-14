@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T13:50:50.334054+00:00",
+ "generated_at": "2026-12-14T14:35:12.445440+00:00",
  "refresh": {
   "cron": "0 */3 * * *",
   "$note": "What the schedule asks for. GitHub defers scheduled runs under load, so measure the real cadence from the ages below rather than from the cron.",
@@ -7,40 +7,41 @@
  },
  "verification_age_hours": {
   "never_verified": 0,
-  "median": 16.2,
-  "p90": 31.7,
-  "worst": 47.2,
+  "median": 16.9,
+  "p90": 32.4,
+  "worst": 32.7,
   "distribution": {
-   "<6h": 8043,
-   "6-12h": 0,
+   "<6h": 8000,
+   "6-12h": 203,
    "12-24h": 4153,
-   "1-2d": 4480,
+   "1-2d": 4320,
    "2-7d": 0,
    ">7d": 0
   }
  },
  "dead_tile_exposure_hours": {
   "strikes_before_pulled": 2,
-  "typical": 32.4,
-  "worst_case": 94.5,
+  "typical": 33.8,
+  "worst_case": 65.4,
   "$note": "A channel that dies must fail this many consecutive probes before it leaves the TV, and probes come round only as often as the ages above. This is the window in which the owner can press a tile and get nothing."
  },
  "published": {
-  "total": 8557,
-  "one_probe_from_being_pulled": 1348,
-  "video_confirmed_by_decoder": 5581,
-  "video_never_confirmed": 2976,
+  "total": 8608,
+  "one_probe_from_being_pulled": 1338,
+  "video_confirmed_by_decoder": 5664,
+  "video_never_confirmed": 2944,
   "mostly_black_when_decoded": 44,
   "$note_unproven": "No decoder has yet opened these and got frames out. The manifest and segment checks describe the outside of a stream; only a decode speaks to what is in it. The rotation clears this backlog a few hundred channels per run."
  },
  "withheld": {
   "denied_host": 11,
-  "last_probe_failed": 3846,
-  "requires_custom_http_headers": 1544,
-  "same_stream_as_another_tile": 231,
-  "status_degraded": 77,
+  "last_probe_failed": 3783,
+  "legally_unclear": 159,
+  "requires_custom_http_headers": 1425,
+  "same_stream_as_another_tile": 236,
+  "status_degraded": 84,
   "status_invalid": 18,
-  "status_offline": 2186,
-  "unreliable": 206
+  "status_offline": 2140,
+  "unreliable": 212
  }
 }
