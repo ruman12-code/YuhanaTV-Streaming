@@ -132,6 +132,19 @@ _RELAY_HOST_RE = re.compile(
     r"chowdhury-shaheb\.com)$|\.workers\.dev$", re.IGNORECASE)
 
 
+# Free personal app-hosting platforms. A broadcaster distributes its linear
+# channel from its own domain or its CDN's, not from a free-tier serverless
+# account; what arrives from one of these is somebody re-streaming somebody
+# else's channel - "wapa-updater.onrender.com" refreshing WAPA-TV's tokens,
+# "cloudplay-sonyliv.pages.dev" serving Sony SAB, Bulgarian pay sports on
+# "cdn.bulgariatv.workers.dev". Measured on 14 December: every published stream
+# on these hosts (21) was a relay of a commercial channel.
+_PERSONAL_APP_HOST_RE = re.compile(
+    r"(?:^|\.)(?:workers\.dev|pages\.dev|vercel\.app|netlify\.app|onrender\.com|"
+    r"herokuapp\.com|glitch\.me|deno\.dev|repl\.co|replit\.app|github\.io|"
+    r"fly\.dev|railway\.app|koyeb\.app)$", re.IGNORECASE)
+
+
 def legally_unclear_reason(name: str, url: str = "") -> str:
     """Why a live stream is excluded as legally unclear, or '' when it is not."""
     if _RESELLER_NAME_RE.search(name or ""):
@@ -140,6 +153,8 @@ def legally_unclear_reason(name: str, url: str = "") -> str:
     host = (urlparse(url or "").hostname or "")
     if _PAID_HOST_RE.search(host):
         return f"served from a host that advertises paid content ({host})"
+    if _PERSONAL_APP_HOST_RE.search(host):
+        return f"re-streamed from a personal app-hosting account ({host}), not the broadcaster"
     if _PREMIUM_BRAND_RE.search(name or "") and _RELAY_HOST_RE.search(host):
         return f"subscription network relayed by a third party ({host})"
     return ""

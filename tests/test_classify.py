@@ -323,6 +323,40 @@ class TestLegallyUnclearIsExcluded(unittest.TestCase):
             self.assertEqual(f(name, url), "", name)
 
 
+class TestPersonalAppHostsAreRelays(unittest.TestCase):
+    """A broadcaster does not serve its channel from a free serverless account;
+    every published stream on one (21 on 14 December) was a relay."""
+
+    def test_relays_on_personal_app_hosts_are_excluded(self):
+        from src.content_policy import legally_unclear_reason as f
+        for name, url in (("Sony SAB HD", "https://cloudplay-sonyliv.pages.dev/sab.m3u8"),
+                          ("T Sports", "https://rangdhonulive.samiulislamabhi.workers.dev/t.m3u8"),
+                          ("WAPA-TV 4.1", "https://wapa-updater.onrender.com/live.m3u8"),
+                          ("Asianet HD", "https://listas-m3u8.github.io/asianet.m3u8"),
+                          ("Imai TV", "https://jalworldiptv.vercel.app/imai.m3u8")):
+            self.assertIn("personal app-hosting", f(name, url), name)
+
+    def test_lookalike_domains_are_not_caught(self):
+        from src.content_policy import legally_unclear_reason as f
+        for url in ("https://workers.dev.example.com/a.m3u8",
+                    "https://cdn.github.io.tv/a.m3u8",
+                    "https://news.onrenderx.com/a.m3u8"):
+            self.assertEqual(f("Some News", url), "", url)
+
+    def test_redirect_destination_is_screened_too(self):
+        from src import config
+        from src.generators.live import LiveGenerator
+        from src.models import Channel
+        gen = LiveGenerator(config.load(use_cache=False), Path(tempfile.mkdtemp()))
+        ch = Channel(id="r", name="Some TV", category="general", status="ACTIVE",
+                     stream_url="https://short.example.com/s.m3u8",
+                     final_url="https://x.y.workers.dev/s.m3u8",
+                     checks_total=40, checks_ok=40)
+        pub, held = gen._partition([ch], allow_unverified=False)
+        self.assertEqual(pub, [])
+        self.assertIn("legally_unclear", held)
+
+
 class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
     def test_premium_brand_through_a_relay_is_excluded(self):
         from src.content_policy import legally_unclear_reason as f

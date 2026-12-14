@@ -216,7 +216,16 @@ class LiveGenerator:
                 continue
             # Also here, not only at ingest: a record that leaves its source is
             # retained for weeks, and the rule must apply to it from today.
-            if legally_unclear_reason(ch.name, ch.publish_url or ch.stream_url):
+            if (legally_unclear_reason(ch.name, ch.publish_url or ch.stream_url)
+                    or legally_unclear_reason(ch.name, ch.final_url or "")):
+                hold("legally_unclear", ch)
+                continue
+            # HTTP 451 is "Unavailable For Legal Reasons" (RFC 7725): the server
+            # itself says a legal demand stops it serving this. That is the
+            # owner's "legally unclear" case by definition, not a region
+            # refusal - it was being published as one, which put Sony SAB from
+            # a pages.dev relay and T Sports from a personal worker on the TV.
+            if ch.last_http_status == 451:
                 hold("legally_unclear", ch)
                 continue
             # SS IPTV cannot send a per-stream Referer or User-Agent; a stream that
@@ -385,7 +394,7 @@ class LiveGenerator:
         """True when the probe's failure says more about the runner than the stream.
 
         The failure must be a refusal rather than an absence: an explicit
-        403/451, or a source that marks the channel fenced to its home
+        403 (a 451 is a legal refusal and is held earlier), or a source that marks the channel fenced to its home
         territory. A DNS failure, a refused connection or a 404 is a dead
         stream from everywhere and stays withheld - that is a measurement of
         the stream, not of where we stood when we took it.
@@ -398,7 +407,7 @@ class LiveGenerator:
         # somebody else's CDN, not a measurement. A refusal means the origin
         # would not serve THIS vantage point, which is the one place we know the
         # owner is not watching from.
-        if ch.last_http_status in (403, 451):
+        if ch.last_http_status == 403:
             return True
         # The source's geo tag is a hint that a failure MAY be a refusal. It is
         # not a licence to publish a stream whose recorded failure is something
