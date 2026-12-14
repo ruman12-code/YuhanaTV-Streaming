@@ -1,0 +1,39 @@
+name: Diagnose streams
+
+# Read-only. Prints what a stream's servers actually return from the runner -
+# master playlist, variant, first segment and ffprobe's view - for channels
+# picked from the registry. Writes nothing to the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      match:
+        description: "Python regex on channel name or URL host (case-insensitive)"
+        required: true
+        default: "jagobd|ncare|aynaott"
+      category:
+        description: "Registry category file to read"
+        required: true
+        default: "bangladesh"
+      limit:
+        description: "Maximum channels to diagnose"
+        required: true
+        default: "12"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure ffmpeg is present
+        run: command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Diagnose
+        env:
+          MATCH: ${{ github.event.inputs.match }}
+          CATEGORY: ${{ github.event.inputs.category }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: python3 scripts/diagnose_streams.py
