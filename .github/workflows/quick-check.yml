@@ -40,6 +40,11 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch as it is when this job gets the content-write lock, not
+          # the commit the run was triggered on: a run that queued behind
+          # another writer must start from that writer's results.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -86,8 +91,16 @@ jobs:
           rm -f bd-alarm.md
           python3 scripts/audit_bd_health.py --alarm-file bd-alarm.md
           if [ -f bd-alarm.md ]; then
-            gh api "repos/$REPO/issues" -f title="Bangladesh screen: automatic alarm" \
-              -F body=@bd-alarm.md --jq .html_url
+            # One open alarm at a time: a change is a comment on it. Two runs
+            # raising the same alarm minutes apart opened two issues.
+            title="Bangladesh screen: automatic alarm"
+            open_no=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+                        --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+            if [ -n "$open_no" ]; then
+              gh api "repos/$REPO/issues/$open_no/comments" -F body=@bd-alarm.md --jq .html_url
+            else
+              gh api "repos/$REPO/issues" -f title="$title" -F body=@bd-alarm.md --jq .html_url
+            fi
             rm -f bd-alarm.md
           fi
 
@@ -101,19 +114,33 @@ jobs:
             exit 0
           fi
           git commit -m "chore: quick check of watched channels [skip ci]"
+          # Replay this run's commit on top of the remote - never copy this
+          # run's tree over it. The copy that used to be here reverted a full
+          # refresh on 14 December: a quick check that had queued behind it
+          # pushed its stale data/ wholesale and 105 news records (and every
+          # other category) went back to the previous run's results. A rebase
+          # keeps both sides' non-overlapping changes; where the same lines
+          # differ, and for modify/delete conflicts, this run's side wins.
+          # Deletions replay as deletions, so a playlist this run removed
+          # cannot survive as an orphan.
+          replay_onto_remote() {
+            local mine
+            mine=$(git rev-parse HEAD)
+            git fetch origin "$GITHUB_REF_NAME"
+            if git rebase -X theirs "origin/$GITHUB_REF_NAME"; then return 0; fi
+            git diff --name-only --diff-filter=U | while IFS= read -r p; do
+              if git cat-file -e "$mine:$p" 2>/dev/null; then
+                git checkout "$mine" -- "$p"
+              else
+                git rm -q -- "$p"
+              fi
+            done
+            GIT_EDITOR=true git rebase --continue || { git rebase --abort; return 1; }
+          }
           for attempt in 1 2 3; do
             if git push origin HEAD:"$GITHUB_REF_NAME"; then exit 0; fi
-            echo "push rejected (attempt $attempt); rebasing onto the remote"
-            STAGE=$(mktemp -d)
-            cp -r playlists data "$STAGE"/
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-            rm -rf playlists
-            cp -r "$STAGE"/. .
-            rm -rf "$STAGE"
-            git add -A playlists data
-            git diff --cached --quiet && exit 0
-            git commit -m "chore: quick check of watched channels [skip ci]"
+            echo "push rejected (attempt $attempt); replaying onto the remote"
+            replay_onto_remote || { echo "could not replay onto the remote" >&2; exit 1; }
           done
           echo "could not push after 3 attempts" >&2
           exit 1
