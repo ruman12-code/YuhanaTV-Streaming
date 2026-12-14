@@ -131,7 +131,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -157,7 +157,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # One retry. On 14 December a quick check refreshed Bangladesh from 10
+      # tiles to 25 and the deploy failed on a transient "Fetching artifact
+      # metadata failed": the playlists were committed but the TV kept the old
+      # ones until the next run. The artifact is already uploaded; only the
+      # deploy call is repeated.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 90
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   # One chain only: a newer pacer cancels an older one that is still waiting,
