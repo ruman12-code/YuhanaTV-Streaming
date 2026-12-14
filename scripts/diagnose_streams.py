@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from src.util.urls import check_url  # noqa: E402
+from src.validators import decode as dec  # noqa: E402
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -135,6 +136,10 @@ def main() -> int:
                   f"sniff={sniff(s.get('body') or b'')} err={s.get('error', '')} url={surl[:140]}")
         print(f"  ffprobe (as validator) {ffprobe(url, ua, ref)}")
         print(f"  ffprobe (browser UA)   {ffprobe(url, BROWSER_UA, ref)}")
+        d = dec.decode(url, seconds=4, timeout=45, referrer=ref, agent=ua)
+        print(f"  validator decode       opened={d.opened} video={d.has_video} "
+              f"{d.width}x{d.height} frames={d.frames} black={d.black_fraction:.0%} "
+              f"verdict={dec.verdict(d)!r} hls_args={dec._hls_args()}")
         print()
     return 0
 

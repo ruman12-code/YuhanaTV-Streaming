@@ -768,7 +768,19 @@ class StreamValidator:
                                referrer=channel.http_referrer,
                                agent=channel.http_user_agent)
             result.decode_measured = d.measured
-            if d.measured:
+            if d.measured and not d.opened and result.segment_ok:
+                # The decoder could not get in, yet the segment probe fetched
+                # real media from this same stream. That is the instrument
+                # failing, not the channel: ffmpeg's HLS name checks refused
+                # jagobd's "*.png" MPEG-TS segments and twenty Bangladeshi
+                # channels were withheld as "no video" while their segments
+                # were 700 KB of valid video. Fall back to the outside checks,
+                # which did measure something, and keep the note for the record.
+                result.decode_measured = False
+                stages.append(StageResult(
+                    "decode", True, "decoder could not open the stream; "
+                    f"segment is media, so the outside checks decide ({d.error})"))
+            if result.decode_measured:
                 result.video_confirmed = bool(d.has_video and d.frames)
                 result.black_fraction = round(d.black_fraction, 3)
                 # A decoded size is measured; a manifest's RESOLUTION is a claim.

@@ -38,6 +38,36 @@ from dataclasses import dataclass, field, asdict
 # anywhere, and this one is not allowed to point at the filesystem.
 _PROTOCOLS = "http,https,tcp,tls,crypto,httpproxy"
 
+# HLS segment-name checks, added to ffmpeg's HLS demuxer as a security
+# measure and switched off here, deliberately. jagobd and ncare name their
+# MPEG-TS segments "*.png" (Content-Type video/MP2T, 0x47 sync bytes - real
+# video). Once the runner's ffmpeg gained `allowed_segment_extensions`, every
+# one of their roughly twenty channels was refused at parse time and recorded
+# as "no video stream": six weeks of Bangladeshi channels withheld for a file
+# name. The check exists so a crafted playlist cannot point ffmpeg at local
+# files with odd extensions; `_PROTOCOLS` already excludes `file` (and every
+# protocol that is not network I/O), so relaxing the name check here gives
+# that attacker nothing. Each option is passed only when this ffmpeg has it.
+_HLS_RELAX = (("allowed_segment_extensions", "ALL"), ("extension_picky", "0"))
+_hls_args_cache: list[str] | None = None
+
+
+def _hls_args() -> list[str]:
+    global _hls_args_cache
+    if _hls_args_cache is None:
+        try:
+            p = subprocess.run(["ffprobe", "-hide_banner", "-h", "demuxer=hls"],
+                               capture_output=True, text=True, timeout=10,
+                               stdin=subprocess.DEVNULL, check=False)
+            text = (p.stdout or "") + (p.stderr or "")
+        except (OSError, subprocess.TimeoutExpired):
+            text = ""
+        _hls_args_cache = [a for name, value in _HLS_RELAX
+                           if re.search(rf"-{name}\b", text)
+                           for a in (f"-{name}", value)]
+    return list(_hls_args_cache)
+
+
 _BLACK_RE = re.compile(r"black_start:([\d.]+)\s+black_end:([\d.]+)\s+black_duration:([\d.]+)")
 _FRAME_RE = re.compile(r"frame=\s*(\d+)")
 
@@ -48,6 +78,10 @@ class DecodeResult:
     not be run at all, which is never held against a channel."""
 
     measured: bool = False
+    # True only when ffprobe opened the stream and listed what it holds. A
+    # stream the decoder could not open says nothing about whether it has a
+    # picture, and must never be reported as "no video".
+    opened: bool = False
     has_video: bool = False
     has_audio: bool = False
     codec: str = ""
@@ -109,7 +143,7 @@ def describe(url: str, *, timeout: float = 25.0, referrer: str = "",
     cmd = ["ffprobe", "-v", "error", "-hide_banner",
            "-protocol_whitelist", _PROTOCOLS,
            "-rw_timeout", str(int(timeout * 1_000_000)),
-           *_headers(referrer, agent),
+           *_headers(referrer, agent), *_hls_args(),
            "-print_format", "json", "-show_streams", "-show_format", url]
     code, out, err = _run(cmd, timeout)
     r.measured = True
@@ -122,7 +156,12 @@ def describe(url: str, *, timeout: float = 25.0, referrer: str = "",
     except ValueError:
         r.error = "ffprobe returned unparseable json"
         return r
-    for st in payload.get("streams", []):
+    streams = payload.get("streams", []) or []
+    if not streams:
+        r.error = "decoder opened the stream but found nothing in it"
+        return r
+    r.opened = True
+    for st in streams:
         kind = st.get("codec_type")
         if kind == "video" and not r.has_video:
             r.has_video = True
@@ -151,7 +190,7 @@ def decode(url: str, *, seconds: float = 4.0, timeout: float = 45.0,
     cmd = ["ffmpeg", "-v", "info", "-hide_banner", "-nostdin",
            "-protocol_whitelist", _PROTOCOLS,
            "-rw_timeout", str(int(timeout * 1_000_000)),
-           *_headers(referrer, agent),
+           *_headers(referrer, agent), *_hls_args(),
            "-i", url,
            "-t", str(seconds),
            "-an", "-sn", "-dn",
@@ -192,6 +231,11 @@ def verdict(r: DecodeResult, *, min_frames: int = 10,
     """
     if not r.measured:
         return ""
+    if not r.opened and not r.has_video:   # finding video implies it opened
+        # Inconclusive, and worded so it is classed as such: the decoder failed,
+        # not the channel. "no video stream" is reserved for the case where the
+        # container was read and genuinely carries no picture.
+        return f"no frame could be decoded (decoder could not open the stream: {r.error})"
     if not r.has_video:
         return "no video stream in the container (plays as a black screen)"
     if r.error and r.frames == 0:
