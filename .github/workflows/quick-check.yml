@@ -166,7 +166,7 @@ jobs:
     needs: [quick, deploy]
     if: always() && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     concurrency:
       group: quick-check-pacer
       cancel-in-progress: true
@@ -181,15 +181,29 @@ jobs:
           REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
         run: |
+          runs="repos/$REPO/actions/workflows/update-iptv.yml/runs?per_page=30"
+          # A full refresh waiting for the content-write lock is CANCELLED by
+          # GitHub the moment another job queues in that group - that is how
+          # concurrency groups treat a pending run. Let it start first (up to
+          # 20 minutes), so this dispatch can never throw away a refresh.
+          for i in $(seq 1 40); do
+            waiting=$(gh api "$runs" --jq '[.workflow_runs[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+            [ "$waiting" = "0" ] && break
+            echo "a full refresh is waiting for the lock; letting it start ($i/40)"
+            sleep 30
+          done
           gh api -X POST "repos/$REPO/actions/workflows/quick-check.yml/dispatches" -f ref="$REF"
-          # The full refresh too, when its last start is more than 3 hours old.
-          last=$(gh api "repos/$REPO/actions/workflows/update-iptv.yml/runs?per_page=1" \
-                   --jq '.workflow_runs[0].run_started_at // ""')
+          # The full refresh too, when the last one that actually RAN started
+          # more than 3 hours ago. A superseded run is "cancelled" with a start
+          # time equal to its creation and never ran - counting it, as the first
+          # version did, made a stale refresh look fresh. One queued or running
+          # now counts as current.
+          busy=$(gh api "$runs" --jq '[.workflow_runs[] | select(.status!="completed")] | length')
+          last=$(gh api "$runs" --jq '[.workflow_runs[] | select(.status=="completed" and .conclusion!="cancelled" and .conclusion!="skipped")][0].run_started_at // ""')
           age=999999
           [ -n "$last" ] && age=$(( $(date +%s) - $(date -d "$last" +%s) ))
-          echo "last full refresh started ${age}s ago"
-          if [ "$age" -gt 10800 ]; then
+          echo "full refresh: ${busy} queued or running; last completed one started ${age}s ago"
+          if [ "$busy" = "0" ] && [ "$age" -gt 10800 ]; then
             gh api -X POST "repos/$REPO/actions/workflows/update-iptv.yml/dispatches" -f ref="$REF"
             echo "full refresh dispatched"
           fi
-
