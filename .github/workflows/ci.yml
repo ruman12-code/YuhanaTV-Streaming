@@ -31,5 +31,16 @@ jobs:
         env:
           YUHANA_SKIP_BUILD_OUTPUT_TESTS: "1"
         run: python3 -m unittest discover -s tests -v
+      # The same suite with the clock 60 days ahead. A test holding a calendar
+      # date passes the day it is written and fails once the date ages past a
+      # window in the code - on 15 December one did, and since the full refresh
+      # runs these tests before building, five refreshes in a row failed. This
+      # catches that the day the test is pushed, not weeks later.
+      - name: Unit tests with the clock 60 days ahead
+        env:
+          YUHANA_SKIP_BUILD_OUTPUT_TESTS: "1"
+        run: |
+          sudo apt-get install -y -qq faketime || { sudo apt-get update -qq && sudo apt-get install -y -qq faketime; }
+          faketime -f "+60d" python3 -m unittest discover -s tests
       - name: Structural validation of committed playlists
         run: python3 scripts/pipeline.py verify --verbose

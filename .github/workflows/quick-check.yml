@@ -211,6 +211,7 @@ jobs:
       cancel-in-progress: true
     permissions:
       actions: write
+      issues: write
     steps:
       - name: Wait for the next slot
         run: sleep 2700
@@ -245,4 +246,21 @@ jobs:
           if [ "$busy" = "0" ] && [ "$age" -gt 10800 ]; then
             gh api -X POST "repos/$REPO/actions/workflows/update-iptv.yml/dispatches" -f ref="$REF"
             echo "full refresh dispatched"
+          fi
+          # A failing full refresh is otherwise silent: on 15 December a broken
+          # test stopped five in a row over 12 hours while the quick checks
+          # carried on and nothing said so. Two failures in a row of runs that
+          # actually ran raise (or add to) one open issue.
+          fails=$(gh api "$runs" --jq '[.workflow_runs[] | select(.status=="completed" and .conclusion!="cancelled" and .conclusion!="skipped")][0:2] | map(select(.conclusion=="failure")) | length')
+          if [ "$fails" = "2" ]; then
+            url=$(gh api "$runs" --jq '[.workflow_runs[] | select(.conclusion=="failure")][0].html_url')
+            title="Full refresh failing"
+            body="The last two full refreshes (Update IPTV) failed, so channels outside the watch list are not being re-checked and the build is not being republished. Latest failure: $url"
+            open_no=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+                        --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+            if [ -z "$open_no" ]; then
+              gh api "repos/$REPO/issues" -f title="$title" -f body="$body" --jq .html_url
+            elif ! gh api "repos/$REPO/issues/$open_no/comments" --jq '.[].body' | grep -qF "$url"; then
+              gh api "repos/$REPO/issues/$open_no/comments" -f body="Still failing: $url" --jq .html_url
+            fi
           fi
