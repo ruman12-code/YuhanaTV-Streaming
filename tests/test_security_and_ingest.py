@@ -754,8 +754,9 @@ class TestHomeProbeOverridesCI(unittest.TestCase):
         self.assertEqual([c.id for c in pub], ["b"])
 
     def test_a_newer_definitive_ci_failure_beats_an_older_pass_at_home(self):
-        self._probe({"a": {"status": "ACTIVE", "at": "2026-12-01T00:00:00+00:00"}})
-        self.gen.home_probe["a"]["at"] = self._now(days=-3)
+        # Relative, never a calendar date: a fixed "2026-12-01" aged past the
+        # 14-day expiry on 15 December and failed every full refresh for 12 hours.
+        self._probe({"a": {"status": "ACTIVE", "at": self._now(days=-3)}})
         ch = self._ch("a", "OFFLINE", status_reason="HTTP 404 Not Found",
                       consecutive_failures=3, last_verified=self._now())
         pub, _ = self.gen._partition([ch], allow_unverified=False)
