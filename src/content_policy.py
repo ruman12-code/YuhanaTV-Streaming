@@ -97,23 +97,15 @@ def is_adult(*fields: str) -> bool:
     return bool(adult_reason(*fields))
 
 
-# --- legally unclear streams --------------------------------------------------
-# Owner's rule (spec section 28): "For legally unclear content: EXCLUDE FROM
-# PLAYBACK." Two signals, both specific, neither a guess about a broadcaster:
-#   * the "channel" is named after an IPTV playlist / reseller brand rather
-#     than a broadcaster - it says nothing about what it carries or who owns it;
-#   * the host advertises that it relays paid content.
-# "M3U World 4K" at m3uworld4k.paid4k.workers.dev arrived filed under
-# Bangladesh at 360p and was published there. Kept deliberately narrow: a
-# broadcaster's own name on an unfamiliar host is not, by itself, a finding.
-_RESELLER_NAME_RE = re.compile(
-    r"(?<![\w])(?:m3u\s*world|iptv\s*(?:world|smarters|premium|pro)|premium\s*iptv|"
-    r"paid\s*iptv)(?![\w])", re.IGNORECASE)
-_PAID_HOST_RE = re.compile(r"(?:^|[.-])paid(?:\d*k|iptv)?[.-]", re.IGNORECASE)
-
-
-# Subscription networks ("do not redistribute stolen premium channels"). These
-# are sold through pay-TV operators; the same brands DO appear legitimately on
+# --- pay-TV networks through third-party relays -------------------------------
+# The owner withdrew the "legally unclear" rule (spec section 28) on
+# 15 December; the reseller-name, paid-host, personal-app-host and HTTP 451
+# holds it produced are gone. One exclusion stays, and it is the maintainer's
+# line rather than the owner's rule: the playlists are published on a public
+# site, and listing a pay-TV network that a third party is relaying
+# redistributes a paid channel.
+#
+# These are sold through pay-TV operators; the same brands DO appear legitimately on
 # their own hosts and on free ad-supported services (Pluto TV, Samsung TV Plus),
 # so the brand alone decides nothing. What decides is a brand like this coming
 # through a third-party relay: a Bangladeshi OTT's open server carrying HBO or
@@ -132,29 +124,10 @@ _RELAY_HOST_RE = re.compile(
     r"chowdhury-shaheb\.com)$|\.workers\.dev$", re.IGNORECASE)
 
 
-# Free personal app-hosting platforms. A broadcaster distributes its linear
-# channel from its own domain or its CDN's, not from a free-tier serverless
-# account; what arrives from one of these is somebody re-streaming somebody
-# else's channel - "wapa-updater.onrender.com" refreshing WAPA-TV's tokens,
-# "cloudplay-sonyliv.pages.dev" serving Sony SAB, Bulgarian pay sports on
-# "cdn.bulgariatv.workers.dev". Measured on 14 December: every published stream
-# on these hosts (21) was a relay of a commercial channel.
-_PERSONAL_APP_HOST_RE = re.compile(
-    r"(?:^|\.)(?:workers\.dev|pages\.dev|vercel\.app|netlify\.app|onrender\.com|"
-    r"herokuapp\.com|glitch\.me|deno\.dev|repl\.co|replit\.app|github\.io|"
-    r"fly\.dev|railway\.app|koyeb\.app)$", re.IGNORECASE)
-
-
-def legally_unclear_reason(name: str, url: str = "") -> str:
-    """Why a live stream is excluded as legally unclear, or '' when it is not."""
-    if _RESELLER_NAME_RE.search(name or ""):
-        return "named after an IPTV playlist brand, not a broadcaster"
+def pay_tv_relay_reason(name: str, url: str = "") -> str:
+    """Why a live stream is withheld as a relayed pay-TV network, or ''."""
     from urllib.parse import urlparse
     host = (urlparse(url or "").hostname or "")
-    if _PAID_HOST_RE.search(host):
-        return f"served from a host that advertises paid content ({host})"
-    if _PERSONAL_APP_HOST_RE.search(host):
-        return f"re-streamed from a personal app-hosting account ({host}), not the broadcaster"
     if _PREMIUM_BRAND_RE.search(name or "") and _RELAY_HOST_RE.search(host):
-        return f"subscription network relayed by a third party ({host})"
+        return f"pay-TV network relayed by a third party ({host})"
     return ""

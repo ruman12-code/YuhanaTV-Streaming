@@ -290,37 +290,31 @@ class TestTheOwnersPlacementIsFinal(unittest.TestCase):
         self.assertEqual(self._one("Bangladesh", "Global TV").category, "bangladesh")
 
 
-class TestLegallyUnclearIsExcluded(unittest.TestCase):
-    """Spec section 28: legally unclear content is excluded from playback.
-    "M3U World 4K" - a playlist brand on a "paid4k" host - was published on
-    the Bangladesh screen."""
+class TestLegallyUnclearRuleWithdrawn(unittest.TestCase):
+    """The owner withdrew the "legally unclear" rule on 15 December: a playlist
+    brand name, a "paid" host and a personal app host no longer hold a channel."""
 
-    def test_reseller_brand_is_rejected_at_ingest(self):
-        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
-        tmp.write_text('#EXTM3U\n#EXTINF:-1 tvg-id="M3UWorld4K.bd" group-title="Bangladesh",'
-                       'M3U World 4K\nhttps://m3uworld4k.paid4k.workers.dev/index.m3u8\n',
-                       encoding="utf-8")
-        chans, stats = import_file(tmp, "t")
-        self.assertEqual(chans, [])
-
-    def test_retained_record_is_held_at_publication(self):
+    def test_former_holds_are_published(self):
         from src import config
         from src.generators.live import LiveGenerator
         from src.models import Channel
         gen = LiveGenerator(config.load(use_cache=False), Path(tempfile.mkdtemp()))
-        ch = Channel(id="m", name="M3U World 4K", category="bangladesh", status="ACTIVE",
-                     stream_url="https://m3uworld4k.paid4k.workers.dev/index.m3u8",
-                     checks_total=40, checks_ok=40)
-        pub, held = gen._partition([ch], allow_unverified=False)
-        self.assertEqual(pub, [])
-        self.assertIn("legally_unclear", held)
+        chans = [Channel(id=f"c{i}", name=n, category="general", status="ACTIVE",
+                         stream_url=u, checks_total=40, checks_ok=40)
+                 for i, (n, u) in enumerate((
+                     ("M3U World 4K", "https://m3uworld4k.paid4k.workers.dev/index.m3u8"),
+                     ("Telefe Salta", "https://canal11.unpocodeawita.workers.dev/t.m3u8"),
+                     ("Some TV", "https://x.pages.dev/s.m3u8")))]
+        pub, held = gen._partition(chans, allow_unverified=False)
+        self.assertEqual(len(pub), 3, held)
 
-    def test_broadcasters_are_untouched(self):
-        from src.content_policy import legally_unclear_reason as f
-        for name, url in (("Channel S", "https://app.ncare.live/a/playlist.m3u8"),
-                          ("Somoy TV", "https://tvsen6.aynaott.com/x/index.m3u8"),
-                          ("Paidia", "https://paidia.example.com/live.m3u8")):
-            self.assertEqual(f(name, url), "", name)
+    def test_reseller_brand_is_imported(self):
+        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
+        tmp.write_text('#EXTM3U\n#EXTINF:-1 tvg-id="M3UWorld4K.bd" group-title="Bangladesh",'
+                       'M3U World 4K\nhttps://m3uworld4k.paid4k.workers.dev/index.m3u8\n',
+                       encoding="utf-8")
+        chans, _ = import_file(tmp, "t")
+        self.assertEqual(len(chans), 1)
 
 
 class TestUnbalancedQuotesInExtinf(unittest.TestCase):
@@ -334,52 +328,33 @@ class TestUnbalancedQuotesInExtinf(unittest.TestCase):
         self.assertTrue(chans[0].name.startswith("DW English"), chans[0].name)
 
 
-class TestPersonalAppHostsAreRelays(unittest.TestCase):
-    """A broadcaster does not serve its channel from a free serverless account;
-    every published stream on one (21 on 14 December) was a relay."""
+class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
+    """Kept after the owner withdrew section 28: the maintainer's own line on a
+    public playlist."""
 
-    def test_relays_on_personal_app_hosts_are_excluded(self):
-        from src.content_policy import legally_unclear_reason as f
-        for name, url in (("Sony SAB HD", "https://cloudplay-sonyliv.pages.dev/sab.m3u8"),
-                          ("T Sports", "https://rangdhonulive.samiulislamabhi.workers.dev/t.m3u8"),
-                          ("WAPA-TV 4.1", "https://wapa-updater.onrender.com/live.m3u8"),
-                          ("Asianet HD", "https://listas-m3u8.github.io/asianet.m3u8"),
-                          ("Imai TV", "https://jalworldiptv.vercel.app/imai.m3u8")):
-            self.assertIn("personal app-hosting", f(name, url), name)
-
-    def test_lookalike_domains_are_not_caught(self):
-        from src.content_policy import legally_unclear_reason as f
-        for url in ("https://workers.dev.example.com/a.m3u8",
-                    "https://cdn.github.io.tv/a.m3u8",
-                    "https://news.onrenderx.com/a.m3u8"):
-            self.assertEqual(f("Some News", url), "", url)
-
-    def test_redirect_destination_is_screened_too(self):
+    def test_relayed_pay_tv_is_held_at_publication(self):
         from src import config
         from src.generators.live import LiveGenerator
         from src.models import Channel
         gen = LiveGenerator(config.load(use_cache=False), Path(tempfile.mkdtemp()))
-        ch = Channel(id="r", name="Some TV", category="general", status="ACTIVE",
-                     stream_url="https://short.example.com/s.m3u8",
-                     final_url="https://x.y.workers.dev/s.m3u8",
+        ch = Channel(id="s", name="Sky Nature", category="documentary", status="ACTIVE",
+                     stream_url="https://tvsen6.aynaott.com/x/index.m3u8",
                      checks_total=40, checks_ok=40)
         pub, held = gen._partition([ch], allow_unverified=False)
         self.assertEqual(pub, [])
-        self.assertIn("legally_unclear", held)
+        self.assertIn("pay_tv_relay", held)
 
-
-class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
     def test_premium_brand_through_a_relay_is_excluded(self):
-        from src.content_policy import legally_unclear_reason as f
+        from src.content_policy import pay_tv_relay_reason as f
         self.assertTrue(f("Sky Nature", "https://tvsen6.aynaott.com/x/index.m3u8"))
         self.assertTrue(f("Star Sports 2", "https://tvsen7.aynaott.com/x/index.m3u8"))
         self.assertTrue(f("HBO", "https://x.y.workers.dev/hbo.m3u8"))
 
     def test_same_brand_on_an_official_free_service_is_kept(self):
-        from src.content_policy import legally_unclear_reason as f
+        from src.content_policy import pay_tv_relay_reason as f
         self.assertEqual(f("Comedy Central Pluto TV", "https://service-stitcher.clusters.pluto.tv/x.m3u8"), "")
 
     def test_free_channels_on_the_same_relay_are_kept(self):
-        from src.content_policy import legally_unclear_reason as f
+        from src.content_policy import pay_tv_relay_reason as f
         for name in ("Aamar Bangla", "Kolkata TV", "Goldmines", "Somoy TV", "T Sports"):
             self.assertEqual(f(name, "https://tvsen6.aynaott.com/x/index.m3u8"), "", name)

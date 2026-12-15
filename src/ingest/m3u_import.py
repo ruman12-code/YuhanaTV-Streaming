@@ -16,7 +16,7 @@ from pathlib import Path
 
 from ..models import Channel, slugify, stable_id
 from ..util.urls import check_url, host_of
-from ..content_policy import adult_channel_reason, legally_unclear_reason
+from ..content_policy import adult_channel_reason, pay_tv_relay_reason
 from ..classify import (categorise, clean_display_name, is_bangladeshi,
                         country_for_strong_bd_name, owner_decision,
                         is_geo_blocked, is_not_24_7)
@@ -209,9 +209,9 @@ def entry_to_channel(entry: ParsedEntry, source_id: str) -> tuple[Channel | None
     adult = adult_channel_reason(raw_name, group_slug)
     if adult:
         return None, f"adult content ({adult})"
-    unclear = legally_unclear_reason(raw_name, entry.url)
-    if unclear:
-        return None, f"legally unclear ({unclear})"
+    relayed = pay_tv_relay_reason(raw_name, entry.url)
+    if relayed:
+        return None, relayed
 
     country, language = GROUP_TO_LOCALE.get(group_slug, ("", ""))
     guessed = bool(country)

@@ -26,7 +26,7 @@ from .m3u import M3UBuilder
 from .catalog import live_meta, subgroup_meta, region_meta, LIVE_CATEGORY_META
 from .countries import continent_of, continent_meta, COUNTRY_NAMES
 from ..classify import movie_language_bucket, display_key, clean_display_name
-from ..content_policy import legally_unclear_reason
+from ..content_policy import pay_tv_relay_reason
 
 # The validator's wording for the one DEGRADED cause that still plays on a TV.
 # Anchored, so "manifest served but the first segment was not fetchable" can
@@ -265,17 +265,9 @@ class LiveGenerator:
                 continue
             # Also here, not only at ingest: a record that leaves its source is
             # retained for weeks, and the rule must apply to it from today.
-            if (legally_unclear_reason(ch.name, ch.publish_url or ch.stream_url)
-                    or legally_unclear_reason(ch.name, ch.final_url or "")):
-                hold("legally_unclear", ch)
-                continue
-            # HTTP 451 is "Unavailable For Legal Reasons" (RFC 7725): the server
-            # itself says a legal demand stops it serving this. That is the
-            # owner's "legally unclear" case by definition, not a region
-            # refusal - it was being published as one, which put Sony SAB from
-            # a pages.dev relay and T Sports from a personal worker on the TV.
-            if ch.last_http_status == 451:
-                hold("legally_unclear", ch)
+            if (pay_tv_relay_reason(ch.name, ch.publish_url or ch.stream_url)
+                    or pay_tv_relay_reason(ch.name, ch.final_url or "")):
+                hold("pay_tv_relay", ch)
                 continue
             # SS IPTV cannot send a per-stream Referer or User-Agent; a stream that
             # needs them is a guaranteed failure on the TV, so it is never published.
@@ -443,7 +435,7 @@ class LiveGenerator:
         """True when the probe's failure says more about the runner than the stream.
 
         The failure must be a refusal rather than an absence: an explicit
-        403 (a 451 is a legal refusal and is held earlier), or a source that marks the channel fenced to its home
+        403/451, or a source that marks the channel fenced to its home
         territory. A DNS failure, a refused connection or a 404 is a dead
         stream from everywhere and stays withheld - that is a measurement of
         the stream, not of where we stood when we took it.
@@ -456,7 +448,7 @@ class LiveGenerator:
         # somebody else's CDN, not a measurement. A refusal means the origin
         # would not serve THIS vantage point, which is the one place we know the
         # owner is not watching from.
-        if ch.last_http_status == 403:
+        if ch.last_http_status in (403, 451):
             return True
         # The source's geo tag is a hint that a failure MAY be a refusal. It is
         # not a licence to publish a stream whose recorded failure is something

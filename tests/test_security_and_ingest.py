@@ -587,18 +587,10 @@ class TestRegionBlockedChannels(unittest.TestCase):
                        tags=list(tags), checks_total=10, checks_ok=0)
 
     def test_refusal_in_the_viewers_region_is_published(self):
-        pub, _ = self.gen._partition([self._ch("bd", http=403)],
-                                     allow_unverified=False)
-        self.assertEqual(len(pub), 1)
-
-    def test_unavailable_for_legal_reasons_is_held_anywhere(self):
-        """451 is a legal refusal (RFC 7725), the owner's "legally unclear"
-        case - not a region refusal, wherever the channel comes from."""
-        for country in ("bd", "gb", "us"):
-            pub, held = self.gen._partition([self._ch(country, http=451)],
-                                            allow_unverified=False)
-            self.assertEqual(pub, [], country)
-            self.assertIn("legally_unclear", held)
+        for code in (403, 451):
+            pub, _ = self.gen._partition([self._ch("bd", http=code)],
+                                         allow_unverified=False)
+            self.assertEqual(len(pub), 1, code)
 
     def test_source_marked_geo_block_in_region_is_published(self):
         pub, _ = self.gen._partition([self._ch("in", tags=("news", "geo-blocked"))],
@@ -616,7 +608,7 @@ class TestRegionBlockedChannels(unittest.TestCase):
         """
         pub, _ = self.gen._partition([self._ch("us", http=403)], allow_unverified=False)
         self.assertEqual(len(pub), 1)
-        pub, _ = self.gen._partition([self._ch("gb", http=403)], allow_unverified=False)
+        pub, _ = self.gen._partition([self._ch("gb", http=451)], allow_unverified=False)
         self.assertEqual(len(pub), 1)
 
     def test_an_absence_is_still_an_absence_anywhere(self):
