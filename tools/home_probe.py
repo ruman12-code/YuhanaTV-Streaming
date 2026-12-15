@@ -27,6 +27,13 @@ Usage
     python3 tools/home_probe.py --limit 200     # try a sample first
     python3 tools/home_probe.py --category bangladesh
     python3 tools/home_probe.py --published-only
+    python3 tools/home_probe.py --candidates-only   # just the alternative
+                                                    # feeds (ATN), ~2 minutes
+
+Every run also tries the alternative feeds in data/candidates.json for any
+channel whose own feed is dead - the ATN Bangla and ATN News listings that only
+time out from the US. One that plays from your network is adopted by the next
+build, and its tile appears.
 
 Stop it at any time with Ctrl-C: finished results are already on disk and the
 next run continues where it left off. When it is done, commit the file it wrote. Each result
@@ -73,16 +80,59 @@ def _on_sigint(signum, frame):  # noqa: ARG001
           "results so far are kept", file=sys.stderr)
 
 
-def _load_previous() -> dict:
+def _load_previous(key: str = "results") -> dict:
     if not OUT.exists():
         return {}
     try:
-        return json.loads(OUT.read_text()).get("results", {})
+        return json.loads(OUT.read_text()).get(key, {}) or {}
     except (ValueError, OSError):
         return {}
 
 
-def _save(results: dict, meta: dict) -> None:
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _probe_candidates(validator, channels: list, results: dict) -> dict:
+    """Try data/candidates.json from this network; {channel id: outcome}.
+
+    The first candidate that plays becomes the channel's URL at the next build
+    (scripts/pipeline.py: _adopt_home_candidates), and the channel's own result
+    here is replaced by that pass, measured on that URL.
+    """
+    from dataclasses import replace
+    try:
+        spec = json.loads((REPO / "data" / "candidates.json").read_text())["channels"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    by_id = {c.id: c for c in channels}
+    out: dict = {}
+    for cid, entry in spec.items():
+        ch = by_id.get(cid)
+        if ch is None or _stop:
+            continue
+        urls = [u for u in (entry.get("candidates") or []) if u and u != ch.stream_url]
+        print(f"  {ch.name}: trying {len(urls)} alternative feed(s)", flush=True)
+        tried, passed = [], ""
+        for url in urls:
+            try:
+                r = validator.validate(replace(ch, stream_url=url))
+                status, reason, http = r.status, r.error or "", r.http_status
+            except Exception as exc:                      # noqa: BLE001
+                status, reason, http = "OFFLINE", f"{type(exc).__name__}: {exc}", 0
+            tried.append({"url": url, "status": status, "reason": reason[:120]})
+            print(f"    {status:9} {url}", flush=True)
+            if status == "ACTIVE" or (status == "DEGRADED" and reason.lower().startswith("slow")):
+                passed = url
+                results[cid] = {"name": ch.name, "status": status, "http": http,
+                                "reason": reason, "ms": round(r.latency_ms),
+                                "url": url, "at": _now_iso()}
+                break
+        out[cid] = {"name": ch.name, "url": passed, "at": _now_iso(), "tried": tried}
+    return out
+
+
+def _save(results: dict, meta: dict, candidates: dict | None = None) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "$comment": (
@@ -92,10 +142,23 @@ def _save(results: dict, meta: dict) -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         **meta,
         "results": results,
+        "candidates": candidates if candidates is not None else _load_previous("candidates"),
     }
     tmp = OUT.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
     tmp.replace(OUT)                # atomic: a Ctrl-C never leaves a half file
+
+
+def _report_candidates(candidates: dict) -> None:
+    won = {k: v for k, v in candidates.items() if v.get("url")}
+    for v in won.values():
+        print(f"  PLAYS from here: {v['name']} -> {v['url']}")
+    if candidates and not won:
+        print("  none of the alternative feeds played from this network either")
+    print(f"written to {OUT}")
+    if won:
+        print("Commit and push it; the next build switches those channels over:")
+        print("  git add data/status/home-probe.json && git commit -m \"home probe\" && git push")
 
 
 def main() -> int:
@@ -109,6 +172,8 @@ def main() -> int:
                     help="probe only channels currently on the TV")
     ap.add_argument("--recheck", action="store_true",
                     help="ignore previous results and probe everything again")
+    ap.add_argument("--candidates-only", action="store_true",
+                    help="only try the alternative feeds in data/candidates.json")
     ap.add_argument("--concurrency", type=int, default=0,
                     help="parallel probes (default: the config value, halved, "
                          "because a home connection is not a datacentre)")
@@ -140,13 +205,23 @@ def main() -> int:
         return max_age <= 0 or (now - at).days < max_age
 
     done = {k: v for k, v in done.items() if _fresh(v)}
-    todo = [c for c in channels if c.id not in done]
+    url_now = {c.id: c.stream_url for c in channels}
+    # A verdict on a URL the channel no longer uses is measured again.
+    done = {k: v for k, v in done.items()
+            if not v.get("url") or k not in url_now or v["url"] == url_now[k]}
+    todo = [] if args.candidates_only else [c for c in channels if c.id not in done]
     if args.limit:
         todo = todo[: args.limit]
 
+    signal.signal(signal.SIGINT, _on_sigint)
+    validator = StreamValidator(cfg)
     if not todo:
-        print(f"nothing to do: {len(done)} channels already probed. "
-              f"Use --recheck to measure them again.")
+        if not args.candidates_only:
+            print(f"{len(done)} channels already probed (use --recheck to measure "
+                  f"them again); trying the alternative feeds only.")
+        candidates = _probe_candidates(validator, channels, done)
+        _save(done, {"vantage": "home-network", "complete": False}, candidates)
+        _report_candidates(candidates)
         return 0
 
     print(f"probing {len(todo)} channels from this network "
@@ -154,8 +229,6 @@ def main() -> int:
     print(f"concurrency {cfg.get_path('validation.concurrency')}; "
           f"Ctrl-C stops cleanly and keeps what is finished\n")
 
-    signal.signal(signal.SIGINT, _on_sigint)
-    validator = StreamValidator(cfg)
     started = time.monotonic()
     completed = 0
 
@@ -175,6 +248,7 @@ def main() -> int:
                     "http": r.http_status,
                     "reason": r.error or "",
                     "ms": round(r.latency_ms),
+                    "url": ch.stream_url,
                     # Each verdict expires on its own clock: the build ignores
                     # measurements older than validation.home_probe_max_age_days.
                     "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -182,7 +256,7 @@ def main() -> int:
             except Exception as exc:                    # noqa: BLE001
                 done[ch.id] = {"name": ch.name, "status": "OFFLINE",
                                "http": 0, "reason": f"{type(exc).__name__}: {exc}",
-                               "ms": 0,
+                               "ms": 0, "url": ch.stream_url,
                                "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             completed += 1
             if completed % 25 == 0:
@@ -193,11 +267,15 @@ def main() -> int:
                       f"~{left / 60:.0f} min left", flush=True)
                 _save(done, {"vantage": "home-network", "complete": False})
 
+    print("\nalternative feeds:")
+    candidates = _probe_candidates(validator, channels, done)
     ok = sum(1 for v in done.values() if v["status"] in ("ACTIVE", "DEGRADED"))
-    _save(done, {"vantage": "home-network", "complete": not _stop and not args.limit})
+    _save(done, {"vantage": "home-network", "complete": not _stop and not args.limit},
+          candidates)
+    _report_candidates(candidates)
     print(f"\nprobed {len(done)} channels from your network: "
           f"{ok} reachable, {len(done) - ok} not")
-    print(f"written to {OUT.relative_to(REPO)}")
+    print(f"written to {OUT}")
     print("\nCommit and push it, and the next build will use your measurements "
           "instead of the runner's:")
     print("  git add data/status/home-probe.json")

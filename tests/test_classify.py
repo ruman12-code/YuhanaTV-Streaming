@@ -328,11 +328,11 @@ class TestUnbalancedQuotesInExtinf(unittest.TestCase):
         self.assertTrue(chans[0].name.startswith("DW English"), chans[0].name)
 
 
-class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
-    """Kept after the owner withdrew section 28: the maintainer's own line on a
-    public playlist."""
+class TestNoRelayExclusion(unittest.TestCase):
+    """The owner ordered the pay-TV relay exclusion removed on 15 December:
+    no channel is withheld for who distributes it."""
 
-    def test_relayed_pay_tv_is_held_at_publication(self):
+    def test_relayed_pay_tv_is_published(self):
         from src import config
         from src.generators.live import LiveGenerator
         from src.models import Channel
@@ -341,23 +341,16 @@ class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
                      stream_url="https://tvsen6.aynaott.com/x/index.m3u8",
                      checks_total=40, checks_ok=40)
         pub, held = gen._partition([ch], allow_unverified=False)
-        self.assertEqual(pub, [])
-        self.assertIn("pay_tv_relay", held)
+        self.assertEqual([c.id for c in pub], ["s"], held)
 
-    def test_premium_brand_through_a_relay_is_excluded(self):
-        from src.content_policy import pay_tv_relay_reason as f
-        self.assertTrue(f("Sky Nature", "https://tvsen6.aynaott.com/x/index.m3u8"))
-        self.assertTrue(f("Star Sports 2", "https://tvsen7.aynaott.com/x/index.m3u8"))
-        self.assertTrue(f("HBO", "https://x.y.workers.dev/hbo.m3u8"))
-
-    def test_same_brand_on_an_official_free_service_is_kept(self):
-        from src.content_policy import pay_tv_relay_reason as f
-        self.assertEqual(f("Comedy Central Pluto TV", "https://service-stitcher.clusters.pluto.tv/x.m3u8"), "")
-
-    def test_free_channels_on_the_same_relay_are_kept(self):
-        from src.content_policy import pay_tv_relay_reason as f
-        for name in ("Aamar Bangla", "Kolkata TV", "Goldmines", "Somoy TV", "T Sports"):
-            self.assertEqual(f(name, "https://tvsen6.aynaott.com/x/index.m3u8"), "", name)
+    def test_relayed_pay_tv_is_imported(self):
+        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
+        tmp.write_text('#EXTM3U\n#EXTINF:-1 group-title="Sports",Star Sports 2\n'
+                       'https://tvsen7.aynaott.com/x/index.m3u8\n'
+                       '#EXTINF:-1 group-title="Movies",HBO\n'
+                       'https://x.y.workers.dev/hbo.m3u8\n', encoding="utf-8")
+        chans, stats = import_file(tmp, "t")
+        self.assertEqual(sorted(c.name for c in chans), ["HBO", "Star Sports 2"], stats["rejected"])
 
 
 class TestChannelIdsAreUnique(unittest.TestCase):
@@ -396,3 +389,98 @@ class TestChannelIdsAreUnique(unittest.TestCase):
         second = self._pair()
         self.give(second, first)
         self.assertEqual([c.id for c in first], [c.id for c in second])
+
+
+class TestHomeProbeCandidates(unittest.TestCase):
+    """An alternative feed that played from the owner's network is adopted, and
+    a home verdict only ever speaks for the URL it measured."""
+
+    def _gen(self):
+        from src import config
+        from src.generators.live import LiveGenerator
+        return LiveGenerator(config.load(use_cache=False), Path(tempfile.mkdtemp()))
+
+    def test_candidate_that_played_at_home_is_adopted_and_published(self):
+        import json
+        from datetime import datetime, timezone
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import pipeline
+        from src import config
+        from src.models import Channel
+        status = Path(tempfile.mkdtemp())
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        new = "http://103.205.133.14/hls/atnbangla.m3u8"
+        (status / "home-probe.json").write_text(json.dumps({
+            "results": {"atn": {"status": "ACTIVE", "url": new, "at": now}},
+            "candidates": {"atn": {"name": "ATN Bangla", "url": new, "at": now}}}))
+        ch = Channel(id="atn", name="ATN Bangla", category="bangladesh", country="bd",
+                     status="OFFLINE", status_reason="HTTP 404 Not Found",
+                     stream_url="https://tvsen5.aynaott.com/atnbangla/index.m3u8",
+                     checks_total=265, checks_ok=179, consecutive_failures=40)
+        saved = pipeline.STATUS_DIR
+        pipeline.STATUS_DIR = status
+        try:
+            swaps = pipeline._adopt_home_candidates(config.load(use_cache=False), [ch])
+        finally:
+            pipeline.STATUS_DIR = saved
+        self.assertEqual((len(swaps), ch.stream_url), (1, new))
+        gen = self._gen()
+        gen.load_home_probe(status / "home-probe.json")
+        pub, held = gen._partition([ch], allow_unverified=False)
+        self.assertEqual([c.id for c in pub], ["atn"], held)
+
+    def test_a_verdict_on_another_url_does_not_count(self):
+        from src.models import Channel
+        gen = self._gen()
+        gen.home_probe = {"x": {"status": "ACTIVE", "at": "", "reason": "",
+                                "url": "https://old.example/a.m3u8"}}
+        ch = Channel(id="x", name="X", stream_url="https://new.example/a.m3u8")
+        self.assertEqual(gen._home_says(ch), "")
+        ch.stream_url = "https://old.example/a.m3u8"
+        self.assertEqual(gen._home_says(ch), "publish")
+
+
+class TestEveryBangladeshiChannelInTheBangladeshTile(unittest.TestCase):
+    """Owner, 15 December: no Bangladeshi channel parked anywhere else."""
+
+    def _one(self, group, name, url, tvg=""):
+        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
+        attr = f' tvg-id="{tvg}"' if tvg else ""
+        tmp.write_text(f'#EXTM3U\n#EXTINF:-1{attr} group-title="{group}",{name}\n{url}\n',
+                       encoding="utf-8")
+        chans, _ = import_file(tmp, "t")
+        return chans[0]
+
+    def test_countryless_channel_on_a_bd_server_goes_to_bangladesh(self):
+        ch = self._one("Islamic", "Some Bangla Channel", "https://app24.jagobd.com.bd/x/i.m3u8")
+        self.assertEqual((ch.category, ch.country), ("bangladesh", "bd"))
+
+    def test_declared_foreign_country_is_not_overridden_by_the_host(self):
+        ch = self._one("Religious", "Holy Quran Saudi", "https://app24.jagobd.com.bd/q/i.m3u8",
+                       tvg="HolyQuran.sa")
+        self.assertNotEqual(ch.category, "bangladesh")
+
+    def test_owner_placements_still_win(self):
+        ch = self._one("Islamic", "Islamic TV", "https://app24.jagobd.com.bd/i/i.m3u8")
+        self.assertEqual(ch.category, "religious")
+
+    def test_bd_tvg_id_goes_to_bangladesh_whatever_the_group(self):
+        ch = self._one("News", "Somoy News", "https://example.com/s.m3u8", tvg="SomoyNewsTV.bd")
+        self.assertEqual(ch.category, "bangladesh")
+
+
+class TestNoValidFeedIsDroppedAsADuplicate(unittest.TestCase):
+    """Owner, 15 December: avoid duplicates without removing valid channels."""
+
+    def test_same_name_same_server_different_path_both_kept(self):
+        tmp = Path(tempfile.mkdtemp()) / "x.m3u"
+        tmp.write_text('#EXTM3U\n'
+                       '#EXTINF:-1 group-title="Bangladesh",Rajdhani TV\nhttps://s.example/a/index.m3u8\n'
+                       '#EXTINF:-1 group-title="Bangladesh",Rajdhani TV\nhttps://s.example/b/index.m3u8\n'
+                       '#EXTINF:-1 group-title="Bangladesh",Rajdhani TV\nhttps://s.example/b/index.m3u8\n',
+                       encoding="utf-8")
+        chans, stats = import_file(tmp, "t")
+        # The exact repeat is one stream and goes; the second path is a feed.
+        self.assertEqual(sorted(c.stream_url for c in chans),
+                         ["https://s.example/a/index.m3u8", "https://s.example/b/index.m3u8"])
+        self.assertEqual([d["on"] for d in stats["duplicates"]], ["url"])

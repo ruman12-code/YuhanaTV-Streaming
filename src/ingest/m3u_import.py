@@ -16,8 +16,9 @@ from pathlib import Path
 
 from ..models import Channel, slugify, stable_id
 from ..util.urls import check_url, host_of
-from ..content_policy import adult_channel_reason, pay_tv_relay_reason
+from ..content_policy import adult_channel_reason
 from ..classify import (categorise, clean_display_name, is_bangladeshi,
+                        on_bangladeshi_host,
                         country_for_strong_bd_name, owner_decision,
                         is_geo_blocked, is_not_24_7)
 
@@ -209,9 +210,6 @@ def entry_to_channel(entry: ParsedEntry, source_id: str) -> tuple[Channel | None
     adult = adult_channel_reason(raw_name, group_slug)
     if adult:
         return None, f"adult content ({adult})"
-    relayed = pay_tv_relay_reason(raw_name, entry.url)
-    if relayed:
-        return None, relayed
 
     country, language = GROUP_TO_LOCALE.get(group_slug, ("", ""))
     guessed = bool(country)
@@ -222,6 +220,8 @@ def entry_to_channel(entry: ParsedEntry, source_id: str) -> tuple[Channel | None
         if m:
             country = m.group(1).lower()
     country = country_for_strong_bd_name(raw_name, country, guessed=guessed)
+    if not country and on_bangladeshi_host(entry.url):
+        country = "bd"
 
     # Bangladesh is a country bucket, not a genre: the owner wants every
     # Bangladeshi channel in one place regardless of what it broadcasts.
@@ -285,22 +285,21 @@ def import_file(path: Path, source_id: str) -> tuple[list[Channel], dict]:
         else:
             channels.append(ch)
 
-    # De-duplicate: identical stream URL, then identical (name, host).
+    # De-duplicate on the identical stream URL only. A second entry with the
+    # same name on the same server is a different feed - another path, another
+    # rendition - and it used to be dropped here simply for coming second in
+    # the file, before anything had checked which of the two plays. Rajdhani TV
+    # and forty others lost a feed that way. Both are kept now; the probe
+    # decides which works, and publication shows the best one first.
     seen_url: dict[str, Channel] = {}
-    seen_key: dict[tuple[str, str], Channel] = {}
     unique: list[Channel] = []
     duplicates: list[dict] = []
     for ch in channels:
         url_key = ch.stream_url.rstrip("/")
-        name_key = (ch.name.lower(), host_of(ch.stream_url))
         if url_key in seen_url:
             duplicates.append({"kept": seen_url[url_key].name, "dropped": ch.name, "on": "url"})
             continue
-        if name_key in seen_key:
-            duplicates.append({"kept": seen_key[name_key].name, "dropped": ch.name, "on": "name+host"})
-            continue
         seen_url[url_key] = ch
-        seen_key[name_key] = ch
         unique.append(ch)
 
     stats = {

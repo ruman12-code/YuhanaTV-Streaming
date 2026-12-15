@@ -97,37 +97,8 @@ def is_adult(*fields: str) -> bool:
     return bool(adult_reason(*fields))
 
 
-# --- pay-TV networks through third-party relays -------------------------------
-# The owner withdrew the "legally unclear" rule (spec section 28) on
-# 15 December; the reseller-name, paid-host, personal-app-host and HTTP 451
-# holds it produced are gone. One exclusion stays, and it is the maintainer's
-# line rather than the owner's rule: the playlists are published on a public
-# site, and listing a pay-TV network that a third party is relaying
-# redistributes a paid channel.
-#
-# These are sold through pay-TV operators; the same brands DO appear legitimately on
-# their own hosts and on free ad-supported services (Pluto TV, Samsung TV Plus),
-# so the brand alone decides nothing. What decides is a brand like this coming
-# through a third-party relay: a Bangladeshi OTT's open server carrying HBO or
-# Sky Nature is not the rights holder distributing it.
-_PREMIUM_BRAND_RE = re.compile(
-    r"(?<![\w])(?:hbo|espn\d*|fox\s?sports?|fox\s?news|fox\s?business|bein\s?sports?|"
-    r"sky\s?(?:sports?|cinema|nature|atlantic|news|witness|crime|documentaries|history|max|one|kids)|"
-    r"star\s?sports?|willow|nfl\s?network|disney(?:\s?(?:junior|channel|xd))?|cartoon\s?network|"
-    r"nickelodeon|nick\s?jr|teennick|comedy\s?central|fx|lifetime|hgtv|discovery|"
-    r"axs\s?tv|golf\s?channel|marquee\s?sports|cnn|ms\s?now|msnbc|cp24|sony\s?(?:ten|sports?|six)|"
-    r"ptv\s?sports|ten\s?sports|sports?\s?18|eurosport|dazn|supersport)(?![\w])", re.IGNORECASE)
-# Third-party relays seen carrying such brands: Bangladeshi OTT edge servers and
-# personal Cloudflare-worker restreams. Not broadcasters, not FAST platforms.
-_RELAY_HOST_RE = re.compile(
-    r"(?:^|\.)(?:aynaott\.com|aynascope\.net|jagobd\.com\.bd|ncare\.live|"
-    r"chowdhury-shaheb\.com)$|\.workers\.dev$", re.IGNORECASE)
-
-
-def pay_tv_relay_reason(name: str, url: str = "") -> str:
-    """Why a live stream is withheld as a relayed pay-TV network, or ''."""
-    from urllib.parse import urlparse
-    host = (urlparse(url or "").hostname or "")
-    if _PREMIUM_BRAND_RE.search(name or "") and _RELAY_HOST_RE.search(host):
-        return f"pay-TV network relayed by a third party ({host})"
-    return ""
+# No relay, reseller or rights screen exists any more. The owner withdrew the
+# legally-unclear rule (section 28) on 15 December and, the same day, ordered
+# the pay-TV relay exclusion removed too: no channel is withheld for who
+# distributes it. What remains are the owner's own rules - no adult material,
+# the section 27 safety checks - and whether the stream actually plays.

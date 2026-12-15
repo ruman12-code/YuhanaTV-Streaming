@@ -396,6 +396,54 @@ def _try_candidates(cfg, validator, channels: list) -> list[dict]:
     return swaps
 
 
+def _adopt_home_candidates(cfg, channels: list) -> list[dict]:
+    """Switch a dead channel to an alternative URL that played from the owner's home.
+
+    tools/home_probe.py also tries data/candidates.json from the owner's own
+    network. Several ATN listings only time out from the US runner - the mark
+    of a server that answers inside Bangladesh only - so the CI-side check in
+    _try_candidates can never adopt them. A candidate that played at home is
+    adopted here; the home verdict that comes with it decides publication, as
+    every home verdict does, and expires on the same clock.
+
+    Only a channel CI still finds dead is touched: a URL that CI itself can
+    verify is better evidence than any measurement it cannot repeat.
+    """
+    from datetime import datetime, timezone
+    try:
+        payload = json.loads((STATUS_DIR / "home-probe.json").read_text())
+    except (OSError, ValueError):
+        return []
+    found = payload.get("candidates") or {}
+    max_age = float(cfg.get_path("validation.home_probe_max_age_days", 14))
+    now = datetime.now(timezone.utc)
+    by_id = {c.id: c for c in channels}
+    swaps: list[dict] = []
+    for cid, row in found.items():
+        ch = by_id.get(cid)
+        url = (row or {}).get("url") or ""
+        if ch is None or not url or ch.status not in ("OFFLINE", "INVALID"):
+            continue
+        if url.rstrip("/") == (ch.stream_url or "").rstrip("/"):
+            continue
+        when = _parse_iso(str(row.get("at") or ""))
+        if when is not None and when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        if when is None or (max_age > 0 and (now - when).days >= max_age):
+            continue
+        swaps.append({"channel": ch.name, "id": ch.id, "from": ch.stream_url,
+                      "to": url, "status": "played from the owner's network"})
+        note = f"url replaced by one that played from the owner's network; was {ch.stream_url}"
+        ch.stream_url = url
+        ch.publish_url = ch.final_url = ""
+        ch.status, ch.status_reason = "UNVERIFIED", "adopted from the home probe"
+        ch.last_http_status = 0
+        ch.consecutive_failures = ch.checks_total = ch.checks_ok = 0
+        ch.notes = f"{ch.notes}; {note}" if ch.notes else note
+        print(f"  {ch.name}: adopted {url} (played from the owner's network)")
+    return swaps
+
+
 def _probe_grade(r) -> str:
     """'playable', 'broken' or 'unknown' for one probe result.
 
@@ -652,6 +700,7 @@ def cmd_check(args) -> int:
             ch.stream_type = "ts"
 
     swaps = _try_candidates(cfg, validator, all_channels)
+    swaps += _adopt_home_candidates(cfg, all_channels)
     write_json(STATUS_DIR / "url-swaps.json", {"swaps": swaps})
     if swaps:
         print(f"  adopted a working URL for {len(swaps)} channel(s)")

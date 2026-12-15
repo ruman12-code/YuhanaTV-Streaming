@@ -26,7 +26,6 @@ from .m3u import M3UBuilder
 from .catalog import live_meta, subgroup_meta, region_meta, LIVE_CATEGORY_META
 from .countries import continent_of, continent_meta, COUNTRY_NAMES
 from ..classify import movie_language_bucket, display_key, clean_display_name
-from ..content_policy import pay_tv_relay_reason
 
 # The validator's wording for the one DEGRADED cause that still plays on a TV.
 # Anchored, so "manifest served but the first segment was not fetchable" can
@@ -219,7 +218,8 @@ class LiveGenerator:
             if when is not None and max_age > 0 and (now - when).days >= max_age:
                 continue
             self.home_probe[cid] = {"status": status, "at": at,
-                                    "reason": str(row.get("reason") or "")}
+                                    "reason": str(row.get("reason") or ""),
+                                    "url": str(row.get("url") or "")}
         return len(self.home_probe)
 
     def _home_says(self, ch):
@@ -231,6 +231,12 @@ class LiveGenerator:
         if isinstance(row, str):
             row = {"status": row, "at": "", "reason": ""}
         status, reason = row["status"], row.get("reason", "")
+        # A verdict is about the URL that was measured. When the channel has
+        # since moved to another URL, the old verdict says nothing about it.
+        measured = (row.get("url") or "").rstrip("/")
+        if measured and measured not in {(u or "").rstrip("/") for u in
+                                         (ch.stream_url, ch.publish_url, ch.final_url) if u}:
+            return ""
         home_at = _parse_utc(row.get("at", ""))
         ci_at = _parse_utc(ch.last_verified)
         ci_is_newer = home_at is not None and ci_at is not None and ci_at > home_at
@@ -262,12 +268,6 @@ class LiveGenerator:
         for ch in channels:
             if ch.rights_status == "EXCLUDED":
                 hold("rights_excluded", ch)
-                continue
-            # Also here, not only at ingest: a record that leaves its source is
-            # retained for weeks, and the rule must apply to it from today.
-            if (pay_tv_relay_reason(ch.name, ch.publish_url or ch.stream_url)
-                    or pay_tv_relay_reason(ch.name, ch.final_url or "")):
-                hold("pay_tv_relay", ch)
                 continue
             # SS IPTV cannot send a per-stream Referer or User-Agent; a stream that
             # needs them is a guaranteed failure on the TV, so it is never published.

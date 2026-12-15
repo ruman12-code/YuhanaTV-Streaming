@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from src.models import load_channels, save_channels                  # noqa: E402
-from src.classify import (categorise, is_bangladeshi,                # noqa: E402
+from src.classify import (categorise, is_bangladeshi, on_bangladeshi_host,                # noqa: E402
                           country_for_strong_bd_name, owner_decision)
 from src.ingest.m3u_import import GROUP_TO_LOCALE                   # noqa: E402
 
@@ -49,7 +49,8 @@ def intended(ch) -> str:
     decided = owner_decision(ch.name)
     if decided and decided.get("category"):
         return decided["category"]
-    if (ch.country or "").lower() == "bd" or is_bangladeshi(ch.name, ch.country):
+    if ((ch.country or "").lower() == "bd" or is_bangladeshi(ch.name, ch.country)
+            or (not ch.country and on_bangladeshi_host(ch.stream_url))):
         return "bangladesh"
     return categorise(ch.name, group)
 

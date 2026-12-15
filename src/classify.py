@@ -139,6 +139,20 @@ def country_for_strong_bd_name(name: str, country: str, *, guessed: bool) -> str
         return "bd"
     return country
 
+def on_bangladeshi_host(url: str) -> bool:
+    """True when the stream is served from a Bangladeshi (.bd) domain.
+
+    Used only for a channel that declares no country at all: "Islamic TV" on
+    app24.jagobd.com.bd arrived with nothing but an "Islamic" group title and was
+    filed under Religious. A .bd host does not outrank a declared country - a
+    Bangladeshi service relaying Makkah Live is still relaying Saudi television,
+    and the owner's own placements outrank both.
+    """
+    from urllib.parse import urlparse
+    host = (urlparse(url or "").hostname or "").lower().rstrip(".")
+    return host.endswith(".bd")
+
+
 # Ambiguous: call signs Bangladesh shares with other broadcasters. BTV is also
 # Uganda Broadcasting and Bulgarian National TV; NTV is Kenya, Russia and
 # Latvia; RTV is the Netherlands, Indonesia and Serbia. These only count when
