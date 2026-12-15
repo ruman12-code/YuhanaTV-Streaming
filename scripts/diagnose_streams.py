@@ -111,14 +111,37 @@ def dns(url: str) -> str:
     return f"{host}: " + " ".join(out)
 
 
+def variants(text: str) -> str:
+    """Every rendition a master playlist offers, tallest first."""
+    out = []
+    for line in text.splitlines():
+        if line.startswith("#EXT-X-STREAM-INF"):
+            res = re.search(r"RESOLUTION=(\d+)x(\d+)", line)
+            bw = re.search(r"[^-]BANDWIDTH=(\d+)", line)
+            out.append((int(res.group(2)) if res else 0,
+                        f"{res.group(1)}x{res.group(2)}" if res else "?",
+                        int(bw.group(1)) // 1000 if bw else 0))
+    out.sort(reverse=True)
+    return ", ".join(f"{r}@{k}k" for _, r, k in out) or "(single rendition)"
+
+
 def main() -> int:
-    pattern = re.compile(os.environ.get("MATCH", "jagobd"), re.IGNORECASE)
-    cat = os.environ.get("CATEGORY", "bangladesh")
-    limit = int(os.environ.get("LIMIT", "12"))
-    data = json.loads((REPO / "data" / "channels" / f"{cat}.json").read_text())
-    chans = [c for c in data["channels"]
-             if pattern.search(c["name"]) or pattern.search(c["stream_url"])][:limit]
-    print(f"{len(chans)} channels matched {pattern.pattern!r} in {cat}\n")
+    urls = os.environ.get("URLS", "").split()
+    if urls:
+        chans = []
+        for i, item in enumerate(urls, 1):
+            name, _, url = item.rpartition("|")
+            chans.append({"name": name or f"url{i}", "stream_url": url, "status": "-"})
+        print(f"{len(chans)} URLs given\n")
+    else:
+        pattern = re.compile(os.environ.get("MATCH", "jagobd"), re.IGNORECASE)
+        cat = os.environ.get("CATEGORY", "bangladesh")
+        limit = int(os.environ.get("LIMIT", "12"))
+        data = json.loads((REPO / "data" / "channels" / f"{cat}.json").read_text())
+        chans = [c for c in data["channels"]
+                 if pattern.search(c["name"]) or pattern.search(c["stream_url"])][:limit]
+        print(f"{len(chans)} channels matched {pattern.pattern!r} in {cat}\n")
+    summary = []
     for c in chans:
         url = c["stream_url"]
         ref = c.get("http_referrer") or ""
@@ -130,6 +153,7 @@ def main() -> int:
         m = fetch(url, ua, ref)
         print(f"  master   status={m.get('status')} type={m.get('type')} final={m.get('final', '')[:120]} err={m.get('error', '')}")
         text = (m.get("body") or b"").decode("utf-8", "replace")
+        print(f"  variants {variants(text)}")
         print("  master body (first lines):")
         for line in text.splitlines()[:12]:
             print("     ", line[:160])
@@ -157,6 +181,10 @@ def main() -> int:
               f"{d.width}x{d.height} frames={d.frames} black={d.black_fraction:.0%} "
               f"verdict={dec.verdict(d)!r} hls_args={dec._hls_args()}")
         print()
+        summary.append(f"SUMMARY {c['name'][:28]:28} | master={m.get('status')} "
+                       f"| video={d.has_video} {d.width}x{d.height} frames={d.frames} "
+                       f"| variants: {variants(text)} | {dec.verdict(d)[:70]} | {url}")
+    print("\n".join(summary))
     return 0
 
 

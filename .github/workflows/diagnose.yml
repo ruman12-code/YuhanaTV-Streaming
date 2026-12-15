@@ -19,6 +19,10 @@ on:
         description: "Maximum channels to diagnose"
         required: true
         default: "12"
+      urls:
+        description: "Optional: space-separated stream URLs to probe instead of registry channels (name|url to label one)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -36,4 +40,5 @@ jobs:
           MATCH: ${{ github.event.inputs.match }}
           CATEGORY: ${{ github.event.inputs.category }}
           LIMIT: ${{ github.event.inputs.limit }}
+          URLS: ${{ github.event.inputs.urls }}
         run: python3 scripts/diagnose_streams.py
