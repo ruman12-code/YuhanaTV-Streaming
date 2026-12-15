@@ -81,20 +81,30 @@ def ffprobe(url: str, ua: str = "", referer: str = "") -> str:
         cmd += ["-user_agent", ua]
     if referer:
         cmd += ["-headers", f"Referer: {referer}\r\n"]
-    cmd += ["-print_format", "json", "-show_streams", url]
+    cmd += ["-print_format", "json", "-show_streams", "-show_programs",
+            "-show_format", url]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=40,
                            stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:
         return "ffprobe TIMED OUT after 40s"
     try:
-        streams = json.loads(p.stdout or "{}").get("streams", [])
+        info = json.loads(p.stdout or "{}")
     except ValueError:
-        streams = []
+        info = {}
+    streams = info.get("streams", [])
+    # What the stream says it is. An MPEG-TS service name or an HLS title is
+    # often the only way to tell which channel an anonymous relay is carrying.
+    names = sorted({f"{k}={v}" for src in ([info.get("format", {})] + info.get("programs", [])
+                                          + streams)
+                    for k, v in (src.get("tags") or {}).items()
+                    if k.lower() in ("service_name", "service_provider", "title",
+                                     "comment", "variant_bitrate") and v} )
     kinds = [f"{s.get('codec_type')}:{s.get('codec_name')}:{s.get('width', '')}x{s.get('height', '')}"
              for s in streams]
     tail = " | ".join((p.stderr or "").strip().splitlines()[-6:])
-    return f"rc={p.returncode} streams={len(streams)} {kinds} stderr: {tail[:600]}"
+    return (f"rc={p.returncode} streams={len(streams)} {kinds} names={names[:8]} "
+            f"stderr: {tail[:600]}")
 
 
 def dns(url: str) -> str:
