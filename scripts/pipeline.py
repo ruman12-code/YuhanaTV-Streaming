@@ -27,7 +27,7 @@ sys.path.insert(0, str(REPO))
 
 from src import config                                     # noqa: E402
 from src.models import (Channel, Movie, load_channels, save_channels,   # noqa: E402
-                        read_json, write_json)
+                        read_json, stable_id, write_json)
 from src.ingest.m3u_import import import_file              # noqa: E402
 from src.validators.stream_validator import StreamValidator  # noqa: E402
 from src.validators.m3u_validator import M3UValidator      # noqa: E402
@@ -171,10 +171,17 @@ def cmd_ingest(args) -> int:
         return 1
 
     # Preserve status/rights already earned by a previous validation run.
-    existing = {c.id: c for c in load_channels(CHANNELS_DIR)}
+    existing_list = load_channels(CHANNELS_DIR)
+    existing = {c.id: c for c in existing_list}
+    renamed = give_unique_ids(channels, existing_list)
+    # Looked up by id AND url. Keyed by id alone, two records that had come to
+    # share an id collapsed to whichever loaded last, and the other one's
+    # history was wiped on every single refresh.
+    history = {(c.id, c.stream_url): c for c in existing_list}
     for ch in channels:
-        prev = existing.get(ch.id)
-        if prev and prev.stream_url == ch.stream_url:
+        prev = (history.get((ch.id, ch.stream_url))
+                or history.get((renamed.get(ch.id, ""), ch.stream_url)))
+        if prev:
             ch.status = prev.status
             ch.rights_status = prev.rights_status
             ch.resolution = prev.resolution
@@ -210,13 +217,22 @@ def cmd_ingest(args) -> int:
     # rotation, and is only let go once it has been given a real chance to come
     # back and has failed throughout - see ingest.orphan_grace_days.
     seen_ids = {c.id for c in channels}
+    # The same records, under the id they had before give_unique_ids moved them.
+    seen_pairs = {(c.id, c.stream_url) for c in channels}
+    seen_pairs |= {(renamed[c.id], c.stream_url) for c in channels if c.id in renamed}
     grace_days = float(cfg.get_path("ingest.orphan_grace_days", 30) or 0)
     kept_orphans = 0
     if grace_days:
         cutoff = _now() - timedelta(days=grace_days)
-        for cid, prev in existing.items():
-            if cid in seen_ids:
+        for prev in existing_list:
+            if (prev.id, prev.stream_url) in seen_pairs:
                 continue
+            if prev.id in seen_ids:
+                # Its id now belongs to a listed feed of the same channel on the
+                # same host. Retain it under an id of its own, never a shared one.
+                prev.id = stable_id("ch", prev.name, prev.stream_url)
+                if prev.id in seen_ids:
+                    continue
             last = _parse_iso(prev.last_verified) or _parse_iso(prev.first_seen)
             # Keep it while it is inside the grace window, and keep it
             # indefinitely while it is still answering: a channel that plays is
@@ -225,6 +241,7 @@ def cmd_ingest(args) -> int:
                 if "orphaned" not in prev.tags:
                     prev.tags = list(prev.tags) + ["orphaned"]
                 channels.append(prev)
+                seen_ids.add(prev.id)
                 kept_orphans += 1
     if kept_orphans:
         print(f"  retained {kept_orphans} channels no longer listed by their source")
@@ -250,6 +267,49 @@ def cmd_ingest(args) -> int:
     if stats["duplicates"]:
         print(f"  dropped {len(stats['duplicates'])} duplicates")
     return 0
+
+
+def give_unique_ids(channels: list, existing: list) -> dict[str, str]:
+    """Make every channel id unique; return {new id: the id it replaced}.
+
+    An id is a hash of the channel name and the stream's HOST, so two feeds of
+    one channel on one host - /atnbangla/index.m3u8 and /P3y2URgG7LDe/index.m3u8
+    on the same operator - came out identical. Everything downstream keys on
+    the id: the carried-over history, the candidate list, the home probe, the
+    favourites. Seven such pairs were in the registry, and one of each pair had
+    its whole record reset on every refresh, so it could never build the track
+    record publication asks for.
+
+    Which feed keeps the original id is decided by what the registry already
+    holds, so a channel's id does not move between runs: the feed with the
+    longer history keeps it, and the other gets an id derived from its full
+    URL, which is just as stable.
+    """
+    owner: dict[str, tuple[int, str]] = {}
+    for c in existing:
+        rank = (int(c.checks_total or 0), c.stream_url)
+        if c.id not in owner or rank[0] > owner[c.id][0]:
+            owner[c.id] = rank
+    groups: dict[str, list] = {}
+    for c in channels:
+        groups.setdefault(c.id, []).append(c)
+    taken = set(groups)
+    renamed: dict[str, str] = {}
+    for cid, group in groups.items():
+        if len(group) < 2:
+            continue
+        keeper_url = owner.get(cid, (0, ""))[1]
+        keeper = next((c for c in group if c.stream_url == keeper_url), group[0])
+        for c in group:
+            if c is keeper:
+                continue
+            new = stable_id("ch", c.name, c.stream_url)
+            if new in taken:          # the same name and url twice; leave it
+                continue
+            taken.add(new)
+            renamed[new] = cid
+            c.id = new
+    return renamed
 
 
 def _now():

@@ -358,3 +358,41 @@ class TestPremiumNetworksOnlyFromTheirRightsHolders(unittest.TestCase):
         from src.content_policy import pay_tv_relay_reason as f
         for name in ("Aamar Bangla", "Kolkata TV", "Goldmines", "Somoy TV", "T Sports"):
             self.assertEqual(f(name, "https://tvsen6.aynaott.com/x/index.m3u8"), "", name)
+
+
+class TestChannelIdsAreUnique(unittest.TestCase):
+    """Two feeds of one channel on one host used to share an id (the id hashes
+    the name and the HOST), and one of the pair lost its history every refresh."""
+
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import pipeline
+        from src.models import Channel, stable_id
+        self.give = pipeline.give_unique_ids
+        self.Channel = Channel
+        self.base = stable_id("ch", "ATN Bangla", "op.example")
+
+    def _pair(self):
+        mk = lambda path: self.Channel(id=self.base, name="ATN Bangla",
+                                       stream_url=f"https://op.example/{path}/index.m3u8")
+        return [mk("atnbangla"), mk("P3y2URgG7LDe")]
+
+    def test_no_two_channels_share_an_id(self):
+        chans = self._pair()
+        self.give(chans, [])
+        self.assertEqual(len({c.id for c in chans}), 2)
+
+    def test_the_feed_with_history_keeps_the_original_id(self):
+        old = self._pair()
+        old[0].checks_total, old[1].checks_total = 3, 180    # the second is proven
+        fresh = self._pair()
+        renamed = self.give(fresh, old)
+        self.assertEqual(fresh[1].id, self.base)
+        self.assertEqual(renamed[fresh[0].id], self.base)
+
+    def test_ids_do_not_move_between_runs(self):
+        first = self._pair()
+        self.give(first, [])
+        second = self._pair()
+        self.give(second, first)
+        self.assertEqual([c.id for c in first], [c.id for c in second])
