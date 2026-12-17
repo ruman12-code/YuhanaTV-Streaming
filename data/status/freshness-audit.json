@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T19:46:28.070085+00:00",
+ "generated_at": "2026-12-17T20:42:11.562211+00:00",
  "refresh": {
   "cron": "0 */3 * * *",
   "$note": "What the schedule asks for. GitHub defers scheduled runs under load, so measure the real cadence from the ages below rather than from the cron.",
@@ -7,12 +7,12 @@
  },
  "verification_age_hours": {
   "never_verified": 0,
-  "median": 6.2,
+  "median": 2.0,
   "p90": 7.5,
   "worst": 7.7,
   "distribution": {
-   "<6h": 8208,
-   "6-12h": 8681,
+   "<6h": 12848,
+   "6-12h": 4041,
    "12-24h": 0,
    "1-2d": 0,
    "2-7d": 0,
@@ -21,26 +21,26 @@
  },
  "dead_tile_exposure_hours": {
   "strikes_before_pulled": 2,
-  "typical": 12.5,
-  "worst_case": 15.4,
+  "typical": 3.9,
+  "worst_case": 15.5,
   "$note": "A channel that dies must fail this many consecutive probes before it leaves the TV, and probes come round only as often as the ages above. This is the window in which the owner can press a tile and get nothing."
  },
  "published": {
-  "total": 9420,
-  "one_probe_from_being_pulled": 1411,
-  "video_confirmed_by_decoder": 7143,
-  "video_never_confirmed": 2277,
+  "total": 9421,
+  "one_probe_from_being_pulled": 1406,
+  "video_confirmed_by_decoder": 7174,
+  "video_never_confirmed": 2247,
   "mostly_black_when_decoded": 63,
   "$note_unproven": "No decoder has yet opened these and got frames out. The manifest and segment checks describe the outside of a stream; only a decode speaks to what is in it. The rotation clears this backlog a few hundred channels per run."
  },
  "withheld": {
   "denied_host": 11,
-  "last_probe_failed": 3705,
-  "requires_custom_http_headers": 892,
-  "same_stream_as_another_tile": 256,
-  "status_degraded": 126,
-  "status_invalid": 18,
-  "status_offline": 2272,
-  "unreliable": 189
+  "last_probe_failed": 3695,
+  "requires_custom_http_headers": 900,
+  "same_stream_as_another_tile": 257,
+  "status_degraded": 112,
+  "status_invalid": 17,
+  "status_offline": 2284,
+  "unreliable": 192
  }
 }
