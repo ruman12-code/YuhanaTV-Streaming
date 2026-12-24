@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T05:40:50+00:00",
+  "generated_at": "2026-12-24T09:31:10+00:00",
   "build_kind": "validated",
   "warning": "",
   "live_channels": {
     "total": 18337,
-    "active": 8960,
-    "degraded": 2568,
-    "offline": 6640,
-    "invalid": 169,
+    "active": 8948,
+    "degraded": 2589,
+    "offline": 6633,
+    "invalid": 167,
     "unverified": 0,
     "by_category": {
       "general": 5737,
@@ -214,10 +214,10 @@
   },
   "resolution": {
     "measured_4k": 12,
-    "measured_1080p": 5709,
-    "measured_720p": 4353,
+    "measured_1080p": 5712,
+    "measured_720p": 4355,
     "measured_576p": 1499,
-    "measured_480p": 814,
+    "measured_480p": 810,
     "unmeasured": 4481,
     "note": "Counts come from #EXT-X-STREAM-INF RESOLUTION only. Source-claimed labels such as '(1080p)' in a channel name are never counted."
   },
@@ -243,42 +243,36 @@
   },
   "run_health": {
     "ok": true,
-    "reason": "3% of 1910 baseline channels regressed; within limits",
-    "checked": 4160,
-    "newly_failing": 66,
-    "baseline_active": 1910,
-    "failure_fraction": 0.0259,
-    "regression_fraction": 0.0267
+    "reason": "1% of 2680 baseline channels regressed; within limits",
+    "checked": 4800,
+    "newly_failing": 52,
+    "baseline_active": 2680,
+    "failure_fraction": 0.016,
+    "regression_fraction": 0.0131
   },
   "last_probe": {
     "$comment": "What the most recent run actually measured, before the 3-strike demotion rule is applied. `live_channels` above reports stored status, which lags deliberately.",
     "counts": {
-      "ACTIVE": 1916,
-      "OFFLINE": 1620,
-      "DEGRADED": 585,
-      "INVALID": 39
+      "ACTIVE": 2669,
+      "OFFLINE": 1548,
+      "DEGRADED": 550,
+      "INVALID": 33
     },
     "failing_stage": {
-      "OFFLINE:http": 1494,
-      "DEGRADED:segment": 548,
-      "OFFLINE:dns": 126,
-      "INVALID:manifest": 39,
-      "DEGRADED:variant": 24,
-      "DEGRADED:none": 13
+      "OFFLINE:http": 1452,
+      "DEGRADED:segment": 440,
+      "OFFLINE:dns": 96,
+      "DEGRADED:variant": 58,
+      "DEGRADED:none": 52,
+      "INVALID:manifest": 33
     }
   },
   "reliability": {
     "channels_with_history": 18337,
-    "mean_reliability": 0.5997,
-    "fully_reliable": 5217,
+    "mean_reliability": 0.5993,
+    "fully_reliable": 5212,
     "never_once_up": 3078,
     "flapping": [
-      {
-        "id": "ch-ab2d394907",
-        "name": "Enter TV",
-        "reliability": 0.25,
-        "checks": 436
-      },
       {
         "id": "ch-a76b310853",
         "name": "Crime + Investigation",
@@ -512,63 +506,17 @@
         "name": "Channel 8",
         "reliability": 0.25,
         "checks": 4
+      },
+      {
+        "id": "ch-2d766ac124",
+        "name": "CTV",
+        "reliability": 0.25,
+        "checks": 4
       }
     ],
     "note": "reliability is checks_ok/checks_total across validation runs; a channel with checks_total == 0 has never been measured."
   },
   "history": [
-    {
-      "at": "2026-12-23T21:59:23+00:00",
-      "counts": {
-        "OFFLINE": 106,
-        "ACTIVE": 97,
-        "DEGRADED": 4,
-        "INVALID": 2
-      },
-      "health_ok": true,
-      "health_reason": "0% of 87 baseline channels regressed; within limits",
-      "failure_fraction": 0.0,
-      "regression_fraction": 0.0
-    },
-    {
-      "at": "2026-12-23T22:57:36+00:00",
-      "counts": {
-        "OFFLINE": 107,
-        "ACTIVE": 98,
-        "DEGRADED": 2,
-        "INVALID": 2
-      },
-      "health_ok": true,
-      "health_reason": "0% of 97 baseline channels regressed; within limits",
-      "failure_fraction": 0.0099,
-      "regression_fraction": 0.0
-    },
-    {
-      "at": "2026-12-23T23:10:37+00:00",
-      "counts": {
-        "ACTIVE": 1628,
-        "OFFLINE": 1401,
-        "DEGRADED": 606,
-        "INVALID": 45
-      },
-      "health_ok": true,
-      "health_reason": "2% of 1624 baseline channels regressed; within limits",
-      "failure_fraction": 0.0155,
-      "regression_fraction": 0.0154
-    },
-    {
-      "at": "2026-12-24T00:47:13+00:00",
-      "counts": {
-        "OFFLINE": 106,
-        "ACTIVE": 99,
-        "DEGRADED": 2,
-        "INVALID": 2
-      },
-      "health_ok": true,
-      "health_reason": "0% of 98 baseline channels regressed; within limits",
-      "failure_fraction": 0.0,
-      "regression_fraction": 0.0
-    },
     {
       "at": "2026-12-24T01:12:56+00:00",
       "counts": {
@@ -646,12 +594,64 @@
       "health_reason": "3% of 1910 baseline channels regressed; within limits",
       "failure_fraction": 0.0259,
       "regression_fraction": 0.0267
+    },
+    {
+      "at": "2026-12-24T06:27:44+00:00",
+      "counts": {
+        "OFFLINE": 105,
+        "ACTIVE": 98,
+        "DEGRADED": 4,
+        "INVALID": 2
+      },
+      "health_ok": true,
+      "health_reason": "0% of 99 baseline channels regressed; within limits",
+      "failure_fraction": 0.0,
+      "regression_fraction": 0.0
+    },
+    {
+      "at": "2026-12-24T07:26:00+00:00",
+      "counts": {
+        "OFFLINE": 104,
+        "ACTIVE": 100,
+        "INVALID": 3,
+        "DEGRADED": 2
+      },
+      "health_ok": true,
+      "health_reason": "1% of 98 baseline channels regressed; within limits",
+      "failure_fraction": 0.0098,
+      "regression_fraction": 0.0102
+    },
+    {
+      "at": "2026-12-24T08:24:10+00:00",
+      "counts": {
+        "OFFLINE": 105,
+        "ACTIVE": 98,
+        "DEGRADED": 4,
+        "INVALID": 2
+      },
+      "health_ok": true,
+      "health_reason": "0% of 100 baseline channels regressed; within limits",
+      "failure_fraction": 0.0097,
+      "regression_fraction": 0.0
+    },
+    {
+      "at": "2026-12-24T08:40:13+00:00",
+      "counts": {
+        "OFFLINE": 1548,
+        "ACTIVE": 2669,
+        "DEGRADED": 550,
+        "INVALID": 33
+      },
+      "health_ok": true,
+      "health_reason": "1% of 2680 baseline channels regressed; within limits",
+      "failure_fraction": 0.016,
+      "regression_fraction": 0.0131
     }
   ],
   "epg": {
-    "channels_in_epg": 6838,
+    "channels_in_epg": 6830,
     "channels_with_programmes": 0,
-    "channels_without_programmes": 6838,
+    "channels_without_programmes": 6830,
     "programmes": 0,
     "dropped": 0,
     "coverage_percent": 0.0,
@@ -659,7 +659,7 @@
     "guide_sources_available": 4755,
     "channels_total": 18337,
     "channels_with_canonical_id": 18267,
-    "bytes": 1021609,
+    "bytes": 1020039,
     "guide_coverage": {
       "Channel9.il": [
         {
@@ -101630,6 +101630,10 @@
         "name": "CNBC"
       },
       {
+        "id": "ch-188fddf108",
+        "name": "CNBC World"
+      },
+      {
         "id": "ch-c34230cd64",
         "name": "EntrepreneurTV"
       },
@@ -101952,6 +101956,10 @@
       {
         "id": "ch-f2d7990a2a",
         "name": "Dossiers FBI"
+      },
+      {
+        "id": "ch-76acb478ef",
+        "name": "Dream Channel"
       },
       {
         "id": "ch-0b1f68cdab",
@@ -102708,6 +102716,10 @@
       {
         "id": "ch-011fcb2ae5",
         "name": "ABC TV Plus"
+      },
+      {
+        "id": "ch-8a0e42ab48",
+        "name": "AbejalesTV"
       },
       {
         "id": "ch-5dbc2a8559",
@@ -103990,6 +104002,10 @@
         "name": "Spektrum Home (Czech Republic)"
       },
       {
+        "id": "ch-00e0703b69",
+        "name": "Super7FM"
+      },
+      {
         "id": "ch-67fe19e248",
         "name": "Svarozhychy"
       },
@@ -104710,6 +104726,10 @@
         "name": "Canal 11 (Guatemala)"
       },
       {
+        "id": "ch-1c31c64580",
+        "name": "Canal 11 Machagai"
+      },
+      {
         "id": "ch-7de705ad7f",
         "name": "Canal 12"
       },
@@ -104928,6 +104948,10 @@
       {
         "id": "ch-5db58e5a06",
         "name": "Canal 7 Boaco"
+      },
+      {
+        "id": "ch-705dd7df8b",
+        "name": "Canal 70"
       },
       {
         "id": "ch-8cffa62d61",
@@ -105874,6 +105898,10 @@
         "name": "Littleton 8 TV"
       },
       {
+        "id": "ch-9b0f28ac04",
+        "name": "Lixdof TV"
+      },
+      {
         "id": "ch-635b6cbe54",
         "name": "LTV"
       },
@@ -106406,6 +106434,10 @@
         "name": "Qaf TV"
       },
       {
+        "id": "ch-d06b7cba07",
+        "name": "Qazaqstan HD"
+      },
+      {
         "id": "ch-342c4dbe52",
         "name": "QTV-4"
       },
@@ -106774,10 +106806,6 @@
         "name": "Semillitas TV"
       },
       {
-        "id": "ch-91b4ad6486",
-        "name": "Sens TV"
-      },
-      {
         "id": "ch-819abd457e",
         "name": "Sepehr TV"
       },
@@ -106820,6 +106848,10 @@
       {
         "id": "ch-4e5f93c265",
         "name": "SIC Replay"
+      },
+      {
+        "id": "ch-416a2c60f3",
+        "name": "Siglo XXI TV"
       },
       {
         "id": "ch-9a272585fd",
@@ -107158,10 +107190,6 @@
         "name": "TeleAndes"
       },
       {
-        "id": "ch-dc78f9204a",
-        "name": "Telebolivar"
-      },
-      {
         "id": "ch-4d32c24123",
         "name": "TeleBrunca"
       },
@@ -107244,6 +107272,10 @@
       {
         "id": "ch-ebf54c24c9",
         "name": "teleMonteneve"
+      },
+      {
+        "id": "ch-4999a39757",
+        "name": "Telemotril"
       },
       {
         "id": "ch-dcbf548d5c",
@@ -107536,6 +107568,10 @@
       {
         "id": "ch-9bca0422d5",
         "name": "TV Canindeyu"
+      },
+      {
+        "id": "ch-2bbfdd1450",
+        "name": "TV Caravelas"
       },
       {
         "id": "ch-b0ec11fc65",
@@ -107878,6 +107914,10 @@
         "name": "UPEA TV"
       },
       {
+        "id": "ch-0bbff6a708",
+        "name": "Uranio TV"
+      },
+      {
         "id": "ch-9e200cde7b",
         "name": "USIL TV"
       },
@@ -107936,6 +107976,10 @@
       {
         "id": "ch-17a73f2332",
         "name": "Ventdelnord TV"
+      },
+      {
+        "id": "ch-0c4f93681f",
+        "name": "Veo Television"
       },
       {
         "id": "ch-d5ecfaee93",
@@ -108000,10 +108044,6 @@
       {
         "id": "ch-015fe7f628",
         "name": "VSCTV"
-      },
-      {
-        "id": "ch-9415815957",
-        "name": "WACX 55.1"
       },
       {
         "id": "ch-25da8ea99d",
@@ -108140,6 +108180,10 @@
       {
         "id": "ch-8b8fa12d1a",
         "name": "ABC Kids"
+      },
+      {
+        "id": "ch-e9ee3c9820",
+        "name": "Adult Swim Aqua Teen Hunger Force"
       },
       {
         "id": "ch-63d707cd23",
@@ -108670,6 +108714,10 @@
         "name": "Nick Jr. (Romania)"
       },
       {
+        "id": "ch-967dd86b5a",
+        "name": "Nick Jr. (United Kingdom)"
+      },
+      {
         "id": "ch-d7d61b668b",
         "name": "Nick Jr. (United States)"
       },
@@ -108706,6 +108754,10 @@
         "name": "Nick Jr. Pluto TV CA"
       },
       {
+        "id": "ch-f42920519e",
+        "name": "Nick Jr. Too"
+      },
+      {
         "id": "ch-440f6976a7",
         "name": "Nick/Comedy Central +1"
       },
@@ -108736,6 +108788,10 @@
       {
         "id": "ch-ab5320bd77",
         "name": "Nickelodeon (Romania)"
+      },
+      {
+        "id": "ch-6c6c828458",
+        "name": "Nickelodeon (Sweden)"
       },
       {
         "id": "ch-cd5c364cf5",
@@ -108820,6 +108876,10 @@
       {
         "id": "ch-c858af03d5",
         "name": "Nicktoons CA"
+      },
+      {
+        "id": "ch-c80c8a12c7",
+        "name": "Nicktoons Scandinavia"
       },
       {
         "id": "ch-4d565f04a8",
@@ -109938,10 +109998,6 @@
         "name": "00s Replay"
       },
       {
-        "id": "ch-0f08ffb071",
-        "name": "24 Hour Free Movies"
-      },
-      {
         "id": "ch-ca48b0bd19",
         "name": "4Y"
       },
@@ -110000,10 +110056,6 @@
       {
         "id": "ch-1985b525d4",
         "name": "AVI Rewind"
-      },
-      {
-        "id": "ch-2a46efc619",
-        "name": "AXN Asia Vietnam"
       },
       {
         "id": "ch-097fa12418",
@@ -110200,6 +110252,10 @@
       {
         "id": "ch-0ae8f1dfed",
         "name": "CineLatino"
+      },
+      {
+        "id": "ch-9fb26d2ae2",
+        "name": "CinemaWorld Vietnam"
       },
       {
         "id": "ch-9af71f8b59",
@@ -110424,6 +110480,10 @@
       {
         "id": "ch-2c42ce4c95",
         "name": "HBO 3 (Romania)"
+      },
+      {
+        "id": "ch-c2b10ea2b5",
+        "name": "HBO Asia"
       },
       {
         "id": "ch-bac6ee5f07",
@@ -111838,6 +111898,10 @@
         "name": "Zee Cinema APAC"
       },
       {
+        "id": "ch-d75730c06c",
+        "name": "Zee Cinemalu HD"
+      },
+      {
         "id": "ch-366aae0cd9",
         "name": "1HD Music Television"
       },
@@ -111906,6 +111970,10 @@
         "name": "BRIDGE Fresh"
       },
       {
+        "id": "ch-49a035cab3",
+        "name": "BTA TV"
+      },
+      {
         "id": "ch-f276f8679d",
         "name": "Buenisima Radio TV"
       },
@@ -111924,10 +111992,6 @@
       {
         "id": "ch-8eff3a6207",
         "name": "Concert Channel"
-      },
-      {
-        "id": "ch-8613debd37",
-        "name": "D Music"
       },
       {
         "id": "ch-30d88cacf5",
@@ -111974,6 +112038,10 @@
         "name": "Fame95 FM"
       },
       {
+        "id": "ch-01ec4fb166",
+        "name": "Farra Play"
+      },
+      {
         "id": "ch-4945499137",
         "name": "Favorit TV2"
       },
@@ -111994,8 +112062,8 @@
         "name": "Folk TV"
       },
       {
-        "id": "ch-56db42204b",
-        "name": "Fun Vision"
+        "id": "ch-ae43e1575c",
+        "name": "Galactica TV"
       },
       {
         "id": "ch-fe4c3a43e7",
@@ -112040,6 +112108,10 @@
       {
         "id": "ch-9d710ab1ce",
         "name": "IQ Channel"
+      },
+      {
+        "id": "ch-89d62fa219",
+        "name": "Isango TV"
       },
       {
         "id": "ch-bcc39960ef",
@@ -112144,6 +112216,10 @@
       {
         "id": "ch-302199bbca",
         "name": "Memorias TV Tropical"
+      },
+      {
+        "id": "ch-c36152554f",
+        "name": "Metropolitana del Cuzco"
       },
       {
         "id": "ch-2f1f96a9ec",
@@ -112578,6 +112654,10 @@
         "name": "Oxygen Music"
       },
       {
+        "id": "ch-0dc261f895",
+        "name": "Play TV (Cameroon)"
+      },
+      {
         "id": "ch-e8ff028c78",
         "name": "Pluto TV Karaoke por Stingray"
       },
@@ -112670,6 +112750,10 @@
         "name": "Smart Radio"
       },
       {
+        "id": "ch-128de71eda",
+        "name": "Steelbird Music"
+      },
+      {
         "id": "ch-2e69271894",
         "name": "Stingray Cityscapes"
       },
@@ -112734,6 +112818,10 @@
         "name": "TV AS"
       },
       {
+        "id": "ch-c7d0ffccb3",
+        "name": "TV Exitos"
+      },
+      {
         "id": "ch-2ad0adaef2",
         "name": "TVONE Nicaragua"
       },
@@ -112744,6 +112832,10 @@
       {
         "id": "ch-f1a0c034a3",
         "name": "Vantage Xmas"
+      },
+      {
+        "id": "ch-4bff825e08",
+        "name": "Venus Media"
       },
       {
         "id": "ch-4d7b97186c",
@@ -113018,10 +113110,6 @@
         "name": "ATV (Kosovo)"
       },
       {
-        "id": "ch-d8013db008",
-        "name": "ATXN1"
-      },
-      {
         "id": "ch-c0c8c11cc3",
         "name": "Aznews TV"
       },
@@ -113102,10 +113190,6 @@
         "name": "Canal Sur Noticias"
       },
       {
-        "id": "ch-5e8a74e691",
-        "name": "Carivision"
-      },
-      {
         "id": "ch-1c540fd2cc",
         "name": "CBC News Network"
       },
@@ -113148,14 +113232,6 @@
       {
         "id": "ch-19f8324826",
         "name": "CDNN 23"
-      },
-      {
-        "id": "ch-3b1cde48e0",
-        "name": "CGTN Russian"
-      },
-      {
-        "id": "ch-b93b2c30dc",
-        "name": "CGTN Spanish"
       },
       {
         "id": "ch-cb1f2bee82",
@@ -113330,16 +113406,16 @@
         "name": "Haber Global"
       },
       {
+        "id": "ch-c895c2ed0a",
+        "name": "Haiti News Channel"
+      },
+      {
         "id": "ch-e92bed7151",
         "name": "Hebi News Channel"
       },
       {
         "id": "ch-aa9686dfde",
         "name": "HLN Live"
-      },
-      {
-        "id": "ch-4edfdb43ad",
-        "name": "Hluttaw S & D"
       },
       {
         "id": "ch-69955ab649",
@@ -113398,10 +113474,6 @@
         "name": "Kyiv"
       },
       {
-        "id": "ch-0d2ada287f",
-        "name": "Le Monde en 24h"
-      },
-      {
         "id": "ch-396ebc669a",
         "name": "Lex TV"
       },
@@ -113442,12 +113514,12 @@
         "name": "Mathrubhumi News"
       },
       {
-        "id": "ch-c13fbfe182",
-        "name": "Maya TV"
-      },
-      {
         "id": "ch-9818de23be",
         "name": "MBG TV"
+      },
+      {
+        "id": "ch-7423013983",
+        "name": "Mega TV (Paraguay)"
       },
       {
         "id": "ch-44ffbfc510",
@@ -113480,6 +113552,10 @@
       {
         "id": "ch-bdf3c9b959",
         "name": "Monroe County TV"
+      },
+      {
+        "id": "ch-e032f7d1c6",
+        "name": "MRTV News"
       },
       {
         "id": "ch-1543a99788",
@@ -113550,20 +113626,12 @@
         "name": "News State UP & UK"
       },
       {
-        "id": "ch-aa8eed26fc",
-        "name": "News12 Hudson Valley"
-      },
-      {
         "id": "ch-f49e8c8472",
         "name": "News12 New York"
       },
       {
         "id": "ch-e45f03772a",
         "name": "NK TV 24x7"
-      },
-      {
-        "id": "ch-1003a9a412",
-        "name": "Noticias 16"
       },
       {
         "id": "ch-8d4b50c218",
@@ -113580,6 +113648,10 @@
       {
         "id": "ch-ad4a69f825",
         "name": "NTN24"
+      },
+      {
+        "id": "ch-5564ce1a69",
+        "name": "Oman TV Mubashir"
       },
       {
         "id": "ch-a07ddd248c",
@@ -113778,10 +113850,6 @@
         "name": "Top Stories by Newsy"
       },
       {
-        "id": "ch-f21f194b3b",
-        "name": "Turno"
-      },
-      {
         "id": "ch-315ca3e662",
         "name": "TV A Folha"
       },
@@ -113860,10 +113928,6 @@
       {
         "id": "ch-1e73e0ddc1",
         "name": "UNE TV"
-      },
-      {
-        "id": "ch-56082946b5",
-        "name": "UNews"
       },
       {
         "id": "ch-7c42ca4a8e",
@@ -114102,6 +114166,10 @@
         "name": "Expo Channel"
       },
       {
+        "id": "ch-3228ba68cf",
+        "name": "Falak TV"
+      },
+      {
         "id": "ch-f1359e2150",
         "name": "FashionTV"
       },
@@ -114222,6 +114290,10 @@
         "name": "Imai TV"
       },
       {
+        "id": "ch-33d38caee0",
+        "name": "Ind 24"
+      },
+      {
         "id": "ch-d2475d6008",
         "name": "Ind 24"
       },
@@ -114326,10 +114398,6 @@
         "name": "N Vision"
       },
       {
-        "id": "ch-063229aa0b",
-        "name": "Nambikkai TV"
-      },
-      {
         "id": "ch-f644b4602d",
         "name": "Namdhari"
       },
@@ -114388,6 +114456,10 @@
       {
         "id": "ch-8449d6d631",
         "name": "Prarthana Bhawan TV"
+      },
+      {
+        "id": "ch-c1c4a56589",
+        "name": "Prudent Media"
       },
       {
         "id": "ch-428875e7ce",
@@ -114610,6 +114682,10 @@
         "name": "Win TV"
       },
       {
+        "id": "ch-559f701206",
+        "name": "Zainabia Channel"
+      },
+      {
         "id": "ch-34bbc4b867",
         "name": "Zee 24 Ghanta"
       },
@@ -114658,6 +114734,18 @@
         "name": "Africa TV3"
       },
       {
+        "id": "ch-8c867ff586",
+        "name": "Al Quran Al Kareem TV"
+      },
+      {
+        "id": "ch-3dfe6c9b05",
+        "name": "Al Sunnah Al Nabawiyah TV"
+      },
+      {
+        "id": "ch-b65996d48c",
+        "name": "Al-Fady TV"
+      },
+      {
         "id": "ch-f12ca1518e",
         "name": "Al-Iman TV"
       },
@@ -114668,6 +114756,10 @@
       {
         "id": "ch-95e75293c2",
         "name": "Alerth Alnabawi Channel"
+      },
+      {
+        "id": "ch-e1f28022d5",
+        "name": "Alpha Digital"
       },
       {
         "id": "ch-46d6c42567",
@@ -114706,10 +114798,6 @@
         "name": "BTL TV (Kenya)"
       },
       {
-        "id": "ch-15c706a2a7",
-        "name": "Canal 13 Jujuy"
-      },
-      {
         "id": "ch-4512dcd6fd",
         "name": "Canal 6 Viento Recio"
       },
@@ -114724,6 +114812,10 @@
       {
         "id": "ch-8e11c2f8bf",
         "name": "Canal Oracion Con Son"
+      },
+      {
+        "id": "ch-29f7796e8c",
+        "name": "Canal Orbe 21"
       },
       {
         "id": "ch-bb88eb62ff",
@@ -114774,6 +114866,10 @@
         "name": "DNJ TV"
       },
       {
+        "id": "ch-648ef96557",
+        "name": "Doxa TV"
+      },
+      {
         "id": "ch-3382cb7e7b",
         "name": "Dream TV"
       },
@@ -114812,6 +114908,10 @@
       {
         "id": "ch-adea1afbd1",
         "name": "Enlace"
+      },
+      {
+        "id": "ch-72b65170e9",
+        "name": "Esaie 45 Tele"
       },
       {
         "id": "ch-be48ab86a0",
@@ -114926,10 +115026,6 @@
         "name": "Iqra Bangla"
       },
       {
-        "id": "ch-d896e78bb3",
-        "name": "Iran Jewish TV"
-      },
-      {
         "id": "ch-f6f8a5dd05",
         "name": "It's Supernatural! Network"
       },
@@ -114940,6 +115036,10 @@
       {
         "id": "ch-13452ae64f",
         "name": "Jehova Nissi"
+      },
+      {
+        "id": "ch-a75fd562cd",
+        "name": "JFV TV"
       },
       {
         "id": "ch-a2864a3c78",
@@ -115062,10 +115162,6 @@
         "name": "Mwangaza TV"
       },
       {
-        "id": "ch-5bcc9bedc4",
-        "name": "Namdhari TV"
-      },
-      {
         "id": "ch-20c0d90fe0",
         "name": "Nandejara Ne'e TV"
       },
@@ -115140,6 +115236,10 @@
       {
         "id": "ch-997b7b198d",
         "name": "RCC TV"
+      },
+      {
+        "id": "ch-77d90f256a",
+        "name": "Rede Gospel"
       },
       {
         "id": "ch-6a0c27fcc6",
@@ -115232,6 +115332,10 @@
       {
         "id": "ch-28220b4ac7",
         "name": "TV Universal"
+      },
+      {
+        "id": "ch-8b3181164f",
+        "name": "TV Universal Ecuador"
       },
       {
         "id": "ch-38368a2240",
@@ -119436,6 +119540,10 @@
         "name": "Zoom (Israel)"
       },
       {
+        "id": "ch-afc91eb9e0",
+        "name": "Avtoradio Ukraine"
+      },
+      {
         "id": "ch-0a96bfd4f3",
         "name": "Class TV Moda"
       },
@@ -120302,50 +120410,6 @@
       {
         "id": "ch-83468ea3b2",
         "name": "BeritaSatu"
-      },
-      {
-        "id": "ch-0bb3cab5cf",
-        "name": "BFM Cote d'Azur"
-      },
-      {
-        "id": "ch-13803b1440",
-        "name": "BFM DICI Alpes du Sud"
-      },
-      {
-        "id": "ch-db412e7dc5",
-        "name": "BFM DICI Haute-Provence"
-      },
-      {
-        "id": "ch-fcbf9d99fd",
-        "name": "BFM Grand Lille"
-      },
-      {
-        "id": "ch-a0467ecadb",
-        "name": "BFM Grand Littoral"
-      },
-      {
-        "id": "ch-ae560e97f6",
-        "name": "BFM Lyon"
-      },
-      {
-        "id": "ch-d6b9549c1e",
-        "name": "BFM Marseille"
-      },
-      {
-        "id": "ch-e9be5b3158",
-        "name": "BFM Normandie"
-      },
-      {
-        "id": "ch-3330bf71cd",
-        "name": "BFM Tech & Co"
-      },
-      {
-        "id": "ch-95eb95a294",
-        "name": "BFM TV"
-      },
-      {
-        "id": "ch-c52ae7be5d",
-        "name": "BFM Var"
       },
       {
         "id": "ch-5fb1503831",
@@ -121638,10 +121702,6 @@
         "name": "Oasis TV"
       },
       {
-        "id": "ch-69ddff089f",
-        "name": "ON VFamily"
-      },
-      {
         "id": "ch-586eea5b71",
         "name": "One TV"
       },
@@ -122478,8 +122538,8 @@
         "name": "Telecentro"
       },
       {
-        "id": "ch-8f3c3ac9dc",
-        "name": "Telecinco"
+        "id": "ch-9a0dd7edf7",
+        "name": "Telecinco (Spain)"
       },
       {
         "id": "ch-0a39081820",
@@ -122590,8 +122650,8 @@
         "name": "Exploris"
       },
       {
-        "id": "ch-aaa1ca0192",
-        "name": "TV Senado (Brazil)"
+        "id": "ch-dd03a3ec66",
+        "name": "TV Senado"
       },
       {
         "id": "ch-d48dd48225",
@@ -123018,10 +123078,6 @@
         "name": "Nick Jr. (Russia)"
       },
       {
-        "id": "ch-967dd86b5a",
-        "name": "Nick Jr. (United Kingdom)"
-      },
-      {
         "id": "ch-5efb390e24",
         "name": "Nick Jr. (United States)"
       },
@@ -123406,6 +123462,10 @@
         "name": "Star Channel"
       },
       {
+        "id": "ch-28d35a7852",
+        "name": "Star Movies (India) HD"
+      },
+      {
         "id": "ch-56a48ec47c",
         "name": "TCM"
       },
@@ -123504,10 +123564,6 @@
       {
         "id": "ch-8010c41fc3",
         "name": "Optiradio FM SD"
-      },
-      {
-        "id": "ch-387f054c7c",
-        "name": "Play TV"
       },
       {
         "id": "ch-0471adae3c",
@@ -123670,10 +123726,6 @@
         "name": "M1 HD"
       },
       {
-        "id": "ch-7423013983",
-        "name": "Mega TV (Paraguay)"
-      },
-      {
         "id": "ch-6c504781f2",
         "name": "Euronews Russian"
       },
@@ -123812,10 +123864,6 @@
       {
         "id": "ch-7a47c0fec8",
         "name": "BTN TV (South Korea)"
-      },
-      {
-        "id": "ch-2c1bc15d7f",
-        "name": "CNA (Algeria)"
       },
       {
         "id": "ch-76ac8dabbf",
@@ -124092,10 +124140,6 @@
         "name": "Bloomberg TV Bulgaria"
       },
       {
-        "id": "ch-693c643a4d",
-        "name": "AlternaTV"
-      },
-      {
         "id": "ch-389e2d8813",
         "name": "Belarus-3 HD"
       },
@@ -124132,6 +124176,10 @@
         "name": "NOW"
       },
       {
+        "id": "ch-69ddff089f",
+        "name": "ON VFamily"
+      },
+      {
         "id": "ch-ea4f965015",
         "name": "Tal TV"
       },
@@ -124160,12 +124208,12 @@
         "name": "Belarus-1 HD"
       },
       {
-        "id": "ch-e43b93b1d6",
-        "name": "Bihor TV"
-      },
-      {
         "id": "ch-702330a472",
         "name": "bTV"
+      },
+      {
+        "id": "ch-391c8120f4",
+        "name": "Canal 12 Venado Tuerto"
       },
       {
         "id": "ch-77a2fdb910",
@@ -124178,10 +124226,6 @@
       {
         "id": "ch-d5a5593f6c",
         "name": "Channel 8 (Greece)"
-      },
-      {
-        "id": "ch-f67e7cf474",
-        "name": "Conexion TV"
       },
       {
         "id": "ch-434751fc15",
@@ -124252,20 +124296,16 @@
         "name": "TVRUS"
       },
       {
-        "id": "ch-3c054aec08",
-        "name": "Univer TV"
+        "id": "ch-3e0c6ea73f",
+        "name": "Univalle Television"
       },
       {
         "id": "ch-1c96d54a3d",
         "name": "UVA TV"
       },
       {
-        "id": "ch-60b736d60a",
-        "name": "Velayat TV"
-      },
-      {
-        "id": "ch-9a07410c75",
-        "name": "Yazd TV"
+        "id": "ch-9415815957",
+        "name": "WACX 55.1"
       },
       {
         "id": "ch-e4baf75faa",
@@ -124288,6 +124328,10 @@
         "name": "Disney Channel (Bulgaria)"
       },
       {
+        "id": "ch-47eff6c448",
+        "name": "Freeform"
+      },
+      {
         "id": "ch-90ad24a3bb",
         "name": "Groovia Kids"
       },
@@ -124304,6 +124348,10 @@
         "name": "RTG int."
       },
       {
+        "id": "ch-2a46efc619",
+        "name": "AXN Asia Vietnam"
+      },
+      {
         "id": "ch-e10fd5a7f3",
         "name": "bTV Action"
       },
@@ -124314,10 +124362,6 @@
       {
         "id": "ch-499e206f4e",
         "name": "bTV Lady"
-      },
-      {
-        "id": "ch-9fb26d2ae2",
-        "name": "CinemaWorld Vietnam"
       },
       {
         "id": "ch-80b218e051",
@@ -124336,12 +124380,12 @@
         "name": "FILMBOX+ Emotion Bulgaria"
       },
       {
-        "id": "ch-42b3e2dc4f",
-        "name": "FXM"
-      },
-      {
         "id": "ch-4e723ad14e",
         "name": "Kino Nova"
+      },
+      {
+        "id": "ch-59abf6d8ca",
+        "name": "Lifetime Movies"
       },
       {
         "id": "ch-c28efd5ac5",
@@ -124364,12 +124408,20 @@
         "name": "Kral Pop TV"
       },
       {
-        "id": "ch-7fdce0801b",
-        "name": "Mastiii"
-      },
-      {
         "id": "ch-5769499a81",
         "name": "Radio Edelweiss"
+      },
+      {
+        "id": "ch-60b5d3e588",
+        "name": "Sensacion Costa"
+      },
+      {
+        "id": "ch-e3af6d9e96",
+        "name": "Traditional TV"
+      },
+      {
+        "id": "ch-0b77b6afb1",
+        "name": "Belarus-24 HD"
       },
       {
         "id": "ch-db369e4e93",
@@ -124392,12 +124444,12 @@
         "name": "Nova News"
       },
       {
-        "id": "ch-9809180804",
-        "name": "Republic Bangla"
+        "id": "ch-d33ced0917",
+        "name": "Perviy Informationniy HD"
       },
       {
-        "id": "ch-4c3ef3009b",
-        "name": "WION"
+        "id": "ch-9809180804",
+        "name": "Republic Bangla"
       },
       {
         "id": "ch-8fcd66b1ae",
@@ -124416,20 +124468,12 @@
         "name": "Kantipur TV"
       },
       {
-        "id": "ch-24a67b21b3",
-        "name": "ADB TV"
-      },
-      {
         "id": "ch-f3a0a2efea",
         "name": "Bhakti Play"
       },
       {
-        "id": "ch-648ef96557",
-        "name": "Doxa TV"
-      },
-      {
-        "id": "ch-a36ed1c624",
-        "name": "Way TV"
+        "id": "ch-67497b65cb",
+        "name": "Glas"
       },
       {
         "id": "ch-c237aeebca",
@@ -125576,10 +125620,6 @@
         "name": "FX Latin America South"
       },
       {
-        "id": "ch-1a1adab85e",
-        "name": "FXX"
-      },
-      {
         "id": "ch-064f4c1b2e",
         "name": "Gagsnetwork"
       },
@@ -126282,6 +126322,10 @@
       {
         "id": "ch-b9a2433e1e",
         "name": "Beyaz TV"
+      },
+      {
+        "id": "ch-e43b93b1d6",
+        "name": "Bihor TV"
       },
       {
         "id": "ch-67044ad591",
@@ -128808,10 +128852,6 @@
         "name": "TVE Internacional America"
       },
       {
-        "id": "ch-80082f92d2",
-        "name": "TVE Internacional America"
-      },
-      {
         "id": "ch-cc56ae16b5",
         "name": "TVE Internacional America"
       },
@@ -129788,10 +129828,6 @@
         "name": "Pogo"
       },
       {
-        "id": "ch-9e817972c1",
-        "name": "Pogo"
-      },
-      {
         "id": "ch-d37cb10de5",
         "name": "Polsat JimJam"
       },
@@ -130034,10 +130070,6 @@
       {
         "id": "ch-9bdf893010",
         "name": "Food Network (Poland)"
-      },
-      {
-        "id": "ch-9cee368188",
-        "name": "FYI"
       },
       {
         "id": "ch-5b4d13ff66",
@@ -130592,6 +130624,10 @@
         "name": "FMH Movies"
       },
       {
+        "id": "ch-42b3e2dc4f",
+        "name": "FXM"
+      },
+      {
         "id": "ch-dd2bb4f037",
         "name": "GEM Pixel"
       },
@@ -131064,10 +131100,6 @@
         "name": "Star Movies (India)"
       },
       {
-        "id": "ch-28d35a7852",
-        "name": "Star Movies (India) HD"
-      },
-      {
         "id": "ch-f3d1507fe6",
         "name": "Star Movies (India) HD"
       },
@@ -131232,10 +131264,6 @@
         "name": "Zee Cinema HD"
       },
       {
-        "id": "ch-d75730c06c",
-        "name": "Zee Cinemalu HD"
-      },
-      {
         "id": "ch-5dba415748",
         "name": "Zee Cinemalu HD"
       },
@@ -131338,6 +131366,10 @@
       {
         "id": "ch-fc455ce9b9",
         "name": "Corazon TV"
+      },
+      {
+        "id": "ch-8613debd37",
+        "name": "D Music"
       },
       {
         "id": "ch-1a60013743",
@@ -131660,6 +131692,10 @@
         "name": "Tarab"
       },
       {
+        "id": "ch-f67ce1cde4",
+        "name": "Telehit Musica"
+      },
+      {
         "id": "ch-dd21eafc09",
         "name": "The Cabbin FM"
       },
@@ -131922,6 +131958,14 @@
       {
         "id": "ch-f85f6cccfd",
         "name": "Canal PyC"
+      },
+      {
+        "id": "ch-3b1cde48e0",
+        "name": "CGTN Russian"
+      },
+      {
+        "id": "ch-b93b2c30dc",
+        "name": "CGTN Spanish"
       },
       {
         "id": "ch-0dba367378",
@@ -132860,10 +132904,6 @@
         "name": "Sony BBC Earth HD"
       },
       {
-        "id": "ch-c10383cd1f",
-        "name": "Sony Entertainment Television"
-      },
-      {
         "id": "ch-498727e148",
         "name": "Sony Entertainment Television HD"
       },
@@ -133022,10 +133062,6 @@
       {
         "id": "ch-1f4de05518",
         "name": "Alcance TV (Venezuela)"
-      },
-      {
-        "id": "ch-e1f28022d5",
-        "name": "Alpha Digital"
       },
       {
         "id": "ch-fb97540366",
@@ -134262,6 +134298,10 @@
         "name": "First Channel"
       },
       {
+        "id": "ch-1a1adab85e",
+        "name": "FXX"
+      },
+      {
         "id": "ch-7b7841490e",
         "name": "iTV HD"
       },
@@ -134610,10 +134650,6 @@
         "name": "TeleFormula"
       },
       {
-        "id": "ch-4999a39757",
-        "name": "Telemotril"
-      },
-      {
         "id": "ch-143e7bef59",
         "name": "Telesol"
       },
@@ -134666,8 +134702,8 @@
         "name": "TVK (Russia)"
       },
       {
-        "id": "ch-0c4f93681f",
-        "name": "Veo Television"
+        "id": "ch-c05e9fbc18",
+        "name": "WAPA-TV 4.1"
       },
       {
         "id": "ch-4658ce85d0",
@@ -134680,14 +134716,6 @@
       {
         "id": "ch-f5312d939c",
         "name": "XTOTV"
-      },
-      {
-        "id": "ch-e9ee3c9820",
-        "name": "Adult Swim Aqua Teen Hunger Force"
-      },
-      {
-        "id": "ch-47eff6c448",
-        "name": "Freeform"
       },
       {
         "id": "ch-71078309d7",
@@ -134720,6 +134748,10 @@
       {
         "id": "ch-7325d97fd6",
         "name": "Digi Animal World"
+      },
+      {
+        "id": "ch-9cee368188",
+        "name": "FYI"
       },
       {
         "id": "ch-35a93e492c",
@@ -134772,10 +134804,6 @@
       {
         "id": "ch-976a881e50",
         "name": "Hero"
-      },
-      {
-        "id": "ch-59abf6d8ca",
-        "name": "Lifetime Movies"
       },
       {
         "id": "ch-d8bc91d827",
@@ -134882,10 +134910,6 @@
         "name": "Folklore TV"
       },
       {
-        "id": "ch-ae43e1575c",
-        "name": "Galactica TV"
-      },
-      {
         "id": "ch-123c7e0bfd",
         "name": "Jawhara TV"
       },
@@ -134930,6 +134954,50 @@
         "name": "Benin Web TV"
       },
       {
+        "id": "ch-0bb3cab5cf",
+        "name": "BFM Cote d'Azur"
+      },
+      {
+        "id": "ch-13803b1440",
+        "name": "BFM DICI Alpes du Sud"
+      },
+      {
+        "id": "ch-db412e7dc5",
+        "name": "BFM DICI Haute-Provence"
+      },
+      {
+        "id": "ch-fcbf9d99fd",
+        "name": "BFM Grand Lille"
+      },
+      {
+        "id": "ch-a0467ecadb",
+        "name": "BFM Grand Littoral"
+      },
+      {
+        "id": "ch-ae560e97f6",
+        "name": "BFM Lyon"
+      },
+      {
+        "id": "ch-d6b9549c1e",
+        "name": "BFM Marseille"
+      },
+      {
+        "id": "ch-e9be5b3158",
+        "name": "BFM Normandie"
+      },
+      {
+        "id": "ch-3330bf71cd",
+        "name": "BFM Tech & Co"
+      },
+      {
+        "id": "ch-95eb95a294",
+        "name": "BFM TV"
+      },
+      {
+        "id": "ch-c52ae7be5d",
+        "name": "BFM Var"
+      },
+      {
         "id": "ch-e929d11717",
         "name": "Canal del Congreso 45.1"
       },
@@ -134946,6 +135014,10 @@
         "name": "Kohavision"
       },
       {
+        "id": "ch-0d2ada287f",
+        "name": "Le Monde en 24h"
+      },
+      {
         "id": "ch-21c9a83788",
         "name": "Legendarnyy 24"
       },
@@ -134956,6 +135028,10 @@
       {
         "id": "ch-78f4347cbf",
         "name": "Mas Noticias Television"
+      },
+      {
+        "id": "ch-c13fbfe182",
+        "name": "Maya TV"
       },
       {
         "id": "ch-9448832588",
@@ -134976,6 +135052,10 @@
       {
         "id": "ch-e87c877c06",
         "name": "Panorama TV"
+      },
+      {
+        "id": "ch-56082946b5",
+        "name": "UNews"
       },
       {
         "id": "ch-22f5910212",
@@ -135046,6 +135126,10 @@
         "name": "Angelus TV"
       },
       {
+        "id": "ch-2c1bc15d7f",
+        "name": "CNA (Algeria)"
+      },
+      {
         "id": "ch-e843da42c4",
         "name": "Hope Channel Bulgaria"
       },
@@ -135088,10 +135172,6 @@
       {
         "id": "ch-d3531c2c12",
         "name": "Star Trek: The Original Series NO"
-      },
-      {
-        "id": "ch-be05960a87",
-        "name": "CDN Deportes"
       },
       {
         "id": "ch-edba70ae0c",
@@ -135149,13 +135229,13 @@
   },
   "withheld_counts": {
     "denied_host": 12,
-    "last_probe_failed": 4001,
-    "requires_custom_http_headers": 943,
-    "same_stream_as_another_tile": 705,
-    "status_degraded": 88,
+    "last_probe_failed": 4027,
+    "requires_custom_http_headers": 933,
+    "same_stream_as_another_tile": 701,
+    "status_degraded": 87,
     "status_invalid": 20,
-    "status_offline": 2415,
-    "unreliable": 240
+    "status_offline": 2413,
+    "unreliable": 251
   },
   "broken_urls": [
     {
@@ -140318,13 +140398,6 @@
       "note": "source claimed quality '720p' (unverified)"
     },
     {
-      "id": "ch-1a1adab85e",
-      "name": "FXX",
-      "status": "OFFLINE",
-      "host": "chunk.tvnow247.today",
-      "note": "source claimed quality '1080p' (unverified)"
-    },
-    {
       "id": "ch-363fd6cabd",
       "name": "Gagsnetwork",
       "status": "OFFLINE",
@@ -144166,6 +144239,13 @@
       "status": "OFFLINE",
       "host": "stream.mcquack.net",
       "note": "source claimed quality '576p' (unverified); source required custom HTTP headers"
+    },
+    {
+      "id": "ch-e43b93b1d6",
+      "name": "Bihor TV",
+      "status": "OFFLINE",
+      "host": "bihor-tv.ro",
+      "note": "source claimed quality '576p' (unverified)"
     },
     {
       "id": "ch-67044ad591",
@@ -153954,6 +154034,13 @@
       "note": "source claimed quality '720p' (unverified); source required custom HTTP headers"
     },
     {
+      "id": "ch-470c968b2f",
+      "name": "Telemadrid INT",
+      "status": "OFFLINE",
+      "host": "live.telemadrid.cross-media.es",
+      "note": "source claimed quality '720p' (unverified)"
+    },
+    {
       "id": "ch-4fe0f24128",
       "name": "Telemax",
       "status": "OFFLINE",
@@ -155393,6 +155480,13 @@
       "name": "TV Montana Canal 10",
       "status": "OFFLINE",
       "host": "live20.bozztv.com",
+      "note": "source marks the channel as not 24/7"
+    },
+    {
+      "id": "ch-778d7f9f7a",
+      "name": "TV Mu",
+      "status": "OFFLINE",
+      "host": "e.siar.us",
       "note": "source marks the channel as not 24/7"
     },
     {
@@ -157444,13 +157538,6 @@
       "name": "Wap TV",
       "status": "OFFLINE",
       "host": "newproxy3.vidivu.tv",
-      "note": "source marks the channel as not 24/7"
-    },
-    {
-      "id": "ch-c05e9fbc18",
-      "name": "WAPA-TV 4.1",
-      "status": "OFFLINE",
-      "host": "wapa-updater.onrender.com",
       "note": "source marks the channel as not 24/7"
     },
     {
@@ -161451,13 +161538,6 @@
       "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
     },
     {
-      "id": "ch-9cee368188",
-      "name": "FYI",
-      "status": "OFFLINE",
-      "host": "chunk.tvnow247.today",
-      "note": "source claimed quality '1080p' (unverified)"
-    },
-    {
       "id": "ch-7c378ae3c8",
       "name": "Gambero Rosso Channel",
       "status": "OFFLINE",
@@ -162596,13 +162676,6 @@
       "name": "AXN Asia Thailand",
       "status": "OFFLINE",
       "host": "58.8.186.128:10007",
-      "note": "source claimed quality '720p' (unverified)"
-    },
-    {
-      "id": "ch-2a46efc619",
-      "name": "AXN Asia Vietnam",
-      "status": "INVALID",
-      "host": "antm.dynu.net:14285",
       "note": "source claimed quality '720p' (unverified)"
     },
     {
@@ -164031,6 +164104,13 @@
       "name": "FMH Movies",
       "status": "OFFLINE",
       "host": "cdn1tlinkgo.tlink.cl",
+      "note": "source claimed quality '1080p' (unverified)"
+    },
+    {
+      "id": "ch-42b3e2dc4f",
+      "name": "FXM",
+      "status": "OFFLINE",
+      "host": "chunk.tvnow247.today",
       "note": "source claimed quality '1080p' (unverified)"
     },
     {
@@ -168248,6 +168328,13 @@
       "note": "source required custom HTTP headers"
     },
     {
+      "id": "ch-b872f1caec",
+      "name": "Melody FM",
+      "status": "OFFLINE",
+      "host": "cdn3.wowza.com",
+      "note": "source marks the channel as not 24/7"
+    },
+    {
       "id": "ch-2d9484d204",
       "name": "Mezzo",
       "status": "OFFLINE",
@@ -169816,13 +169903,6 @@
       "note": "source claimed quality '720p' (unverified)"
     },
     {
-      "id": "ch-57622d7291",
-      "name": "Al Mayadeen TV",
-      "status": "INVALID",
-      "host": "mdnlv.cdn.octivid.com",
-      "note": "source claimed quality '576p' (unverified)"
-    },
-    {
       "id": "ch-465987fb13",
       "name": "Al Qahera News",
       "status": "OFFLINE",
@@ -170121,83 +170201,6 @@
       "name": "BeritaSatu",
       "status": "OFFLINE",
       "host": "xtdslboppkkv-pull.bpmedialive.com",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-0bb3cab5cf",
-      "name": "BFM Cote d'Azur",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-13803b1440",
-      "name": "BFM DICI Alpes du Sud",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-db412e7dc5",
-      "name": "BFM DICI Haute-Provence",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-fcbf9d99fd",
-      "name": "BFM Grand Lille",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-a0467ecadb",
-      "name": "BFM Grand Littoral",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-ae560e97f6",
-      "name": "BFM Lyon",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-d6b9549c1e",
-      "name": "BFM Marseille",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-e9be5b3158",
-      "name": "BFM Normandie",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-3330bf71cd",
-      "name": "BFM Tech & Co",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-95eb95a294",
-      "name": "BFM TV",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
-      "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-c52ae7be5d",
-      "name": "BFM Var",
-      "status": "OFFLINE",
-      "host": "ncdn-live-bfm.pfd.sfr.net",
       "note": "source claimed quality '1080p' (unverified); source required custom HTTP headers"
     },
     {
@@ -170908,6 +170911,13 @@
       "note": "source claimed quality '576p' (unverified)"
     },
     {
+      "id": "ch-6bae3b4729",
+      "name": "For You TV",
+      "status": "OFFLINE",
+      "host": "stream.az-multimedia.com:3325",
+      "note": ""
+    },
+    {
       "id": "ch-89a4dc20e0",
       "name": "Fox News Channel",
       "status": "OFFLINE",
@@ -171412,6 +171422,13 @@
       "note": "source required custom HTTP headers; source marks the channel geo-restricted to its home region"
     },
     {
+      "id": "ch-347af176f0",
+      "name": "KTV News",
+      "status": "OFFLINE",
+      "host": "kwtkbta.cdn.mangomolo.com",
+      "note": "source claimed quality '1080p' (unverified)"
+    },
+    {
       "id": "ch-7d2b7f31d1",
       "name": "LA CityView 35",
       "status": "OFFLINE",
@@ -171454,13 +171471,6 @@
       "note": "source marks the channel geo-restricted to its home region"
     },
     {
-      "id": "ch-0d2ada287f",
-      "name": "Le Monde en 24h",
-      "status": "OFFLINE",
-      "host": "stream.berosat.live",
-      "note": ""
-    },
-    {
       "id": "ch-b44930c23e",
       "name": "Legislative Assembly of British Columbia",
       "status": "OFFLINE",
@@ -171494,6 +171504,13 @@
       "status": "OFFLINE",
       "host": "livevideo.infomaniak.com",
       "note": "source claimed quality '1080p' (unverified)"
+    },
+    {
+      "id": "ch-396ebc669a",
+      "name": "Lex TV",
+      "status": "OFFLINE",
+      "host": "cdn3.wowza.com",
+      "note": "source claimed quality '720p' (unverified)"
     },
     {
       "id": "ch-3a7e35227c",
@@ -171592,13 +171609,6 @@
       "status": "OFFLINE",
       "host": "mathrubhumicdn.vidgyor.com",
       "note": "source claimed quality '240p' (unverified)"
-    },
-    {
-      "id": "ch-c13fbfe182",
-      "name": "Maya TV",
-      "status": "OFFLINE",
-      "host": "media.streambrothers.com:19360",
-      "note": ""
     },
     {
       "id": "ch-44ffbfc510",
@@ -172784,6 +172794,13 @@
       "note": "source claimed quality '720p' (unverified)"
     },
     {
+      "id": "ch-7fd2c84fe9",
+      "name": "Telegela 647",
+      "status": "OFFLINE",
+      "host": "64b16f23efbee.streamlock.net",
+      "note": "source claimed quality '720p' (unverified)"
+    },
+    {
       "id": "ch-0cc602a30e",
       "name": "Telejato",
       "status": "OFFLINE",
@@ -173055,13 +173072,6 @@
       "status": "OFFLINE",
       "host": "livestream.tweedekamer.nl",
       "note": "source marks the channel as not 24/7"
-    },
-    {
-      "id": "ch-56082946b5",
-      "name": "UNews",
-      "status": "OFFLINE",
-      "host": "cdn.catiacast.video",
-      "note": "source claimed quality '1080p' (unverified)"
     },
     {
       "id": "ch-896597766a",
@@ -176011,13 +176021,6 @@
       "note": "source claimed quality '720p' (unverified)"
     },
     {
-      "id": "ch-e1f28022d5",
-      "name": "Alpha Digital",
-      "status": "OFFLINE",
-      "host": "streamfi-alphatvdgtl1.zettawiseroutes.com:8181",
-      "note": "source claimed quality '480p' (unverified)"
-    },
-    {
       "id": "ch-46d6c42567",
       "name": "Amazing Discoveries TV",
       "status": "OFFLINE",
@@ -176188,13 +176191,6 @@
     {
       "id": "ch-33dd6b7378",
       "name": "CNA",
-      "status": "OFFLINE",
-      "host": "live.creacast.com",
-      "note": "source marks the channel as not 24/7"
-    },
-    {
-      "id": "ch-2c1bc15d7f",
-      "name": "CNA (Algeria)",
       "status": "OFFLINE",
       "host": "live.creacast.com",
       "note": "source marks the channel as not 24/7"
@@ -176954,13 +176950,6 @@
       "status": "OFFLINE",
       "host": "www.naajiyatv.com",
       "note": "source claimed quality '720p' (unverified); source required custom HTTP headers"
-    },
-    {
-      "id": "ch-5bcc9bedc4",
-      "name": "Namdhari TV",
-      "status": "OFFLINE",
-      "host": "namdhari.tv",
-      "note": "source marks the channel as not 24/7"
     },
     {
       "id": "ch-20c0d90fe0",
@@ -178930,6 +178919,27 @@
       "note": "source claimed quality '1080p' (unverified)"
     },
     {
+      "id": "ch-cd2451ed45",
+      "name": "beIN Sports English 1",
+      "status": "OFFLINE",
+      "host": "27.124.71.27",
+      "note": "source claimed quality '576p' (unverified)"
+    },
+    {
+      "id": "ch-5e431e7755",
+      "name": "beIN Sports English 2",
+      "status": "OFFLINE",
+      "host": "27.124.71.27",
+      "note": "source claimed quality '576p' (unverified)"
+    },
+    {
+      "id": "ch-7646f0682e",
+      "name": "beIN Sports English 3",
+      "status": "OFFLINE",
+      "host": "27.124.71.27",
+      "note": "source claimed quality '576p' (unverified)"
+    },
+    {
       "id": "ch-9f896b6a92",
       "name": "beIN Sports Haber",
       "status": "OFFLINE",
@@ -180698,6 +180708,13 @@
       "name": "NBA TV",
       "status": "OFFLINE",
       "host": "cdn1.ayitistream.com",
+      "note": "source claimed quality '1080p' (unverified)"
+    },
+    {
+      "id": "ch-0e219501fe",
+      "name": "NESN",
+      "status": "OFFLINE",
+      "host": "23.237.104.106:8080",
       "note": "source claimed quality '1080p' (unverified)"
     },
     {
@@ -277042,15 +277059,15 @@
   "watchlist": {
     "checked": 70,
     "summary": {
-      "published": 55,
+      "published": 56,
       "absent": 5,
-      "withheld": 10
+      "withheld": 9
     },
     "rows": [
       {
         "name": "&TV",
         "verdict": "published",
-        "detail": "3881 of 6921 variants on the TV",
+        "detail": "3875 of 6921 variants on the TV",
         "examples": [
           "&TV",
           "&TV HD",
@@ -277099,7 +277116,7 @@
       {
         "name": "&Music",
         "verdict": "published",
-        "detail": "113 of 178 variants on the TV",
+        "detail": "111 of 178 variants on the TV",
         "examples": [
           "30A Music",
           "3ABN Praise Him Music Network",
@@ -277239,8 +277256,9 @@
       {
         "name": "Sony Entertainment",
         "verdict": "published",
-        "detail": "1 of 3 variants on the TV",
+        "detail": "2 of 3 variants on the TV",
         "examples": [
+          "Sony Entertainment Television",
           "Sony Entertainment Television HD"
         ]
       },
@@ -277291,7 +277309,7 @@
       {
         "name": "HBO",
         "verdict": "published",
-        "detail": "28 of 87 variants on the TV",
+        "detail": "27 of 87 variants on the TV",
         "examples": [
           "HBO (Czech Republic)",
           "HBO 2",
@@ -277359,12 +277377,12 @@
       {
         "name": "BTV",
         "verdict": "published",
-        "detail": "41 of 81 variants on the TV",
+        "detail": "42 of 81 variants on the TV",
         "examples": [
           "5AAB TV",
           "ABC WSB-TV",
           "ABTV Bariloche",
-          "ARDB TV"
+          "ADB TV"
         ]
       },
       {
@@ -277383,7 +277401,7 @@
         "best_variant": {
           "name": "ATN News",
           "status": "OFFLINE",
-          "checks": "200/436",
+          "checks": "200/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277417,7 +277435,7 @@
         "best_variant": {
           "name": "Somoy Tv",
           "status": "OFFLINE",
-          "checks": "218/436",
+          "checks": "218/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277429,7 +277447,7 @@
         "best_variant": {
           "name": "Jamuna",
           "status": "OFFLINE",
-          "checks": "218/436",
+          "checks": "218/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277479,7 +277497,7 @@
         "best_variant": {
           "name": "Ekattor HD",
           "status": "OFFLINE",
-          "checks": "215/436",
+          "checks": "215/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277491,7 +277509,7 @@
         "best_variant": {
           "name": "Banglavision",
           "status": "OFFLINE",
-          "checks": "218/436",
+          "checks": "218/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277527,7 +277545,7 @@
         "best_variant": {
           "name": "DBC News",
           "status": "OFFLINE",
-          "checks": "218/436",
+          "checks": "218/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277550,7 +277568,7 @@
         "best_variant": {
           "name": "Bijoy TV",
           "status": "OFFLINE",
-          "checks": "132/436",
+          "checks": "132/439",
           "reason": "HTTP 404 Not Found"
         }
       },
@@ -277718,7 +277736,7 @@
       {
         "name": "Nickelodeon",
         "verdict": "published",
-        "detail": "27 of 91 variants on the TV",
+        "detail": "26 of 91 variants on the TV",
         "examples": [
           "Nickelodeon",
           "Nickelodeon",
@@ -277739,15 +277757,11 @@
       },
       {
         "name": "Pogo",
-        "verdict": "withheld",
-        "detail": "last_probe_failed, status_offline",
-        "variants": 3,
-        "best_variant": {
-          "name": "Pogo",
-          "status": "OFFLINE",
-          "checks": "8/55",
-          "reason": "TimeoutError: timed out"
-        }
+        "verdict": "published",
+        "detail": "1 of 3 variants on the TV",
+        "examples": [
+          "Pogo"
+        ]
       },
       {
         "name": "Chutti",
@@ -277758,7 +277772,7 @@
   },
   "url_swaps": [],
   "freshness": {
-    "generated_at": "2026-12-24T05:40:47.198248+00:00",
+    "generated_at": "2026-12-24T09:31:06.953952+00:00",
     "refresh": {
       "cron": "0 */3 * * *",
       "$note": "What the schedule asks for. GitHub defers scheduled runs under load, so measure the real cadence from the ages below rather than from the cron.",
@@ -277766,13 +277780,13 @@
     },
     "verification_age_hours": {
       "never_verified": 0,
-      "median": 5.9,
-      "p90": 10.9,
-      "worst": 13.1,
+      "median": 4.7,
+      "p90": 10.2,
+      "worst": 14.3,
       "distribution": {
-        "<6h": 9489,
-        "6-12h": 7360,
-        "12-24h": 1488,
+        "<6h": 9169,
+        "6-12h": 8320,
+        "12-24h": 848,
         "1-2d": 0,
         "2-7d": 0,
         ">7d": 0
@@ -277780,27 +277794,27 @@
     },
     "dead_tile_exposure_hours": {
       "strikes_before_pulled": 2,
-      "typical": 11.7,
-      "worst_case": 26.1,
+      "typical": 9.4,
+      "worst_case": 28.5,
       "$note": "A channel that dies must fail this many consecutive probes before it leaves the TV, and probes come round only as often as the ages above. This is the window in which the owner can press a tile and get nothing."
     },
     "published": {
-      "total": 9913,
-      "one_probe_from_being_pulled": 1715,
-      "video_confirmed_by_decoder": 8095,
-      "video_never_confirmed": 1818,
-      "mostly_black_when_decoded": 61,
+      "total": 9893,
+      "one_probe_from_being_pulled": 1717,
+      "video_confirmed_by_decoder": 8072,
+      "video_never_confirmed": 1821,
+      "mostly_black_when_decoded": 62,
       "$note_unproven": "No decoder has yet opened these and got frames out. The manifest and segment checks describe the outside of a stream; only a decode speaks to what is in it. The rotation clears this backlog a few hundred channels per run."
     },
     "withheld": {
       "denied_host": 12,
-      "last_probe_failed": 4001,
-      "requires_custom_http_headers": 943,
-      "same_stream_as_another_tile": 705,
-      "status_degraded": 88,
+      "last_probe_failed": 4027,
+      "requires_custom_http_headers": 933,
+      "same_stream_as_another_tile": 701,
+      "status_degraded": 87,
       "status_invalid": 20,
-      "status_offline": 2415,
-      "unreliable": 240
+      "status_offline": 2413,
+      "unreliable": 251
     }
   },
   "coverage": {
@@ -277808,39 +277822,39 @@
     "by_category": {
       "general": {
         "channels": 4732,
-        "no_working_feed": 1717,
-        "single_feed": 2790,
-        "two_or_more": 225
+        "no_working_feed": 1719,
+        "single_feed": 2789,
+        "two_or_more": 224
       },
       "news": {
         "channels": 1183,
-        "no_working_feed": 398,
-        "single_feed": 633,
+        "no_working_feed": 397,
+        "single_feed": 634,
         "two_or_more": 152
       },
       "movies": {
         "channels": 1110,
-        "no_working_feed": 622,
-        "single_feed": 399,
-        "two_or_more": 89
+        "no_working_feed": 621,
+        "single_feed": 401,
+        "two_or_more": 88
       },
       "entertainment": {
         "channels": 1047,
-        "no_working_feed": 538,
-        "single_feed": 455,
+        "no_working_feed": 540,
+        "single_feed": 453,
         "two_or_more": 54
       },
       "music": {
         "channels": 905,
-        "no_working_feed": 325,
-        "single_feed": 548,
-        "two_or_more": 32
+        "no_working_feed": 334,
+        "single_feed": 538,
+        "two_or_more": 33
       },
       "other": {
         "channels": 828,
-        "no_working_feed": 153,
-        "single_feed": 389,
-        "two_or_more": 286
+        "no_working_feed": 156,
+        "single_feed": 385,
+        "two_or_more": 287
       },
       "documentary": {
         "channels": 811,
@@ -277850,20 +277864,20 @@
       },
       "kids": {
         "channels": 771,
-        "no_working_feed": 428,
+        "no_working_feed": 429,
         "single_feed": 300,
-        "two_or_more": 43
+        "two_or_more": 42
       },
       "religious": {
         "channels": 751,
-        "no_working_feed": 244,
-        "single_feed": 487,
+        "no_working_feed": 248,
+        "single_feed": 483,
         "two_or_more": 20
       },
       "sports": {
         "channels": 743,
-        "no_working_feed": 330,
-        "single_feed": 312,
+        "no_working_feed": 329,
+        "single_feed": 313,
         "two_or_more": 101
       },
       "series": {
@@ -277874,14 +277888,14 @@
       },
       "lifestyle": {
         "channels": 377,
-        "no_working_feed": 156,
-        "single_feed": 204,
+        "no_working_feed": 157,
+        "single_feed": 203,
         "two_or_more": 17
       },
       "business": {
         "channels": 66,
-        "no_working_feed": 21,
-        "single_feed": 41,
+        "no_working_feed": 22,
+        "single_feed": 40,
         "two_or_more": 4
       },
       "bangladesh": {
@@ -278293,18 +278307,19 @@
   "playlists": {
     "files": {
       "live/bangladesh.m3u": 6988,
-      "live/business/region-us.m3u": 4303,
+      "live/business/region-us.m3u": 4013,
       "live/business/region-tr.m3u": 981,
       "live/business/region-other.m3u": 7266,
       "live/business.m3u": 636,
       "live/documentary/region-ru.m3u": 8678,
       "live/documentary/region-cl.m3u": 2275,
-      "live/documentary/region-us.m3u": 30487,
+      "live/documentary/region-us.m3u": 30488,
       "live/documentary/region-de.m3u": 2859,
       "live/documentary/region-tr.m3u": 2614,
       "live/documentary/region-br.m3u": 2537,
       "live/documentary/region-ae.m3u": 1161,
       "live/documentary/region-uk.m3u": 7187,
+      "live/documentary/region-ar.m3u": 763,
       "live/documentary/region-th.m3u": 3448,
       "live/documentary/region-bg.m3u": 2790,
       "live/documentary/region-cz.m3u": 4596,
@@ -278314,7 +278329,7 @@
       "live/documentary/region-pe.m3u": 645,
       "live/documentary/region-ua.m3u": 1637,
       "live/documentary/region-it.m3u": 3216,
-      "live/documentary/region-other.m3u": 14262,
+      "live/documentary/region-other.m3u": 13521,
       "live/documentary/region-pl.m3u": 986,
       "live/documentary/region-ca.m3u": 5460,
       "live/documentary/region-vn.m3u": 747,
@@ -278335,7 +278350,7 @@
       "live/documentary/region-mm.m3u": 683,
       "live/documentary/region-jp.m3u": 840,
       "live/documentary/region-bo.m3u": 1185,
-      "live/documentary.m3u": 7542,
+      "live/documentary.m3u": 7740,
       "live/entertainment/region-br.m3u": 4281,
       "live/entertainment/region-ru.m3u": 7387,
       "live/entertainment/region-cl.m3u": 2771,
@@ -278350,9 +278365,8 @@
       "live/entertainment/region-ca.m3u": 669,
       "live/entertainment/region-fr.m3u": 6822,
       "live/entertainment/region-uk.m3u": 4826,
-      "live/entertainment/region-ve.m3u": 1601,
       "live/entertainment/region-ro.m3u": 4221,
-      "live/entertainment/region-do.m3u": 4558,
+      "live/entertainment/region-do.m3u": 4366,
       "live/entertainment/region-kw.m3u": 776,
       "live/entertainment/region-th.m3u": 1669,
       "live/entertainment/region-es.m3u": 3020,
@@ -278376,6 +278390,7 @@
       "live/entertainment/region-ae.m3u": 3154,
       "live/entertainment/region-hu.m3u": 2229,
       "live/entertainment/region-mm.m3u": 700,
+      "live/entertainment/region-ve.m3u": 1164,
       "live/entertainment/region-eg.m3u": 2089,
       "live/entertainment/region-pe.m3u": 1046,
       "live/entertainment/region-se.m3u": 1120,
@@ -278387,16 +278402,16 @@
       "live/general/region-it/01.m3u": 18691,
       "live/general/region-it/02.m3u": 17835,
       "live/general/region-it.m3u": 445,
-      "live/general/region-es.m3u": 28235,
+      "live/general/region-es.m3u": 28486,
       "live/general/region-hu.m3u": 11577,
       "live/general/region-nl.m3u": 18648,
       "live/general/region-ge.m3u": 1228,
       "live/general/region-ma.m3u": 1650,
       "live/general/region-sa.m3u": 2768,
-      "live/general/region-kz.m3u": 7690,
-      "live/general/region-pe.m3u": 21793,
+      "live/general/region-kz.m3u": 7483,
+      "live/general/region-pe.m3u": 21570,
       "live/general/region-cr.m3u": 4816,
-      "live/general/region-ru/01.m3u": 16852,
+      "live/general/region-ru/01.m3u": 17063,
       "live/general/region-ru/02.m3u": 16745,
       "live/general/region-ru.m3u": 448,
       "live/general/region-th.m3u": 8879,
@@ -278405,21 +278420,21 @@
       "live/general/region-us/02.m3u": 27782,
       "live/general/region-us/03.m3u": 28292,
       "live/general/region-us.m3u": 645,
-      "live/general/region-ar.m3u": 18875,
+      "live/general/region-ar.m3u": 18395,
       "live/general/region-mx.m3u": 14264,
       "live/general/region-tr.m3u": 18296,
-      "live/general/region-do/01.m3u": 16619,
+      "live/general/region-do/01.m3u": 16408,
       "live/general/region-do/02.m3u": 16686,
       "live/general/region-do.m3u": 460,
-      "live/general/region-ro.m3u": 16268,
-      "live/general/region-ir.m3u": 13281,
+      "live/general/region-ro.m3u": 16535,
+      "live/general/region-ir.m3u": 13798,
       "live/general/region-au.m3u": 925,
       "live/general/region-kr.m3u": 5855,
       "live/general/region-gr.m3u": 8353,
       "live/general/region-be.m3u": 4682,
       "live/general/region-ye.m3u": 1318,
-      "live/general/region-br.m3u": 20342,
-      "live/general/region-gh.m3u": 1013,
+      "live/general/region-br.m3u": 20133,
+      "live/general/region-gh.m3u": 692,
       "live/general/region-py.m3u": 4969,
       "live/general/region-ae.m3u": 4987,
       "live/general/region-ps.m3u": 2711,
@@ -278434,24 +278449,24 @@
       "live/general/region-mk.m3u": 2013,
       "live/general/region-sy.m3u": 997,
       "live/general/region-ec.m3u": 7949,
-      "live/general/region-bo.m3u": 7471,
+      "live/general/region-bo.m3u": 7042,
       "live/general/region-jo.m3u": 1967,
       "live/general/region-vn.m3u": 19589,
       "live/general/region-cn.m3u": 9618,
       "live/general/region-cl.m3u": 23177,
-      "live/general/region-ve.m3u": 6828,
+      "live/general/region-ve.m3u": 7062,
       "live/general/region-ng.m3u": 3896,
       "live/general/region-am.m3u": 1282,
       "live/general/region-il.m3u": 5341,
       "live/general/region-in.m3u": 10440,
       "live/general/region-tn.m3u": 2738,
-      "live/general/region-co.m3u": 10897,
+      "live/general/region-co.m3u": 11128,
       "live/general/region-az.m3u": 2876,
       "live/general/region-ca.m3u": 14176,
       "live/general/region-dz.m3u": 2007,
       "live/general/region-bh.m3u": 1542,
       "live/general/region-id.m3u": 18719,
-      "live/general/region-cz.m3u": 8211,
+      "live/general/region-cz.m3u": 8207,
       "live/general/region-md.m3u": 2199,
       "live/general/region-gt.m3u": 3050,
       "live/general/region-kh.m3u": 1104,
@@ -278460,7 +278475,7 @@
       "live/general/region-pl.m3u": 17898,
       "live/general/region-ba.m3u": 680,
       "live/general/region-bg.m3u": 2460,
-      "live/general/region-pr.m3u": 2121,
+      "live/general/region-pr.m3u": 1912,
       "live/general/region-rw.m3u": 1074,
       "live/general/region-mn.m3u": 4797,
       "live/general/region-cm.m3u": 722,
@@ -278510,18 +278525,18 @@
       "live/kids/region-sg.m3u": 1860,
       "live/kids/region-ru.m3u": 7126,
       "live/kids/region-ir.m3u": 1223,
-      "live/kids/region-uk.m3u": 12803,
+      "live/kids/region-uk.m3u": 12584,
       "live/kids/region-al.m3u": 1680,
       "live/kids/region-qa.m3u": 898,
       "live/kids/region-it.m3u": 4481,
-      "live/kids/region-es.m3u": 1666,
+      "live/kids/region-es.m3u": 1667,
       "live/kids/region-cn.m3u": 1314,
       "live/kids/region-do.m3u": 1280,
       "live/kids/region-cz.m3u": 1894,
       "live/kids/region-bg.m3u": 1228,
       "live/kids/region-hu.m3u": 1989,
       "live/kids/region-ar.m3u": 2592,
-      "live/kids/region-in.m3u": 1722,
+      "live/kids/region-in.m3u": 1854,
       "live/kids/region-tr.m3u": 2079,
       "live/kids/region-ro.m3u": 835,
       "live/kids/region-sk.m3u": 656,
@@ -278529,20 +278544,19 @@
       "live/kids/region-kr.m3u": 705,
       "live/kids/region-de.m3u": 897,
       "live/kids/region-ae.m3u": 2234,
-      "live/kids/region-nl.m3u": 992,
       "live/kids/region-ua.m3u": 1045,
       "live/kids/region-sv.m3u": 1189,
-      "live/kids/region-other.m3u": 13181,
-      "live/kids.m3u": 6122,
+      "live/kids/region-other.m3u": 13463,
+      "live/kids.m3u": 5929,
       "live/lifestyle/region-us.m3u": 18552,
-      "live/lifestyle/region-ua.m3u": 949,
+      "live/lifestyle/region-ua.m3u": 726,
       "live/lifestyle/region-cl.m3u": 762,
       "live/lifestyle/region-bg.m3u": 896,
       "live/lifestyle/region-ro.m3u": 2113,
       "live/lifestyle/region-de.m3u": 992,
       "live/lifestyle/region-ru.m3u": 7505,
       "live/lifestyle/region-fr.m3u": 2502,
-      "live/lifestyle/region-il.m3u": 840,
+      "live/lifestyle/region-il.m3u": 846,
       "live/lifestyle/region-it.m3u": 2513,
       "live/lifestyle/region-br.m3u": 677,
       "live/lifestyle/region-cn.m3u": 1286,
@@ -278558,44 +278572,43 @@
       "live/lifestyle/region-other.m3u": 8857,
       "live/lifestyle.m3u": 4343,
       "live/movies/lang-indian.m3u": 21619,
-      "live/movies/lang-english/01.m3u": 22847,
-      "live/movies/lang-english/02.m3u": 22495,
+      "live/movies/lang-english/01.m3u": 22839,
+      "live/movies/lang-english/02.m3u": 22497,
       "live/movies/lang-english.m3u": 447,
-      "live/movies/lang-others/01.m3u": 29178,
+      "live/movies/lang-others/01.m3u": 29179,
       "live/movies/lang-others/02.m3u": 25504,
       "live/movies/lang-others/03.m3u": 28931,
       "live/movies/lang-others.m3u": 631,
       "live/movies/lang-bangla.m3u": 807,
       "live/movies.m3u": 844,
-      "live/music/region-cl.m3u": 5075,
+      "live/music/region-cl.m3u": 4836,
       "live/music/region-lt.m3u": 1090,
       "live/music/region-us.m3u": 8914,
-      "live/music/region-nl.m3u": 2247,
+      "live/music/region-nl.m3u": 2201,
       "live/music/region-pl.m3u": 1622,
       "live/music/region-fr.m3u": 11051,
       "live/music/region-ua.m3u": 1698,
-      "live/music/region-it.m3u": 6286,
-      "live/music/region-in.m3u": 12840,
-      "live/music/region-cr.m3u": 1634,
+      "live/music/region-it.m3u": 6261,
+      "live/music/region-in.m3u": 12828,
+      "live/music/region-cr.m3u": 1635,
       "live/music/region-ru.m3u": 7323,
       "live/music/region-es.m3u": 3048,
       "live/music/region-de.m3u": 3971,
       "live/music/region-uk.m3u": 3449,
       "live/music/region-lb.m3u": 1263,
-      "live/music/region-py.m3u": 1706,
+      "live/music/region-py.m3u": 1284,
       "live/music/region-ar.m3u": 3078,
       "live/music/region-at.m3u": 1076,
-      "live/music/region-ro.m3u": 7390,
+      "live/music/region-ro.m3u": 7177,
       "live/music/region-bo.m3u": 817,
-      "live/music/region-gr.m3u": 2035,
-      "live/music/region-ee.m3u": 2435,
-      "live/music/region-ve.m3u": 988,
+      "live/music/region-gr.m3u": 2053,
+      "live/music/region-ee.m3u": 2437,
       "live/music/region-md.m3u": 1522,
       "live/music/region-cn.m3u": 656,
       "live/music/region-bg.m3u": 1295,
       "live/music/region-ca.m3u": 8062,
       "live/music/region-co.m3u": 2511,
-      "live/music/region-mx.m3u": 1305,
+      "live/music/region-mx.m3u": 1069,
       "live/music/region-aw.m3u": 937,
       "live/music/region-pa.m3u": 1916,
       "live/music/region-au.m3u": 698,
@@ -278604,27 +278617,28 @@
       "live/music/region-eg.m3u": 664,
       "live/music/region-sa.m3u": 2828,
       "live/music/region-il.m3u": 849,
-      "live/music/region-do.m3u": 1986,
+      "live/music/region-do.m3u": 1769,
+      "live/music/region-be.m3u": 1064,
       "live/music/region-mq.m3u": 718,
       "live/music/region-tr.m3u": 3292,
       "live/music/region-hn.m3u": 964,
       "live/music/region-fi.m3u": 906,
-      "live/music/region-be.m3u": 825,
+      "live/music/region-ve.m3u": 791,
       "live/music/region-pt.m3u": 1032,
-      "live/music/region-pe.m3u": 2989,
+      "live/music/region-pe.m3u": 2712,
       "live/music/region-pr.m3u": 756,
       "live/music/region-gp.m3u": 711,
       "live/music/region-ae.m3u": 616,
-      "live/music/region-other.m3u": 11808,
+      "live/music/region-other.m3u": 11598,
       "live/music/region-cz.m3u": 2929,
       "live/music.m3u": 9619,
       "live/news/region-ua.m3u": 2081,
       "live/news/region-th.m3u": 1285,
       "live/news/region-es.m3u": 5037,
-      "live/news/region-in/01.m3u": 19503,
-      "live/news/region-in/02.m3u": 20302,
-      "live/news/region-in/03.m3u": 20126,
-      "live/news/region-in/04.m3u": 20042,
+      "live/news/region-in/01.m3u": 19659,
+      "live/news/region-in/02.m3u": 20626,
+      "live/news/region-in/03.m3u": 20157,
+      "live/news/region-in/04.m3u": 19823,
       "live/news/region-in.m3u": 795,
       "live/news/region-pk.m3u": 2581,
       "live/news/region-tr.m3u": 5932,
@@ -278634,12 +278648,12 @@
       "live/news/region-al.m3u": 1530,
       "live/news/region-py.m3u": 2121,
       "live/news/region-au.m3u": 2303,
-      "live/news/region-us/01.m3u": 22536,
-      "live/news/region-us/02.m3u": 20560,
+      "live/news/region-us/01.m3u": 22779,
+      "live/news/region-us/02.m3u": 20922,
       "live/news/region-us.m3u": 435,
       "live/news/region-cm.m3u": 680,
       "live/news/region-mx.m3u": 1711,
-      "live/news/region-cl.m3u": 2485,
+      "live/news/region-cl.m3u": 2673,
       "live/news/region-uk.m3u": 4123,
       "live/news/region-fr.m3u": 6992,
       "live/news/region-sa.m3u": 1357,
@@ -278655,20 +278669,19 @@
       "live/news/region-ro.m3u": 4224,
       "live/news/region-gr.m3u": 2516,
       "live/news/region-az.m3u": 1405,
-      "live/news/region-br.m3u": 3811,
+      "live/news/region-br.m3u": 3812,
       "live/news/region-kr.m3u": 781,
       "live/news/region-pe.m3u": 2775,
-      "live/news/region-by.m3u": 767,
       "live/news/region-id.m3u": 864,
       "live/news/region-hn.m3u": 1598,
-      "live/news/region-it.m3u": 2470,
+      "live/news/region-it.m3u": 2482,
       "live/news/region-co.m3u": 938,
       "live/news/region-ve.m3u": 1385,
+      "live/news/region-do.m3u": 2638,
       "live/news/region-ca.m3u": 2580,
       "live/news/region-cn.m3u": 6329,
       "live/news/region-il.m3u": 2515,
       "live/news/region-ng.m3u": 1007,
-      "live/news/region-do.m3u": 2259,
       "live/news/region-cz.m3u": 778,
       "live/news/region-tw.m3u": 702,
       "live/news/region-se.m3u": 750,
@@ -278683,21 +278696,21 @@
       "live/news/region-ma.m3u": 811,
       "live/news/region-ie.m3u": 2318,
       "live/news/region-md.m3u": 661,
-      "live/news/region-other.m3u": 14959,
-      "live/news.m3u": 11450,
+      "live/news/region-other.m3u": 14670,
+      "live/news.m3u": 11261,
       "live/other/region-in/01.m3u": 21869,
       "live/other/region-in/02.m3u": 21315,
       "live/other/region-in/03.m3u": 21048,
-      "live/other/region-in/04.m3u": 21187,
-      "live/other/region-in/05.m3u": 21295,
-      "live/other/region-in/06.m3u": 21476,
-      "live/other/region-in/07.m3u": 21210,
-      "live/other/region-in/08.m3u": 20541,
-      "live/other/region-in/09.m3u": 21749,
-      "live/other/region-in/10.m3u": 22397,
+      "live/other/region-in/04.m3u": 21216,
+      "live/other/region-in/05.m3u": 21267,
+      "live/other/region-in/06.m3u": 21488,
+      "live/other/region-in/07.m3u": 21241,
+      "live/other/region-in/08.m3u": 20518,
+      "live/other/region-in/09.m3u": 21786,
+      "live/other/region-in/10.m3u": 22260,
       "live/other/region-in.m3u": 1907,
       "live/other/region-us.m3u": 4621,
-      "live/other/region-pk.m3u": 4178,
+      "live/other/region-pk.m3u": 4046,
       "live/other/region-ca.m3u": 1024,
       "live/other/region-np.m3u": 1597,
       "live/other/region-kr.m3u": 2602,
@@ -278709,54 +278722,53 @@
       "live/other.m3u": 2160,
       "live/religious/region-cl.m3u": 2592,
       "live/religious/region-ca.m3u": 2088,
-      "live/religious/region-us.m3u": 28906,
+      "live/religious/region-us.m3u": 28680,
       "live/religious/region-ru.m3u": 1384,
       "live/religious/region-pa.m3u": 984,
-      "live/religious/region-in.m3u": 10843,
+      "live/religious/region-in.m3u": 11030,
       "live/religious/region-iq.m3u": 3771,
       "live/religious/region-ng.m3u": 2126,
+      "live/religious/region-pt.m3u": 3558,
       "live/religious/region-do.m3u": 2494,
-      "live/religious/region-sv.m3u": 1828,
+      "live/religious/region-sv.m3u": 1591,
       "live/religious/region-eg.m3u": 955,
       "live/religious/region-uk.m3u": 4655,
       "live/religious/region-id.m3u": 1924,
-      "live/religious/region-sa.m3u": 2162,
-      "live/religious/region-ir.m3u": 1545,
+      "live/religious/region-ir.m3u": 1762,
       "live/religious/region-lb.m3u": 1403,
       "live/religious/region-mx.m3u": 969,
       "live/religious/region-ro.m3u": 1718,
       "live/religious/region-gt.m3u": 2401,
       "live/religious/region-ug.m3u": 742,
-      "live/religious/region-ec.m3u": 753,
       "live/religious/region-co.m3u": 2692,
       "live/religious/region-kr.m3u": 958,
       "live/religious/region-es.m3u": 2155,
       "live/religious/region-tw.m3u": 1158,
       "live/religious/region-ci.m3u": 882,
       "live/religious/region-jm.m3u": 1128,
-      "live/religious/region-ar.m3u": 780,
+      "live/religious/region-ar.m3u": 767,
       "live/religious/region-uy.m3u": 718,
-      "live/religious/region-pr.m3u": 2383,
+      "live/religious/region-pr.m3u": 2384,
       "live/religious/region-ke.m3u": 728,
-      "live/religious/region-hn.m3u": 2573,
+      "live/religious/region-hn.m3u": 2571,
       "live/religious/region-ph.m3u": 1064,
       "live/religious/region-cr.m3u": 1559,
-      "live/religious/region-br.m3u": 3066,
+      "live/religious/region-br.m3u": 2835,
       "live/religious/region-tr.m3u": 1230,
       "live/religious/region-de.m3u": 791,
-      "live/religious/region-other.m3u": 14371,
+      "live/religious/region-other.m3u": 14408,
       "live/religious/region-za.m3u": 811,
       "live/religious/region-il.m3u": 747,
       "live/religious/region-fi.m3u": 692,
+      "live/religious/region-sa.m3u": 1549,
       "live/religious/region-tz.m3u": 694,
       "live/religious/region-ch.m3u": 759,
-      "live/religious/region-pt.m3u": 3158,
       "live/religious/region-pk.m3u": 835,
       "live/religious/region-it.m3u": 2323,
       "live/religious/region-ae.m3u": 2157,
       "live/religious/region-ht.m3u": 770,
       "live/religious/region-tt.m3u": 864,
-      "live/religious.m3u": 9641,
+      "live/religious.m3u": 9447,
       "live/series/region-us.m3u": 13229,
       "live/series/region-sa.m3u": 866,
       "live/series/region-uk.m3u": 2423,
@@ -278771,7 +278783,7 @@
       "live/sports/region-us.m3u": 21627,
       "live/sports/region-il.m3u": 2459,
       "live/sports/region-tr.m3u": 4718,
-      "live/sports/region-it.m3u": 6230,
+      "live/sports/region-it.m3u": 6221,
       "live/sports/region-fr.m3u": 6915,
       "live/sports/region-qa.m3u": 24419,
       "live/sports/region-ro.m3u": 8907,
@@ -278804,61 +278816,61 @@
       "live/sports/region-vn.m3u": 1859,
       "live/sports/region-ph.m3u": 1650,
       "live/sports/region-kz.m3u": 668,
-      "live/sports/region-other.m3u": 9798,
+      "live/sports/region-other.m3u": 10012,
       "live/sports.m3u": 7151,
       "live/live-tv.m3u": 2633,
       "live/country/bd.m3u": 6621,
-      "live/country/in/news/01.m3u": 19503,
-      "live/country/in/news/02.m3u": 20302,
-      "live/country/in/news/03.m3u": 20126,
-      "live/country/in/news/04.m3u": 20042,
+      "live/country/in/news/01.m3u": 19659,
+      "live/country/in/news/02.m3u": 20626,
+      "live/country/in/news/03.m3u": 20157,
+      "live/country/in/news/04.m3u": 19823,
       "live/country/in/news.m3u": 799,
       "live/country/in/sports.m3u": 3883,
       "live/country/in/entertainment.m3u": 4494,
       "live/country/in/movies.m3u": 20294,
-      "live/country/in/music.m3u": 12840,
-      "live/country/in/kids.m3u": 1722,
+      "live/country/in/music.m3u": 12828,
+      "live/country/in/kids.m3u": 1854,
       "live/country/in/documentary.m3u": 3133,
       "live/country/in/general.m3u": 10440,
-      "live/country/in/religious.m3u": 10843,
+      "live/country/in/religious.m3u": 11030,
       "live/country/in/others/01.m3u": 21869,
       "live/country/in/others/02.m3u": 21315,
       "live/country/in/others/03.m3u": 21048,
-      "live/country/in/others/04.m3u": 21187,
-      "live/country/in/others/05.m3u": 21295,
-      "live/country/in/others/06.m3u": 21476,
-      "live/country/in/others/07.m3u": 21210,
-      "live/country/in/others/08.m3u": 20541,
-      "live/country/in/others/09.m3u": 21749,
-      "live/country/in/others/10.m3u": 22397,
+      "live/country/in/others/04.m3u": 21216,
+      "live/country/in/others/05.m3u": 21267,
+      "live/country/in/others/06.m3u": 21488,
+      "live/country/in/others/07.m3u": 21241,
+      "live/country/in/others/08.m3u": 20518,
+      "live/country/in/others/09.m3u": 21786,
+      "live/country/in/others/10.m3u": 22260,
       "live/country/in/others.m3u": 1927,
       "live/country/in.m3u": 1996,
       "live/country/pk/news.m3u": 2581,
       "live/country/pk/sports.m3u": 548,
       "live/country/pk/religious.m3u": 835,
-      "live/country/pk/others.m3u": 4794,
+      "live/country/pk/others.m3u": 4662,
       "live/country/pk.m3u": 822,
-      "live/country/us/news/01.m3u": 22536,
-      "live/country/us/news/02.m3u": 20560,
+      "live/country/us/news/01.m3u": 22779,
+      "live/country/us/news/02.m3u": 20922,
       "live/country/us/news.m3u": 437,
       "live/country/us/sports.m3u": 21627,
       "live/country/us/entertainment/01.m3u": 18448,
       "live/country/us/entertainment/02.m3u": 18611,
       "live/country/us/entertainment.m3u": 464,
-      "live/country/us/movies/01.m3u": 15865,
-      "live/country/us/movies/02.m3u": 16273,
+      "live/country/us/movies/01.m3u": 16110,
+      "live/country/us/movies/02.m3u": 16275,
       "live/country/us/movies.m3u": 447,
       "live/country/us/series.m3u": 13229,
       "live/country/us/music.m3u": 8914,
       "live/country/us/kids.m3u": 24057,
-      "live/country/us/documentary.m3u": 30487,
+      "live/country/us/documentary.m3u": 30488,
       "live/country/us/general/01.m3u": 27299,
       "live/country/us/general/02.m3u": 27782,
       "live/country/us/general/03.m3u": 28292,
       "live/country/us/general.m3u": 648,
-      "live/country/us/business.m3u": 4303,
+      "live/country/us/business.m3u": 4013,
       "live/country/us/lifestyle.m3u": 18552,
-      "live/country/us/religious.m3u": 28906,
+      "live/country/us/religious.m3u": 28680,
       "live/country/us/others.m3u": 4621,
       "live/country/us.m3u": 2593,
       "live/country/uk/news.m3u": 4123,
@@ -278867,7 +278879,7 @@
       "live/country/uk/movies.m3u": 3673,
       "live/country/uk/series.m3u": 2423,
       "live/country/uk/music.m3u": 3449,
-      "live/country/uk/kids.m3u": 12803,
+      "live/country/uk/kids.m3u": 12584,
       "live/country/uk/documentary.m3u": 7187,
       "live/country/uk/general.m3u": 25860,
       "live/country/uk/lifestyle.m3u": 2116,
@@ -278914,7 +278926,7 @@
       "live/country/il/music.m3u": 849,
       "live/country/il/kids.m3u": 3017,
       "live/country/il/general.m3u": 5341,
-      "live/country/il/lifestyle.m3u": 840,
+      "live/country/il/lifestyle.m3u": 846,
       "live/country/il/religious.m3u": 747,
       "live/country/il/others.m3u": 677,
       "live/country/il.m3u": 2169,
@@ -278930,8 +278942,8 @@
       "live/country/ir/movies.m3u": 2414,
       "live/country/ir/kids.m3u": 1223,
       "live/country/ir/documentary.m3u": 1148,
-      "live/country/ir/general.m3u": 13281,
-      "live/country/ir/religious.m3u": 1545,
+      "live/country/ir/general.m3u": 13798,
+      "live/country/ir/religious.m3u": 1762,
       "live/country/ir/others.m3u": 623,
       "live/country/ir.m3u": 1793,
       "live/country/jo.m3u": 3267,
@@ -278950,13 +278962,13 @@
       "live/country/kw.m3u": 3417,
       "live/country/kz/sports.m3u": 668,
       "live/country/kz/movies.m3u": 866,
-      "live/country/kz/general.m3u": 7690,
+      "live/country/kz/general.m3u": 7483,
       "live/country/kz/others.m3u": 1383,
       "live/country/kz.m3u": 840,
       "live/country/la.m3u": 1776,
       "live/country/lb.m3u": 5051,
       "live/country/lk.m3u": 2636,
-      "live/country/mm.m3u": 2893,
+      "live/country/mm.m3u": 2902,
       "live/country/mn.m3u": 8078,
       "live/country/mv.m3u": 1175,
       "live/country/my.m3u": 1334,
@@ -278975,10 +278987,10 @@
       "live/country/sa/music.m3u": 2828,
       "live/country/sa/documentary.m3u": 965,
       "live/country/sa/general.m3u": 2768,
-      "live/country/sa/religious.m3u": 2162,
+      "live/country/sa/religious.m3u": 1549,
       "live/country/sa/others.m3u": 541,
       "live/country/sa.m3u": 1605,
-      "live/country/sg.m3u": 5249,
+      "live/country/sg.m3u": 4996,
       "live/country/sy.m3u": 2966,
       "live/country/th/news.m3u": 1285,
       "live/country/th/entertainment.m3u": 1669,
@@ -279008,11 +279020,11 @@
       "live/country/vn/others.m3u": 1755,
       "live/country/vn.m3u": 1042,
       "live/country/ye.m3u": 2438,
-      "live/country/_as.m3u": 7724,
+      "live/country/_as.m3u": 7726,
       "live/country/al.m3u": 4975,
       "live/country/at.m3u": 8715,
       "live/country/ba.m3u": 872,
-      "live/country/be.m3u": 7340,
+      "live/country/be.m3u": 7579,
       "live/country/bg/sports.m3u": 985,
       "live/country/bg/movies.m3u": 1258,
       "live/country/bg/music.m3u": 1295,
@@ -279022,7 +279034,7 @@
       "live/country/bg/lifestyle.m3u": 896,
       "live/country/bg/others.m3u": 1211,
       "live/country/bg.m3u": 1597,
-      "live/country/by.m3u": 3906,
+      "live/country/by.m3u": 3400,
       "live/country/ch.m3u": 8203,
       "live/country/cz/news.m3u": 778,
       "live/country/cz/sports.m3u": 2004,
@@ -279030,7 +279042,7 @@
       "live/country/cz/music.m3u": 2929,
       "live/country/cz/kids.m3u": 1894,
       "live/country/cz/documentary.m3u": 4596,
-      "live/country/cz/general.m3u": 8211,
+      "live/country/cz/general.m3u": 8207,
       "live/country/cz/others.m3u": 770,
       "live/country/cz.m3u": 1589,
       "live/country/de/news.m3u": 1341,
@@ -279045,16 +279057,16 @@
       "live/country/de/others.m3u": 1599,
       "live/country/de.m3u": 1982,
       "live/country/dk.m3u": 2272,
-      "live/country/ee.m3u": 3307,
+      "live/country/ee.m3u": 3309,
       "live/country/es/news.m3u": 5037,
       "live/country/es/sports.m3u": 1224,
       "live/country/es/entertainment.m3u": 3020,
       "live/country/es/movies.m3u": 4199,
       "live/country/es/series.m3u": 1229,
       "live/country/es/music.m3u": 3048,
-      "live/country/es/kids.m3u": 1666,
+      "live/country/es/kids.m3u": 1667,
       "live/country/es/documentary.m3u": 2726,
-      "live/country/es/general.m3u": 28235,
+      "live/country/es/general.m3u": 28486,
       "live/country/es/lifestyle.m3u": 665,
       "live/country/es/religious.m3u": 2155,
       "live/country/es/others.m3u": 296,
@@ -279075,7 +279087,7 @@
       "live/country/gr/news.m3u": 2516,
       "live/country/gr/entertainment.m3u": 953,
       "live/country/gr/movies.m3u": 734,
-      "live/country/gr/music.m3u": 2035,
+      "live/country/gr/music.m3u": 2053,
       "live/country/gr/general.m3u": 8353,
       "live/country/gr/others.m3u": 1166,
       "live/country/gr.m3u": 1220,
@@ -279090,12 +279102,12 @@
       "live/country/hu/others.m3u": 1332,
       "live/country/hu.m3u": 1614,
       "live/country/ie.m3u": 4022,
-      "live/country/it/news.m3u": 2470,
-      "live/country/it/sports.m3u": 6230,
+      "live/country/it/news.m3u": 2482,
+      "live/country/it/sports.m3u": 6221,
       "live/country/it/entertainment.m3u": 5496,
       "live/country/it/movies.m3u": 6635,
       "live/country/it/series.m3u": 1626,
-      "live/country/it/music.m3u": 6286,
+      "live/country/it/music.m3u": 6261,
       "live/country/it/kids.m3u": 4481,
       "live/country/it/documentary.m3u": 3216,
       "live/country/it/general/01.m3u": 18691,
@@ -279114,13 +279126,12 @@
       "live/country/mt.m3u": 1562,
       "live/country/nl/sports.m3u": 2866,
       "live/country/nl/entertainment.m3u": 1483,
-      "live/country/nl/music.m3u": 2247,
-      "live/country/nl/kids.m3u": 992,
+      "live/country/nl/music.m3u": 2201,
       "live/country/nl/documentary.m3u": 1357,
       "live/country/nl/general.m3u": 18648,
       "live/country/nl/lifestyle.m3u": 1052,
-      "live/country/nl/others.m3u": 1184,
-      "live/country/nl.m3u": 1608,
+      "live/country/nl/others.m3u": 1798,
+      "live/country/nl.m3u": 1425,
       "live/country/no.m3u": 3156,
       "live/country/pl/news.m3u": 1820,
       "live/country/pl/sports.m3u": 1966,
@@ -279132,15 +279143,15 @@
       "live/country/pl/general.m3u": 17898,
       "live/country/pl/others.m3u": 2257,
       "live/country/pl.m3u": 1787,
-      "live/country/pt.m3u": 8128,
+      "live/country/pt.m3u": 8528,
       "live/country/ro/news.m3u": 4224,
       "live/country/ro/sports.m3u": 8907,
       "live/country/ro/entertainment.m3u": 4221,
       "live/country/ro/movies.m3u": 3154,
-      "live/country/ro/music.m3u": 7390,
+      "live/country/ro/music.m3u": 7177,
       "live/country/ro/kids.m3u": 835,
       "live/country/ro/documentary.m3u": 2660,
-      "live/country/ro/general.m3u": 16268,
+      "live/country/ro/general.m3u": 16535,
       "live/country/ro/lifestyle.m3u": 2113,
       "live/country/ro/religious.m3u": 1718,
       "live/country/ro/others.m3u": 905,
@@ -279154,7 +279165,7 @@
       "live/country/ru/music.m3u": 7323,
       "live/country/ru/kids.m3u": 7126,
       "live/country/ru/documentary.m3u": 8678,
-      "live/country/ru/general/01.m3u": 16852,
+      "live/country/ru/general/01.m3u": 17063,
       "live/country/ru/general/02.m3u": 16745,
       "live/country/ru/general.m3u": 450,
       "live/country/ru/lifestyle.m3u": 7505,
@@ -279167,7 +279178,7 @@
       "live/country/se/movies.m3u": 1022,
       "live/country/se/documentary.m3u": 1921,
       "live/country/se/general.m3u": 2432,
-      "live/country/se/others.m3u": 1040,
+      "live/country/se/others.m3u": 708,
       "live/country/se.m3u": 1419,
       "live/country/si.m3u": 1210,
       "live/country/sk.m3u": 7301,
@@ -279179,8 +279190,8 @@
       "live/country/ua/kids.m3u": 1045,
       "live/country/ua/documentary.m3u": 1637,
       "live/country/ua/general.m3u": 10463,
-      "live/country/ua/lifestyle.m3u": 949,
-      "live/country/ua/others.m3u": 782,
+      "live/country/ua/lifestyle.m3u": 726,
+      "live/country/ua/others.m3u": 599,
       "live/country/ua.m3u": 1980,
       "live/country/xk.m3u": 2141,
       "live/country/_eu.m3u": 7188,
@@ -279196,22 +279207,22 @@
       "live/country/ca/others.m3u": 2663,
       "live/country/ca.m3u": 1610,
       "live/country/cr/entertainment.m3u": 933,
-      "live/country/cr/music.m3u": 1634,
+      "live/country/cr/music.m3u": 1635,
       "live/country/cr/general.m3u": 4816,
       "live/country/cr/religious.m3u": 1559,
       "live/country/cr/others.m3u": 1802,
       "live/country/cr.m3u": 1039,
       "live/country/cw.m3u": 896,
-      "live/country/do/news.m3u": 2259,
-      "live/country/do/entertainment.m3u": 4558,
-      "live/country/do/music.m3u": 1986,
+      "live/country/do/news.m3u": 2638,
+      "live/country/do/entertainment.m3u": 4366,
+      "live/country/do/music.m3u": 1769,
       "live/country/do/kids.m3u": 1280,
-      "live/country/do/general/01.m3u": 16619,
+      "live/country/do/general/01.m3u": 16408,
       "live/country/do/general/02.m3u": 16686,
       "live/country/do/general.m3u": 462,
       "live/country/do/lifestyle.m3u": 964,
       "live/country/do/religious.m3u": 2494,
-      "live/country/do/others.m3u": 1191,
+      "live/country/do/others.m3u": 1404,
       "live/country/do.m3u": 1613,
       "live/country/gp.m3u": 1146,
       "live/country/gt.m3u": 6650,
@@ -279219,17 +279230,17 @@
       "live/country/hn/entertainment.m3u": 910,
       "live/country/hn/music.m3u": 964,
       "live/country/hn/general.m3u": 5134,
-      "live/country/hn/religious.m3u": 2573,
+      "live/country/hn/religious.m3u": 2571,
       "live/country/hn/others.m3u": 715,
       "live/country/hn.m3u": 1222,
-      "live/country/ht.m3u": 2192,
+      "live/country/ht.m3u": 1945,
       "live/country/jm.m3u": 1525,
       "live/country/mq.m3u": 1352,
       "live/country/mx/news.m3u": 1711,
       "live/country/mx/sports.m3u": 801,
       "live/country/mx/entertainment.m3u": 2824,
       "live/country/mx/movies.m3u": 2080,
-      "live/country/mx/music.m3u": 1305,
+      "live/country/mx/music.m3u": 1069,
       "live/country/mx/documentary.m3u": 3536,
       "live/country/mx/general.m3u": 14264,
       "live/country/mx/religious.m3u": 969,
@@ -279237,8 +279248,8 @@
       "live/country/mx.m3u": 1799,
       "live/country/ni.m3u": 1379,
       "live/country/pa.m3u": 3436,
-      "live/country/pr.m3u": 5399,
-      "live/country/sv.m3u": 5588,
+      "live/country/pr.m3u": 5191,
+      "live/country/sv.m3u": 5351,
       "live/country/sx.m3u": 1211,
       "live/country/tt.m3u": 1759,
       "live/country/_na.m3u": 3652,
@@ -279248,31 +279259,32 @@
       "live/country/ar/movies.m3u": 1242,
       "live/country/ar/music.m3u": 3078,
       "live/country/ar/kids.m3u": 2592,
-      "live/country/ar/general.m3u": 18875,
+      "live/country/ar/documentary.m3u": 763,
+      "live/country/ar/general.m3u": 18395,
       "live/country/ar/lifestyle.m3u": 987,
-      "live/country/ar/religious.m3u": 780,
-      "live/country/ar/others.m3u": 1005,
-      "live/country/ar.m3u": 1978,
+      "live/country/ar/religious.m3u": 767,
+      "live/country/ar/others.m3u": 504,
+      "live/country/ar.m3u": 2175,
       "live/country/bo/music.m3u": 817,
       "live/country/bo/documentary.m3u": 1185,
-      "live/country/bo/general.m3u": 7471,
+      "live/country/bo/general.m3u": 7042,
       "live/country/bo/others.m3u": 824,
       "live/country/bo.m3u": 839,
-      "live/country/br/news.m3u": 3811,
+      "live/country/br/news.m3u": 3812,
       "live/country/br/sports.m3u": 2709,
       "live/country/br/entertainment.m3u": 4281,
       "live/country/br/movies.m3u": 2453,
       "live/country/br/kids.m3u": 1714,
       "live/country/br/documentary.m3u": 2537,
-      "live/country/br/general.m3u": 20342,
+      "live/country/br/general.m3u": 20133,
       "live/country/br/lifestyle.m3u": 677,
-      "live/country/br/religious.m3u": 3066,
+      "live/country/br/religious.m3u": 2835,
       "live/country/br/others.m3u": 752,
       "live/country/br.m3u": 1997,
-      "live/country/cl/news.m3u": 2485,
+      "live/country/cl/news.m3u": 2673,
       "live/country/cl/sports.m3u": 1846,
       "live/country/cl/entertainment.m3u": 2771,
-      "live/country/cl/music.m3u": 5075,
+      "live/country/cl/music.m3u": 4836,
       "live/country/cl/kids.m3u": 1016,
       "live/country/cl/documentary.m3u": 2275,
       "live/country/cl/general.m3u": 23177,
@@ -279284,7 +279296,7 @@
       "live/country/co/entertainment.m3u": 2055,
       "live/country/co/music.m3u": 2511,
       "live/country/co/documentary.m3u": 957,
-      "live/country/co/general.m3u": 10897,
+      "live/country/co/general.m3u": 11128,
       "live/country/co/lifestyle.m3u": 866,
       "live/country/co/religious.m3u": 2692,
       "live/country/co/others.m3u": 1057,
@@ -279294,44 +279306,44 @@
       "live/country/ec/music.m3u": 3023,
       "live/country/ec/documentary.m3u": 1099,
       "live/country/ec/general.m3u": 7949,
-      "live/country/ec/religious.m3u": 753,
-      "live/country/ec.m3u": 1216,
+      "live/country/ec/others.m3u": 504,
+      "live/country/ec.m3u": 1225,
       "live/country/pe/news.m3u": 2775,
       "live/country/pe/sports.m3u": 2410,
       "live/country/pe/entertainment.m3u": 1046,
-      "live/country/pe/music.m3u": 2989,
+      "live/country/pe/music.m3u": 2712,
       "live/country/pe/documentary.m3u": 645,
-      "live/country/pe/general.m3u": 21793,
+      "live/country/pe/general.m3u": 21570,
       "live/country/pe/others.m3u": 1614,
       "live/country/pe.m3u": 1411,
       "live/country/py/news.m3u": 2121,
       "live/country/py/entertainment.m3u": 697,
-      "live/country/py/music.m3u": 1706,
+      "live/country/py/music.m3u": 1284,
       "live/country/py/general.m3u": 4969,
       "live/country/py/others.m3u": 1963,
       "live/country/py.m3u": 1027,
       "live/country/uy.m3u": 1156,
       "live/country/ve/news.m3u": 1385,
-      "live/country/ve/entertainment.m3u": 1601,
-      "live/country/ve/music.m3u": 988,
+      "live/country/ve/entertainment.m3u": 1164,
+      "live/country/ve/music.m3u": 791,
       "live/country/ve/documentary.m3u": 747,
-      "live/country/ve/general.m3u": 6828,
+      "live/country/ve/general.m3u": 7062,
       "live/country/ve/others.m3u": 1338,
       "live/country/ve.m3u": 1225,
       "live/country/_sa.m3u": 1931,
       "live/country/bj.m3u": 1495,
       "live/country/cd.m3u": 1123,
       "live/country/ci.m3u": 1339,
-      "live/country/cm.m3u": 2582,
+      "live/country/cm.m3u": 2342,
       "live/country/dz.m3u": 4760,
       "live/country/eg.m3u": 8320,
-      "live/country/gh.m3u": 1731,
+      "live/country/gh.m3u": 1410,
       "live/country/gn.m3u": 1225,
       "live/country/ke.m3u": 1697,
-      "live/country/ma.m3u": 3036,
+      "live/country/ma.m3u": 3037,
       "live/country/mz.m3u": 993,
       "live/country/ng.m3u": 7505,
-      "live/country/rw.m3u": 1434,
+      "live/country/rw.m3u": 1225,
       "live/country/sd.m3u": 1434,
       "live/country/sn.m3u": 1946,
       "live/country/tg.m3u": 1274,
@@ -279342,127 +279354,127 @@
       "live/country/au.m3u": 5879,
       "live/country/nz.m3u": 3606,
       "live/country/_oc.m3u": 429,
-      "live/country/others.m3u": 20069,
+      "live/country/others.m3u": 19607,
       "live/by-country.m3u": 2398,
-      "live/az/sym/01.m3u": 19335,
+      "live/az/sym/01.m3u": 19581,
       "live/az/sym/02.m3u": 18507,
       "live/az/sym.m3u": 403,
       "live/az/a/01.m3u": 26572,
-      "live/az/a/02.m3u": 25477,
-      "live/az/a/03.m3u": 27377,
-      "live/az/a/04.m3u": 29109,
-      "live/az/a/05.m3u": 29832,
-      "live/az/a/06.m3u": 25643,
-      "live/az/a/07.m3u": 27628,
+      "live/az/a/02.m3u": 25233,
+      "live/az/a/03.m3u": 27375,
+      "live/az/a/04.m3u": 28783,
+      "live/az/a/05.m3u": 29787,
+      "live/az/a/06.m3u": 25735,
+      "live/az/a/07.m3u": 27278,
       "live/az/a.m3u": 1275,
       "live/az/b/01.m3u": 22879,
-      "live/az/b/02.m3u": 27811,
-      "live/az/b/03.m3u": 24514,
+      "live/az/b/02.m3u": 27798,
+      "live/az/b/03.m3u": 24510,
       "live/az/b/04.m3u": 24197,
-      "live/az/b/05.m3u": 31372,
+      "live/az/b/05.m3u": 30952,
       "live/az/b.m3u": 923,
-      "live/az/c/01.m3u": 24634,
-      "live/az/c/02.m3u": 25440,
-      "live/az/c/03.m3u": 29804,
-      "live/az/c/04.m3u": 25164,
-      "live/az/c/05.m3u": 26087,
-      "live/az/c/06.m3u": 25893,
-      "live/az/c/07.m3u": 25872,
-      "live/az/c/08.m3u": 28529,
+      "live/az/c/01.m3u": 24573,
+      "live/az/c/02.m3u": 25652,
+      "live/az/c/03.m3u": 29555,
+      "live/az/c/04.m3u": 25281,
+      "live/az/c/05.m3u": 26037,
+      "live/az/c/06.m3u": 25743,
+      "live/az/c/07.m3u": 25913,
+      "live/az/c/08.m3u": 28338,
       "live/az/c.m3u": 1451,
       "live/az/d/01.m3u": 21643,
       "live/az/d/02.m3u": 23463,
       "live/az/d/03.m3u": 28222,
-      "live/az/d/04.m3u": 24929,
+      "live/az/d/04.m3u": 24689,
       "live/az/d.m3u": 747,
-      "live/az/e/01.m3u": 25115,
-      "live/az/e/02.m3u": 26220,
-      "live/az/e/03.m3u": 26480,
+      "live/az/e/01.m3u": 25114,
+      "live/az/e/02.m3u": 26251,
+      "live/az/e/03.m3u": 26233,
       "live/az/e.m3u": 571,
-      "live/az/f/01.m3u": 22538,
-      "live/az/f/02.m3u": 22810,
-      "live/az/f/03.m3u": 23625,
+      "live/az/f/01.m3u": 22539,
+      "live/az/f/02.m3u": 22481,
+      "live/az/f/03.m3u": 23870,
       "live/az/f.m3u": 565,
-      "live/az/g/01.m3u": 23947,
+      "live/az/g/01.m3u": 23764,
       "live/az/g/02.m3u": 24391,
       "live/az/g.m3u": 395,
-      "live/az/h/01.m3u": 19859,
-      "live/az/h/02.m3u": 18849,
-      "live/az/h/03.m3u": 19539,
+      "live/az/h/01.m3u": 19964,
+      "live/az/h/02.m3u": 18734,
+      "live/az/h/03.m3u": 19255,
       "live/az/h.m3u": 565,
-      "live/az/i/01.m3u": 20256,
-      "live/az/i/02.m3u": 18959,
-      "live/az/i/03.m3u": 18700,
+      "live/az/i/01.m3u": 20101,
+      "live/az/i/02.m3u": 18719,
+      "live/az/i/03.m3u": 18948,
       "live/az/i.m3u": 565,
-      "live/az/j.m3u": 22359,
+      "live/az/j.m3u": 22123,
       "live/az/k/01.m3u": 18471,
       "live/az/k/02.m3u": 19455,
       "live/az/k/03.m3u": 19687,
       "live/az/k.m3u": 565,
-      "live/az/l/01.m3u": 26630,
-      "live/az/l/02.m3u": 27164,
+      "live/az/l/01.m3u": 26642,
+      "live/az/l/02.m3u": 26843,
       "live/az/l.m3u": 395,
-      "live/az/m/01.m3u": 21001,
-      "live/az/m/02.m3u": 21654,
-      "live/az/m/03.m3u": 23242,
+      "live/az/m/01.m3u": 20988,
+      "live/az/m/02.m3u": 21573,
+      "live/az/m/03.m3u": 23201,
       "live/az/m/04.m3u": 22762,
-      "live/az/m/05.m3u": 24390,
-      "live/az/m/06.m3u": 23996,
+      "live/az/m/05.m3u": 24403,
+      "live/az/m/06.m3u": 23784,
       "live/az/m.m3u": 1097,
-      "live/az/n/01.m3u": 28489,
-      "live/az/n/02.m3u": 21317,
-      "live/az/n/03.m3u": 25437,
-      "live/az/n/04.m3u": 26427,
-      "live/az/n/05.m3u": 24637,
+      "live/az/n/01.m3u": 28438,
+      "live/az/n/02.m3u": 21377,
+      "live/az/n/03.m3u": 25302,
+      "live/az/n/04.m3u": 26323,
+      "live/az/n/05.m3u": 24888,
       "live/az/n.m3u": 923,
-      "live/az/o/01.m3u": 23950,
+      "live/az/o/01.m3u": 23704,
       "live/az/o/02.m3u": 24030,
       "live/az/o.m3u": 395,
-      "live/az/p/01.m3u": 23745,
-      "live/az/p/02.m3u": 22606,
-      "live/az/p/03.m3u": 23416,
-      "live/az/p/04.m3u": 22123,
+      "live/az/p/01.m3u": 23746,
+      "live/az/p/02.m3u": 22491,
+      "live/az/p/03.m3u": 23461,
+      "live/az/p/04.m3u": 21916,
       "live/az/p.m3u": 747,
-      "live/az/q.m3u": 10772,
+      "live/az/q.m3u": 10709,
       "live/az/r/01.m3u": 24586,
-      "live/az/r/02.m3u": 23940,
-      "live/az/r/03.m3u": 23841,
-      "live/az/r/04.m3u": 22285,
-      "live/az/r/05.m3u": 22763,
-      "live/az/r/06.m3u": 24455,
+      "live/az/r/02.m3u": 23928,
+      "live/az/r/03.m3u": 23831,
+      "live/az/r/04.m3u": 22239,
+      "live/az/r/05.m3u": 22792,
+      "live/az/r/06.m3u": 24251,
       "live/az/r.m3u": 1099,
       "live/az/s/01.m3u": 23952,
-      "live/az/s/02.m3u": 26486,
-      "live/az/s/03.m3u": 26452,
-      "live/az/s/04.m3u": 29070,
-      "live/az/s/05.m3u": 26437,
-      "live/az/s/06.m3u": 29554,
-      "live/az/s/07.m3u": 27938,
+      "live/az/s/02.m3u": 26513,
+      "live/az/s/03.m3u": 26488,
+      "live/az/s/04.m3u": 29154,
+      "live/az/s/05.m3u": 26359,
+      "live/az/s/06.m3u": 29523,
+      "live/az/s/07.m3u": 27620,
       "live/az/s.m3u": 1275,
-      "live/az/t/01.m3u": 26324,
-      "live/az/t/02.m3u": 28140,
-      "live/az/t/03.m3u": 28830,
-      "live/az/t/04.m3u": 28238,
-      "live/az/t/05.m3u": 27767,
-      "live/az/t/06.m3u": 25906,
-      "live/az/t/07.m3u": 26336,
-      "live/az/t/08.m3u": 25780,
-      "live/az/t/09.m3u": 29263,
-      "live/az/t/10.m3u": 27805,
+      "live/az/t/01.m3u": 26097,
+      "live/az/t/02.m3u": 27958,
+      "live/az/t/03.m3u": 28393,
+      "live/az/t/04.m3u": 28114,
+      "live/az/t/05.m3u": 27569,
+      "live/az/t/06.m3u": 25740,
+      "live/az/t/07.m3u": 26174,
+      "live/az/t/08.m3u": 25573,
+      "live/az/t/09.m3u": 28855,
+      "live/az/t/10.m3u": 29461,
       "live/az/t.m3u": 1814,
-      "live/az/u.m3u": 24030,
-      "live/az/v/01.m3u": 18011,
-      "live/az/v/02.m3u": 21317,
+      "live/az/u.m3u": 23787,
+      "live/az/v/01.m3u": 18047,
+      "live/az/v/02.m3u": 21318,
       "live/az/v/03.m3u": 20199,
       "live/az/v.m3u": 565,
-      "live/az/w/01.m3u": 16221,
-      "live/az/w/02.m3u": 14373,
+      "live/az/w/01.m3u": 16220,
+      "live/az/w/02.m3u": 14665,
       "live/az/w.m3u": 391,
       "live/az/x.m3u": 6883,
-      "live/az/y.m3u": 10070,
-      "live/az/z.m3u": 26579,
+      "live/az/y.m3u": 10328,
+      "live/az/z.m3u": 26392,
       "live/a-z.m3u": 4595,
-      "live/my-channels.m3u": 25317,
+      "live/my-channels.m3u": 25856,
       "movies/drama.m3u": 27860,
       "movies/romance.m3u": 8297,
       "movies/adventure.m3u": 9503,
@@ -279485,7 +279497,7 @@
       "movies/movies.m3u": 3506,
       "master.m3u": 1545
     },
-    "total_bytes": 7383275,
+    "total_bytes": 7368473,
     "structure_ok": true,
     "structure_errors": 0,
     "structure_warnings": 0,
