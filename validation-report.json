@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T10:46:10+00:00",
+  "generated_at": "2026-12-25T11:06:25+00:00",
   "build_kind": "validated",
   "warning": "",
   "live_channels": {
     "total": 18466,
-    "active": 8912,
-    "degraded": 2679,
+    "active": 8913,
+    "degraded": 2677,
     "offline": 6693,
-    "invalid": 182,
+    "invalid": 183,
     "unverified": 0,
     "by_category": {
       "general": 5770,
@@ -222,49 +222,47 @@
     "note": "Counts come from #EXT-X-STREAM-INF RESOLUTION only. Source-claimed labels such as '(1080p)' in a channel name are never counted."
   },
   "movies": {
-    "catalogue_total": 581,
-    "playable": 576,
-    "discoverable": 4,
+    "catalogue_total": 580,
+    "playable": 574,
+    "discoverable": 5,
     "excluded": 0,
     "unverified": 1,
-    "published_as_vod": 151,
-    "eligible_on_rights_and_playback": 576,
+    "published_as_vod": 148,
+    "eligible_on_rights_and_playback": 574,
     "withheld": {
       "runtime_unknown": 136,
-      "rating_below_6": 129,
+      "rating_below_6": 130,
       "shorter_than_60_min": 160,
-      "playback_discoverable": 4,
+      "playback_discoverable": 5,
       "playback_unverified": 1
     },
-    "rated": 303,
+    "rated": 302,
     "unrated": 278,
-    "matched_to_imdb": 316,
+    "matched_to_imdb": 315,
     "mean_rating": 5.98
   },
   "run_health": {
     "ok": true,
-    "reason": "1% of 1863 baseline channels regressed; within limits",
-    "checked": 4160,
-    "newly_failing": 54,
-    "baseline_active": 1863,
-    "failure_fraction": 0.0217,
-    "regression_fraction": 0.0134
+    "reason": "0% of 101 baseline channels regressed; within limits",
+    "checked": 209,
+    "newly_failing": 1,
+    "baseline_active": 101,
+    "failure_fraction": 0.0096,
+    "regression_fraction": 0.0
   },
   "last_probe": {
     "$comment": "What the most recent run actually measured, before the 3-strike demotion rule is applied. `live_channels` above reports stored status, which lags deliberately.",
     "counts": {
-      "ACTIVE": 1880,
-      "OFFLINE": 1678,
-      "DEGRADED": 567,
-      "INVALID": 35
+      "OFFLINE": 103,
+      "ACTIVE": 102,
+      "INVALID": 3,
+      "DEGRADED": 1
     },
     "failing_stage": {
-      "OFFLINE:http": 1558,
-      "DEGRADED:segment": 516,
-      "OFFLINE:dns": 120,
-      "INVALID:manifest": 35,
-      "DEGRADED:variant": 35,
-      "DEGRADED:none": 16
+      "OFFLINE:http": 101,
+      "INVALID:manifest": 3,
+      "OFFLINE:dns": 2,
+      "DEGRADED:decode": 1
     }
   },
   "reliability": {
@@ -284,12 +282,6 @@
         "name": "Animal Planet (Brazil) HD",
         "reliability": 0.25,
         "checks": 20
-      },
-      {
-        "id": "ch-a7797b6380",
-        "name": "National Geographic HD East",
-        "reliability": 0.25,
-        "checks": 460
       },
       {
         "id": "ch-c8ce491079",
@@ -451,7 +443,7 @@
         "id": "ch-a358d81c46",
         "name": "National Geographic Wild HD East",
         "reliability": 0.252,
-        "checks": 460
+        "checks": 461
       },
       {
         "id": "ch-20c49bc98c",
@@ -512,24 +504,17 @@
         "name": "Eurosport 1 Hungary",
         "reliability": 0.253,
         "checks": 75
+      },
+      {
+        "id": "ch-d40238f3d4",
+        "name": "Eurosport 2 Hungary",
+        "reliability": 0.253,
+        "checks": 75
       }
     ],
     "note": "reliability is checks_ok/checks_total across validation runs; a channel with checks_total == 0 has never been measured."
   },
   "history": [
-    {
-      "at": "2026-12-25T02:47:00+00:00",
-      "counts": {
-        "OFFLINE": 103,
-        "DEGRADED": 7,
-        "ACTIVE": 97,
-        "INVALID": 2
-      },
-      "health_ok": true,
-      "health_reason": "0% of 100 baseline channels regressed; within limits",
-      "failure_fraction": 0.0,
-      "regression_fraction": 0.0
-    },
     {
       "at": "2026-12-25T03:08:42+00:00",
       "counts": {
@@ -646,6 +631,19 @@
       "health_reason": "1% of 1863 baseline channels regressed; within limits",
       "failure_fraction": 0.0217,
       "regression_fraction": 0.0134
+    },
+    {
+      "at": "2026-12-25T10:47:29+00:00",
+      "counts": {
+        "OFFLINE": 103,
+        "ACTIVE": 102,
+        "INVALID": 3,
+        "DEGRADED": 1
+      },
+      "health_ok": true,
+      "health_reason": "0% of 101 baseline channels regressed; within limits",
+      "failure_fraction": 0.0096,
+      "regression_fraction": 0.0
     }
   ],
   "epg": {
@@ -126431,10 +126429,6 @@
         "name": "Kantipur TV"
       },
       {
-        "id": "ch-c6ce2c281c",
-        "name": "Sananda Tv"
-      },
-      {
         "id": "ch-a980082b0b",
         "name": "TTN24"
       },
@@ -126563,6 +126557,10 @@
       {
         "id": "ch-6054d7487a",
         "name": "PBS Kids Eastern/Central"
+      },
+      {
+        "id": "ch-c6ce2c281c",
+        "name": "Sananda Tv"
       },
       {
         "id": "ch-b61a6193aa",
@@ -137147,8 +137145,8 @@
     "last_probe_failed": 4090,
     "requires_custom_http_headers": 955,
     "same_stream_as_another_tile": 707,
-    "status_degraded": 113,
-    "status_invalid": 22,
+    "status_degraded": 112,
+    "status_invalid": 23,
     "status_offline": 2443,
     "unreliable": 195
   },
@@ -177331,6 +177329,13 @@
       "name": "Sananda",
       "status": "OFFLINE",
       "host": "27.124.71.27",
+      "note": ""
+    },
+    {
+      "id": "ch-c6ce2c281c",
+      "name": "Sananda Tv",
+      "status": "INVALID",
+      "host": "live-stream.amarbanglatv.in:8080",
       "note": ""
     },
     {
@@ -281489,7 +281494,7 @@
       "live/news/region-ma.m3u": 811,
       "live/news/region-ie.m3u": 2318,
       "live/news/region-md.m3u": 661,
-      "live/news/region-other.m3u": 15100,
+      "live/news/region-other.m3u": 15101,
       "live/news.m3u": 11261,
       "live/other/region-in/01.m3u": 21898,
       "live/other/region-in/02.m3u": 21353,
@@ -281497,7 +281502,7 @@
       "live/other/region-in/04.m3u": 21131,
       "live/other/region-in/05.m3u": 21209,
       "live/other/region-in/06.m3u": 21512,
-      "live/other/region-in/07.m3u": 21220,
+      "live/other/region-in/07.m3u": 21219,
       "live/other/region-in/08.m3u": 20511,
       "live/other/region-in/09.m3u": 21802,
       "live/other/region-in/10.m3u": 22061,
@@ -281630,7 +281635,7 @@
       "live/country/in/others/04.m3u": 21131,
       "live/country/in/others/05.m3u": 21209,
       "live/country/in/others/06.m3u": 21512,
-      "live/country/in/others/07.m3u": 21220,
+      "live/country/in/others/07.m3u": 21219,
       "live/country/in/others/08.m3u": 20511,
       "live/country/in/others/09.m3u": 21802,
       "live/country/in/others/10.m3u": 22061,
@@ -282137,14 +282142,14 @@
       "live/country/au.m3u": 5879,
       "live/country/nz.m3u": 3606,
       "live/country/_oc.m3u": 429,
-      "live/country/others.m3u": 19878,
+      "live/country/others.m3u": 19879,
       "live/by-country.m3u": 2398,
       "live/az/sym/01.m3u": 19768,
       "live/az/sym/02.m3u": 18726,
       "live/az/sym.m3u": 403,
       "live/az/a/01.m3u": 26782,
       "live/az/a/02.m3u": 25413,
-      "live/az/a/03.m3u": 27482,
+      "live/az/a/03.m3u": 27483,
       "live/az/a/04.m3u": 29060,
       "live/az/a/05.m3u": 30015,
       "live/az/a/06.m3u": 25578,
@@ -282219,7 +282224,7 @@
       "live/az/p/04.m3u": 22238,
       "live/az/p.m3u": 747,
       "live/az/q.m3u": 10855,
-      "live/az/r/01.m3u": 24546,
+      "live/az/r/01.m3u": 24545,
       "live/az/r/02.m3u": 23687,
       "live/az/r/03.m3u": 23714,
       "live/az/r/04.m3u": 22323,
@@ -282257,30 +282262,30 @@
       "live/az/y.m3u": 10329,
       "live/az/z.m3u": 26390,
       "live/a-z.m3u": 4595,
-      "live/my-channels.m3u": 26106,
-      "movies/drama.m3u": 27924,
-      "movies/romance.m3u": 8297,
+      "live/my-channels.m3u": 26114,
+      "movies/drama.m3u": 27136,
+      "movies/romance.m3u": 8010,
       "movies/adventure.m3u": 9503,
-      "movies/comedy.m3u": 7000,
+      "movies/comedy.m3u": 6713,
       "movies/action.m3u": 5709,
       "movies/fantasy.m3u": 3079,
-      "movies/crime.m3u": 17788,
-      "movies/thriller.m3u": 10274,
+      "movies/crime.m3u": 17287,
+      "movies/thriller.m3u": 10215,
       "movies/documentary.m3u": 2049,
-      "movies/horror.m3u": 9095,
+      "movies/horror.m3u": 8460,
       "movies/english.m3u": 5982,
-      "movies/scifi.m3u": 7648,
+      "movies/scifi.m3u": 7013,
       "movies/animation.m3u": 1734,
       "movies/family.m3u": 1915,
-      "movies/hd.m3u": 5075,
+      "movies/hd.m3u": 4691,
       "movies/fullhd.m3u": 751,
-      "movies/top-rated.m3u": 7779,
-      "movies/recently-added.m3u": 7666,
-      "movies/trending.m3u": 8275,
+      "movies/top-rated.m3u": 7908,
+      "movies/recently-added.m3u": 7612,
+      "movies/trending.m3u": 8227,
       "movies/movies.m3u": 3506,
       "master.m3u": 1545
     },
-    "total_bytes": 7410283,
+    "total_bytes": 7406742,
     "structure_ok": true,
     "structure_errors": 0,
     "structure_warnings": 0,
