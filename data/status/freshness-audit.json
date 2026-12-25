@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T02:00:15.645332+00:00",
+ "generated_at": "2026-12-25T06:00:39.130251+00:00",
  "refresh": {
   "cron": "0 */3 * * *",
   "$note": "What the schedule asks for. GitHub defers scheduled runs under load, so measure the real cadence from the ages below rather than from the cron.",
@@ -7,13 +7,13 @@
  },
  "verification_age_hours": {
   "never_verified": 0,
-  "median": 6.9,
-  "p90": 11.3,
-  "worst": 15.7,
+  "median": 7.2,
+  "p90": 14.7,
+  "worst": 15.0,
   "distribution": {
-   "<6h": 9169,
-   "6-12h": 7680,
-   "12-24h": 1611,
+   "<6h": 7889,
+   "6-12h": 8320,
+   "12-24h": 2251,
    "1-2d": 0,
    "2-7d": 0,
    ">7d": 0
@@ -21,26 +21,26 @@
  },
  "dead_tile_exposure_hours": {
   "strikes_before_pulled": 2,
-  "typical": 13.9,
-  "worst_case": 31.4,
+  "typical": 14.4,
+  "worst_case": 30.0,
   "$note": "A channel that dies must fail this many consecutive probes before it leaves the TV, and probes come round only as often as the ages above. This is the window in which the owner can press a tile and get nothing."
  },
  "published": {
-  "total": 9956,
-  "one_probe_from_being_pulled": 1706,
-  "video_confirmed_by_decoder": 8099,
-  "video_never_confirmed": 1857,
+  "total": 9952,
+  "one_probe_from_being_pulled": 1735,
+  "video_confirmed_by_decoder": 8083,
+  "video_never_confirmed": 1869,
   "mostly_black_when_decoded": 58,
   "$note_unproven": "No decoder has yet opened these and got frames out. The manifest and segment checks describe the outside of a stream; only a decode speaks to what is in it. The rotation clears this backlog a few hundred channels per run."
  },
  "withheld": {
   "denied_host": 12,
-  "last_probe_failed": 4033,
-  "requires_custom_http_headers": 962,
-  "same_stream_as_another_tile": 697,
-  "status_degraded": 138,
+  "last_probe_failed": 4054,
+  "requires_custom_http_headers": 959,
+  "same_stream_as_another_tile": 703,
+  "status_degraded": 144,
   "status_invalid": 21,
-  "status_offline": 2438,
-  "unreliable": 203
+  "status_offline": 2437,
+  "unreliable": 178
  }
 }
