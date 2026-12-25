@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T10:46:06.110857+00:00",
+ "generated_at": "2026-12-25T14:48:13.240105+00:00",
  "refresh": {
   "cron": "0 */3 * * *",
   "$note": "What the schedule asks for. GitHub defers scheduled runs under load, so measure the real cadence from the ages below rather than from the cron.",
@@ -7,13 +7,13 @@
  },
  "verification_age_hours": {
   "never_verified": 0,
-  "median": 5.0,
-  "p90": 11.8,
-  "worst": 12.1,
+  "median": 5.3,
+  "p90": 12.9,
+  "worst": 13.2,
   "distribution": {
-   "<6h": 11889,
-   "6-12h": 5920,
-   "12-24h": 657,
+   "<6h": 13009,
+   "6-12h": 3520,
+   "12-24h": 1941,
    "1-2d": 0,
    "2-7d": 0,
    ">7d": 0
@@ -21,26 +21,26 @@
  },
  "dead_tile_exposure_hours": {
   "strikes_before_pulled": 2,
-  "typical": 10.0,
-  "worst_case": 24.2,
+  "typical": 10.6,
+  "worst_case": 26.5,
   "$note": "A channel that dies must fail this many consecutive probes before it leaves the TV, and probes come round only as often as the ages above. This is the window in which the owner can press a tile and get nothing."
  },
  "published": {
-  "total": 9929,
+  "total": 9949,
   "one_probe_from_being_pulled": 1721,
-  "video_confirmed_by_decoder": 8117,
-  "video_never_confirmed": 1812,
+  "video_confirmed_by_decoder": 8143,
+  "video_never_confirmed": 1806,
   "mostly_black_when_decoded": 58,
   "$note_unproven": "No decoder has yet opened these and got frames out. The manifest and segment checks describe the outside of a stream; only a decode speaks to what is in it. The rotation clears this backlog a few hundred channels per run."
  },
  "withheld": {
   "denied_host": 12,
-  "last_probe_failed": 4090,
-  "requires_custom_http_headers": 955,
-  "same_stream_as_another_tile": 707,
-  "status_degraded": 113,
-  "status_invalid": 22,
-  "status_offline": 2443,
-  "unreliable": 195
+  "last_probe_failed": 4096,
+  "requires_custom_http_headers": 957,
+  "same_stream_as_another_tile": 706,
+  "status_degraded": 93,
+  "status_invalid": 23,
+  "status_offline": 2440,
+  "unreliable": 194
  }
 }
